@@ -1,0 +1,60 @@
+# LedgerLeap
+
+> 台帳を業務ごとに定義して運用する、マルチテナントの台帳管理システム。列構成をテナントが定義でき、フォルダ単位の権限、点検と承認のワークフロー、日本語の全文検索とベクトル検索を持つ。MCP と REST でクライアントから操作できる。
+
+このファイルは公開ドキュメントの索引である。
+各リンクは生の Markdown を返すため、そのまま読み込める。
+実装のソースコードは [GitHub](https://github.com/torinky/LedgerLeap-oss) にある。
+
+用語の対応を先に示す。「台帳定義」が列構成のテンプレート、「台帳レコード」がその定義に沿って入力された 1 件、「フォルダ」が権限の単位である。
+
+## はじめに
+
+- [概要](https://torinky.github.io/LedgerLeap-oss/getting-started/overview.md): 何ができる製品かと、最初に触る画面
+- [ポータルと画面遷移](https://torinky.github.io/LedgerLeap-oss/getting-started/portal-and-navigation.md): 画面の構成と移動の仕方
+- [テナントの文脈](https://torinky.github.io/LedgerLeap-oss/getting-started/tenant-context.md): どのテナントで作業しているかの判別と切り替え
+- [README](https://torinky.github.io/LedgerLeap-oss/README.md): リポジトリの入口
+- [設定](https://torinky.github.io/LedgerLeap-oss/configuration.md): 環境変数と構成
+
+## 機能
+
+- [台帳定義](https://torinky.github.io/LedgerLeap-oss/features/ledger-define.md): 列の型と入力欄の定義
+- [台帳レコードの一生](https://torinky.github.io/LedgerLeap-oss/features/ledger-lifecycle.md): 作成から点検・承認・更新まで
+- [フォルダとアクセス](https://torinky.github.io/LedgerLeap-oss/features/folders-and-access.md): 権限の単位としてのフォルダ
+- [添付ファイルとファイル検査](https://torinky.github.io/LedgerLeap-oss/features/attachments-and-file-inspector.md): 添付の取り込みと本文抽出
+- [関連レコード](https://torinky.github.io/LedgerLeap-oss/features/related-ledgers.md): 番号、名前、内容の近さで、つながりのあるレコードを探す
+- [通知と履歴](https://torinky.github.io/LedgerLeap-oss/features/notifications-history-and-announcements.md): 通知、履歴、お知らせ
+
+## 管理
+
+- [ロールと権限とフォルダアクセス](https://torinky.github.io/LedgerLeap-oss/admin/roles-permissions-and-folder-access.md): 二層の権限モデルの設定
+- [利用者と組織](https://torinky.github.io/LedgerLeap-oss/admin/users-and-organizations.md): アカウントと所属の管理
+- [タグ・同義語・検索分類](https://torinky.github.io/LedgerLeap-oss/admin/tags-synonyms-and-search-taxonomy.md): 検索の語彙を育てる
+- [自動リンク管理](https://torinky.github.io/LedgerLeap-oss/admin/auto-link-management.md): 本文中の語を関連先へ繋ぐ
+
+## API と AI 連携
+
+- [API 概要](https://torinky.github.io/LedgerLeap-oss/api/overview.md): 認証と共通の約束
+- [台帳 API](https://torinky.github.io/LedgerLeap-oss/api/ledger-api.md): レコードの取得と更新
+- [検索 API](https://torinky.github.io/LedgerLeap-oss/api/search-api.md): 全文検索とベクトル検索の口
+- [MCP クライアント手引き](https://torinky.github.io/LedgerLeap-oss/api/mcp-client-guide.md): MCP でつなぐときの手順
+- [ブートストラップ マニフェスト API](https://torinky.github.io/LedgerLeap-oss/api/bootstrap-manifest-api.md): クライアントが最初に引く能力の一覧
+- [日本語検索の手引き](https://torinky.github.io/LedgerLeap-oss/api/JAPANESE_SEARCH_GUIDE.md): 日本語で検索を当てるための注意
+- [AI と検索の手引き](https://torinky.github.io/LedgerLeap-oss/ai-and-search-guide.md): 検索と AI 機能の使い分け
+
+## 設計
+
+- [アーキテクチャ概要](https://torinky.github.io/LedgerLeap-oss/architecture/overview.md): 全体像
+- [マルチテナントの境界](https://torinky.github.io/LedgerLeap-oss/architecture/multi-tenancy-boundaries.md): テナントをまたがせない仕組み
+- [権限とフォルダアクセスのモデル](https://torinky.github.io/LedgerLeap-oss/architecture/permission-and-folder-access-model.md): 評価の順序
+- [ファイル処理の流れ](https://torinky.github.io/LedgerLeap-oss/architecture/file-processing-flow.md): 添付が本文になるまで
+- [キュー処理](https://torinky.github.io/LedgerLeap-oss/architecture/QueueProcessing.md): 非同期処理の構成
+- [ADR 001 マルチテナント方式](https://torinky.github.io/LedgerLeap-oss/architecture/adr/001-multi-tenant-architecture-decision.md): 採用した方式と退けた案
+
+## Optional
+
+- [ドキュメントの歩き方](https://torinky.github.io/LedgerLeap-oss/documentation.md): 文書全体の地図
+- [Runbook 一覧](https://torinky.github.io/LedgerLeap-oss/runbooks/README.md): 運用手順の索引
+- [テストの手引き](https://torinky.github.io/LedgerLeap-oss/development/testing/README.md): テストの走らせ方と分類
+- [コーディング規約](https://torinky.github.io/LedgerLeap-oss/development/coding_standards.md): PHP と Blade の書き方
+- [DB 性能の監視](https://torinky.github.io/LedgerLeap-oss/operations/database-performance-monitoring.md): 遅いクエリの見つけ方

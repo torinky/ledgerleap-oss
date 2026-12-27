@@ -1,0 +1,254 @@
+#!/bin/bash
+# ==============================
+# LedgerLeap pre-commit hook
+# ==============================
+# Installed via: git config core.hooksPath githooks
+# (run bin/setup.sh or manually: git config core.hooksPath githooks)
+#
+# Staged changes quality checks (debug artifacts, TODOs, secrets)
+#
+# All checks are mechanical — no LLM involved.
+# On any finding, commit is ABORTED (exit 1).
+
+REPO_ROOT=$(git rev-parse --show-toplevel)
+HAS_ERROR=0
+
+
+# ──────────────────────────────────────────
+# Part 1: Staged changes quality checks
+# ──────────────────────────────────────────
+
+# -- Check for .env or .env.* being staged (excluding .env.testing)
+STAGED_ENV=$(git diff --cached --name-only | grep -E '^\.env$|^\.env\.(local|production|staging)$')
+if [ -n "$STAGED_ENV" ]; then
+    echo "[pre-commit] ❌ ERROR: .env files staged for commit (would leak secrets):"
+    echo "$STAGED_ENV" | sed 's/^/    /'
+    HAS_ERROR=1
+fi
+
+# -- Check staged diffs for forbidden patterns
+# Uses unified diff format: lines starting with '+' are newly added lines
+git diff --cached -U0 | awk '
+BEGIN {
+    found = 0
+    current_file = "unknown"
+    in_block = 0
+}
+/^--- a\// { current_file = substr($0, 7); next }
+/^\+\+\+ b\// { current_file = substr($0, 7); in_block = 0; next }
+/^@@/ {
+    split($3, a, ",")
+    line_str = a[1]
+    gsub(/^\+/, "", line_str)
+    current_line = line_str + 0
+    next
+}
+/^\+/ {
+    line = substr($0, 2)
+    file = current_file
+    lineno = current_line
+
+    # Skip non-source files
+    if (file ~ /\.(md|txt|json|yaml|yml|svg|png|jpg|jpeg|gif|ico|lock|dist|sum)$/) next
+    # Skip vendor, node_modules, storage, bootstrap/cache
+    if (file ~ /^(vendor\/|node_modules\/|storage\/|bootstrap\/cache\/)/) next
+    # Skip test files for debug patterns (test may legitimately test dd/dump)
+    if (file ~ /^tests\// && (line ~ /dd\(/ || line ~ /dump\(/)) next
+    # Skip Makefile/Package builds
+    if (file ~ /^(Makefile|\.gitignore|Dockerfile)$/) next
+    # Skip this file itself — its own source necessarily carries the pattern
+    # literals (dd(, dump(, TODO:, etc.) as regex source and explanatory
+    # comments, which would otherwise self-trigger on every edit and force
+    # --no-verify (LedgerLeap#367, #368).
+    if (file == "githooks/pre-commit") next
+
+    # Skip the fixtures belonging to this scan. A fail fixture for a
+    # debug-artifact check must CONTAIN a debug artifact — that is what
+    # makes it a fail fixture — so staging one would always abort the
+    # commit. Before this exclusion existed, the only way to land a new
+    # pattern fixture was --no-verify, which is worse: it disables every
+    # other check in the hook for that commit. The directory holds nothing
+    # but fixtures, so excluding it costs no coverage; the patterns still
+    # fire on the copies at test time, because run.sh copies them into a
+    # scratch repo root where the path no longer starts with this prefix
+    # (Issue #376).
+    #
+    # NOTE: no apostrophes in comments inside this awk program. It is
+    # delimited by single quotes in the shell, so one apostrophe ends the
+    # program and produces "awk: syntax error" plus a bash parse error on
+    # the next line — an edit that looks purely editorial breaks the hook.
+    if (file ~ /^bin\/checks\/tests\/fixtures\//) next
+
+    # A debug call inside a comment is prose, not a leftover probe. Matching
+    # Pattern 1 against the unstripped line flags documentation that mentions
+    # the call (// Yaml::dump(), # dump(), /* dump() */), which forced
+    # rephrasing the prose instead of fixing the hook (#413). Strip comments
+    # before Pattern 1 only: markers (Pattern 2) are normally written inside
+    # a comment, and a secret (Pattern 3) is raw text, so both keep matching
+    # the unstripped `line`.
+    code = line
+    # // line comment (PHP, JS), but keep a :// protocol delimiter so a real
+    # debug call after a URL on one line is not hidden by the strip.
+    gsub(/:\/\//, ":__PROTO__", code)
+    sub(/\/\/.*$/, "", code)
+    gsub(/:__PROTO__/, "://", code)
+    sub(/#.*$/, "", code)   # # line comment (PHP, shell, Python)
+    # /* ... */ block comments, tracked across this diff only. A block opened
+    # in an unchanged context line is invisible to a -U0 diff, which is the
+    # same limitation the whole debug scan already accepts.
+    if (in_block) {
+        if (code ~ /\*\//) { sub(/^.*\*\//, "", code); in_block = 0 }
+        else code = ""
+    }
+    if (code ~ /\/\*/) {
+        if (code ~ /\/\*.*\*\//) { sub(/\/\*.*\*\//, "", code) }
+        else { sub(/\/\*.*$/, "", code); in_block = 1 }
+    }
+
+    # Pattern 1: Debug function calls left in production code
+    #
+    # NOTE: word-boundary is written as (^|[^A-Za-z0-9_.]) instead of \b.
+    # Two portability reasons, discovered while fixing the dump()/json.dump()
+    # false positive (LedgerLeap#367):
+    #   1. \b is not POSIX ERE; on BSD/macOS "one true awk" it is a dead
+    #      pattern (matches a literal backspace byte, so it silently never
+    #      matches ANYTHING — dd()/var_dump()/print_r()/TODO:/etc. were all
+    #      inert on macOS the whole time, not just dump()).
+    #   2. Where \b IS supported (e.g. gawk on Linux), it treats "." as a
+    #      non-word character, so \bdump\( still matches inside
+    #      "json.dump(" — a true false positive there.
+    # The (^|[^A-Za-z0-9_.]) form works identically on every awk and also
+    # excludes "." (and "_") immediately before the token, so namespaced/
+    # dotted calls like json.dump( do not match.
+    if (code ~ /(^|[^A-Za-z0-9_.])dd\(/ && file !~ /^tests\//) {
+        printf "[pre-commit] ❌ DEBUG: dd() at %s:%d\n", file, lineno
+        found = 1
+    }
+    if (code ~ /(^|[^A-Za-z0-9_.])dump\(/ && file !~ /^tests\//) {
+        printf "[pre-commit] ❌ DEBUG: dump() at %s:%d\n", file, lineno
+        found = 1
+    }
+    if (code ~ /(^|[^A-Za-z0-9_.])var_dump\(/) {
+        printf "[pre-commit] ❌ DEBUG: var_dump() at %s:%d\n", file, lineno
+        found = 1
+    }
+    # print_r($x, true) in a test assertion message is legitimate — it builds
+    # the failure detail, not a leftover probe. Exclude tests/ for print_r the
+    # same way dd()/dump() already are (#417 Sprint 6: phpcbf staged existing
+    # tests whose assertion messages use print_r).
+    if (code ~ /(^|[^A-Za-z0-9_.])print_r\(/ && file !~ /^tests\//) {
+        printf "[pre-commit] ❌ DEBUG: print_r() at %s:%d\n", file, lineno
+        found = 1
+    }
+    # A `.test.mjs` harness is excluded for the same reason `dd(` excludes
+    # tests/: its stdout is the deliverable, not a leftover probe. The
+    # pattern is deliberately narrow — only the .test.mjs suffix, so a
+    # stray console.log in the plugin the harness exercises still fires
+    # (Issue #376, 開発規約).
+    if (code ~ /(^|[^A-Za-z0-9_.])console\.(log|warn)\(/ && file !~ /conso?le\.(js|ts)$/ && file !~ /\.test\.mjs$/) {
+        printf "[pre-commit] ❌ DEBUG: console.log/warn() at %s:%d\n", file, lineno
+        found = 1
+    }
+    if (code ~ /(^|[^A-Za-z0-9_.])debugger;?[ \t]*$/) {
+        printf "[pre-commit] ❌ DEBUG: debugger; at %s:%d\n", file, lineno
+        found = 1
+    }
+    if (code ~ /logger\(\)->debug\(/ || code ~ /Log::debug\(/) {
+        printf "[pre-commit] ❌ DEBUG: logger debug call at %s:%d\n", file, lineno
+        found = 1
+    }
+
+    # Pattern 2: Unresolved TODO/FIXME/XXX/HACK in new code
+    # Only flag lines where the marker was just added (not pre-existing)
+    # Same \b portability fix as Pattern 1 above.
+    if (line ~ /(^|[^A-Za-z0-9_.])TODO:/) {
+        printf "[pre-commit] ⚠️  MARKER: TODO at %s:%d\n", file, lineno
+        found = 1
+    }
+    if (line ~ /(^|[^A-Za-z0-9_.])FIXME:/) {
+        printf "[pre-commit] ⚠️  MARKER: FIXME at %s:%d\n", file, lineno
+        found = 1
+    }
+    if (line ~ /(^|[^A-Za-z0-9_.])XXX:/) {
+        printf "[pre-commit] ⚠️  MARKER: XXX at %s:%d\n", file, lineno
+        found = 1
+    }
+    if (line ~ /(^|[^A-Za-z0-9_.])HACK:/) {
+        printf "[pre-commit] ⚠️  MARKER: HACK at %s:%d\n", file, lineno
+        found = 1
+    }
+    if (line ~ /(^|[^A-Za-z0-9_.])TEMP:/) {
+        printf "[pre-commit] ⚠️  MARKER: TEMP at %s:%d\n", file, lineno
+        found = 1
+    }
+    if (line ~ /(^|[^A-Za-z0-9_.])WIP:/) {
+        printf "[pre-commit] ⚠️  MARKER: WIP at %s:%d\n", file, lineno
+        found = 1
+    }
+
+    # Pattern 3: Potential credential leaks in non-obvious files
+    if (line ~ /(sk-[A-Za-z0-9]{10,}|pk-[A-Za-z0-9]{10,}|ghp_[A-Za-z0-9]{36,}|gho_[A-Za-z0-9]{36,})/) {
+        printf "[pre-commit] ❌ SECRET: potential API key/token at %s:%d\n", file, lineno
+        found = 1
+    }
+    if (line ~ /password\s*=\s*['"][^'"]+['"]/ && file !~ /\.env\.testing$|phpunit\.xml/) {
+        printf "[pre-commit] ❌ SECRET: hardcoded password at %s:%d\n", file, lineno
+        found = 1
+    }
+
+    current_line++
+}
+END {
+    if (found) {
+        printf "\n[pre-commit] Commit ABORTED — fix the issues above and try again.\n"
+        exit 1
+    }
+}
+'
+
+# Capture awk exit code
+AWK_EXIT=$?
+if [ $AWK_EXIT -ne 0 ]; then
+    HAS_ERROR=1
+fi
+
+
+# ──────────────────────────────────────────
+# Part 4: lang/ja.json sync (One-Way: lang/ja/ledger -> ja.json)
+# ──────────────────────────────────────────
+# composer update already runs `artisan translations:compare --force` (post-update-cmd).
+# Without the same step at commit time, a key added to lang/ja/ledger/*.php reaches
+# develop without its ja.json copy, and CompareTranslationsCommandTest fails in CI
+# (Issue #539, 265 keys behind). The command keeps the existing order of ja.json and
+# inserts only the new keys, so the staged diff stays limited to what was added.
+# It reads the working tree, so a partly staged lang file is synced as a whole.
+STAGED_LEDGER_LANG=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '^lang/ja/ledger(\.php|/.*\.php)$')
+if [ -n "$STAGED_LEDGER_LANG" ]; then
+    if [ -f "$REPO_ROOT/vendor/autoload.php" ] && command -v php >/dev/null 2>&1; then
+        echo "[pre-commit] lang/ja/ledger changed — syncing lang/ja.json (translations:compare --force)..."
+        SYNC_STATUS=0
+        SYNC_OUT=$(php "$REPO_ROOT/artisan" translations:compare --force 2>&1) || SYNC_STATUS=$?
+        if [ "$SYNC_STATUS" -ne 0 ]; then
+            echo "[pre-commit] ❌ translations:compare failed (exit $SYNC_STATUS):"
+            echo "$SYNC_OUT" | sed 's/^/    /'
+            echo "             Run it by hand: php artisan translations:compare --force"
+            HAS_ERROR=1
+        else
+            git add "$REPO_ROOT/lang/ja.json"
+            echo "[pre-commit] lang/ja.json synced and staged."
+        fi
+    else
+        echo "[pre-commit] ⚠️  lang/ja/ledger changed but vendor/ or php is missing, so lang/ja.json was NOT synced."
+        echo "             Run: php artisan translations:compare --force   (CI fails without it)"
+    fi
+fi
+
+# ──────────────────────────────────────────
+# Final decision
+# ──────────────────────────────────────────
+if [ $HAS_ERROR -ne 0 ]; then
+    echo "[pre-commit] ❌ Commit aborted due to quality check failures."
+    exit 1
+fi
+
+exit 0

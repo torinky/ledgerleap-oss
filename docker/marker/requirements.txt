@@ -1,0 +1,15 @@
+# Base requirements
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.31
+
+# Marker PDF requirements (torch CPU version installed separately in Dockerfile)
+marker-pdf==1.10.2
+# Imported by marker.renderers.markdown but missing from marker-pdf 1.10.2 metadata.
+six==1.17.0
+
+# Common dependencies
+Pillow
+numpy
+PyMuPDF
+img2pdf

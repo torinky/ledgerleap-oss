@@ -1,0 +1,55 @@
+id: ledger-create
+version: 2
+status: active
+summary: 台帳定義と必須項目を確認し、必要な記録を新しく登録する能力
+primary_user_goals:
+  - 会議録や日報を対話から登録したい
+  - 台帳定義に沿って安全にレコードを作成したい
+when_to_use:
+  - ユーザーが新しい台帳を作成したいとき
+  - 台帳種別は分かるが入力項目を毎回覚えたくないとき
+recommended_flow:
+  - step: fetch-ledger-defines
+    description: GetLedgerDefinesTool に permission=write を付けて（REST は GET /api/v1/ledger-defines?permission=write）、作成に使える台帳定義（id、name、description、columns）を取得する。付けないと、読めるだけで作成できない定義も混ざる。description は、台帳の枠組みを作ったときに書いた説明
+  - step: choose-ledger-define
+    description: ユーザー意図に最も近い台帳定義を選ぶ
+  - step: map-content
+    description: column_define を見て content の数値キーに値を割り当てる。include_options=true で、列の例示文（placeholder）と、添付の列の許容形式、1 つの大きさ、枚数（options の accept、max_size_mb、max_files）、選択とチェックボックスの選択肢（choices の label、description、retired）も読める。選択肢の列には label を書く。廃止した選択肢と選択肢にない値は拒まれる
+  - step: create-ledger
+    description: CreateLedgerTool で台帳を作成する
+required_mcp_tools:
+  - GetLedgerDefinesTool
+  - CreateLedgerTool
+required_rest_endpoints:
+  - method: GET
+    path: /api/v1/ledger-defines
+  - method: POST
+    path: /api/v1/ledgers
+required_guides:
+  - ledgerleap://guides/create-strategy
+  - ledgerleap://guides/common-usage-basics
+key_inputs:
+  - permission（台帳定義の一覧。write で作成に使える定義だけ）
+  - ledger_define_id
+  - folder_id
+  - content
+  - tags
+success_criteria:
+  - 台帳定義に合う content を作れる
+  - 書き込み権限のある folder_id を使う
+  - 作成結果をユーザーへ分かりやすく返せる
+ledgerleap_constraints:
+  - content は column_define の id に対応する数値インデックス配列として扱う
+  - 台帳定義に無い列 ID を含めると、作成は 422 で断られ、記録はできない。断られた列 ID は文中に出るので、GetLedgerDefinesTool で確かめて直す
+  - 渡さなかった列は空になる。列 ID が飛んでも、値は渡した列 ID の列に入る
+  - Livewire/public state と違い、API/MCP でも台帳 content の意味は定義依存で決まる
+  - cast-array 列に対して manual json_encode を前提にしない
+  - テナント・フォルダ権限を無視して作成しない
+  - 作成には、画面と同じく create_ledgers の権限と、台帳定義のフォルダの書き込み権限の両方が要る。create_ledgers が無いと、permission=write の一覧は空になり、作成は断られる
+  - 読むだけの API キーでも permission=write の一覧は読めるが、そのキーでは作成できない
+examples:
+  - user: 今日の定例議事録を作成して
+    intent: 定義選択から作成まで一気に行う
+  - user: フォルダ 10 に日報を登録して
+    intent: folder_id が与えられた作成
+

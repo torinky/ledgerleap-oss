@@ -1,0 +1,1800 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "LedgerLeap API",
+        "description": "LedgerLeap API for LLM integration",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "{scheme}://{host}/{tenant}",
+            "description": "Tenant in the path (recommended)",
+            "variables": {
+                "scheme": {
+                    "enum": [
+                        "https",
+                        "http"
+                    ],
+                    "default": "https"
+                },
+                "host": {
+                    "default": "ledgerleap.example.com",
+                    "description": "Domain of the LedgerLeap server"
+                },
+                "tenant": {
+                    "default": "demo-tenant",
+                    "description": "ID of the tenant to access"
+                }
+            }
+        },
+        {
+            "url": "{scheme}://{host}",
+            "description": "Tenant domain",
+            "variables": {
+                "scheme": {
+                    "enum": [
+                        "https",
+                        "http"
+                    ],
+                    "default": "https"
+                },
+                "host": {
+                    "default": "demo-tenant.example.com",
+                    "description": "Domain of the tenant to access"
+                }
+            }
+        }
+    ],
+    "paths": {
+        "/api/v1/ai/bootstrap-manifest": {
+            "get": {
+                "tags": [
+                    "AI Bootstrap"
+                ],
+                "summary": "Resolve an initial bootstrap manifest",
+                "description": "Returns a minimal client-facing bootstrap bundle for the requested client and role.",
+                "operationId": "4b4c4b1c55177a77472703a7387fcf52",
+                "parameters": [
+                    {
+                        "name": "client_type",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "role_profile",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "model_profile",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "language",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "ja"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Bootstrap manifest resolved",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BootstrapManifestResource"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "422": {
+                        "description": "Validation Error"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ],
+                "servers": [
+                    {
+                        "url": "{scheme}://{host}",
+                        "description": "Domain form only (no tenant in the path)",
+                        "variables": {
+                            "scheme": {
+                                "enum": [
+                                    "https",
+                                    "http"
+                                ],
+                                "default": "https"
+                            },
+                            "host": {
+                                "default": "ledgerleap.example.com",
+                                "description": "Domain of the LedgerLeap server"
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "/api/v1/ai/bootstrap-manifest/resolve": {
+            "post": {
+                "tags": [
+                    "AI Bootstrap"
+                ],
+                "summary": "Resolve an initial bootstrap manifest",
+                "description": "POST variant of the bootstrap manifest resolution endpoint for structured clients.",
+                "operationId": "023c427156ef0c889b716b760ec22f81",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "client_type",
+                                    "role_profile"
+                                ],
+                                "properties": {
+                                    "client_type": {
+                                        "type": "string"
+                                    },
+                                    "role_profile": {
+                                        "type": "string"
+                                    },
+                                    "model_profile": {
+                                        "type": "string",
+                                        "default": "general-local"
+                                    },
+                                    "language": {
+                                        "type": "string",
+                                        "default": "ja"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Bootstrap manifest resolved",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BootstrapManifestResource"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "422": {
+                        "description": "Validation Error"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ],
+                "servers": [
+                    {
+                        "url": "{scheme}://{host}",
+                        "description": "Domain form only (no tenant in the path)",
+                        "variables": {
+                            "scheme": {
+                                "enum": [
+                                    "https",
+                                    "http"
+                                ],
+                                "default": "https"
+                            },
+                            "host": {
+                                "default": "ledgerleap.example.com",
+                                "description": "Domain of the LedgerLeap server"
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "/api/v1/ledgers": {
+            "get": {
+                "tags": [
+                    "Ledgers"
+                ],
+                "summary": "List and search ledgers",
+                "description": "Retrieve a list of ledgers with optional filtering and search capabilities. Returns records only when the user has the view_ledgers permission and read access to the folder, the same as the web screens. Without them the list is empty.",
+                "operationId": "fc8f474bc8af8ded632f5eef9efb71df",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "description": "Full-text search keyword using Mroonga",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "日報"
+                        }
+                    },
+                    {
+                        "name": "creator_id",
+                        "in": "query",
+                        "description": "Filter by creator user ID",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "created_from",
+                        "in": "query",
+                        "description": "Filter by creation date from (YYYY-MM-DD format)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2025-01-18"
+                        }
+                    },
+                    {
+                        "name": "created_to",
+                        "in": "query",
+                        "description": "Filter by creation date to (YYYY-MM-DD format)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2025-01-19"
+                        }
+                    },
+                    {
+                        "name": "created_between",
+                        "in": "query",
+                        "description": "Filter by creation date range (comma-separated: from,to)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "2025-01-18,2025-01-19"
+                        }
+                    },
+                    {
+                        "name": "filter[creator_id]",
+                        "in": "query",
+                        "description": "Alternative filter syntax for creator ID",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "filter[created_between]",
+                        "in": "query",
+                        "description": "Alternative filter syntax for date range",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "2025-01-18,2025-01-19"
+                        }
+                    },
+                    {
+                        "name": "tags",
+                        "in": "query",
+                        "description": "Comma-separated tag names to filter by",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "日報,営業"
+                        }
+                    },
+                    {
+                        "name": "ledger_define_id",
+                        "in": "query",
+                        "description": "Filter by ledger definition ID",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 15
+                        }
+                    },
+                    {
+                        "name": "folder_id",
+                        "in": "query",
+                        "description": "Filter by folder ID (recursive search)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "ledgers": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/LedgerResource"
+                                            }
+                                        },
+                                        "total": {
+                                            "type": "integer",
+                                            "example": 5
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Ledgers"
+                ],
+                "summary": "Create a new ledger",
+                "description": "Creates a new ledger record based on a ledger definition. Requires the create_ledgers permission and write access to the folder of the definition, the same as the web screens. Returns 403 otherwise.",
+                "operationId": "3b3b318a37f8664fa2a659964a0aead3",
+                "requestBody": {
+                    "description": "Ledger object that needs to be added to the store",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StoreLedgerRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successfully created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LedgerResource"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/ledgers/{ledger}": {
+            "get": {
+                "tags": [
+                    "Ledgers"
+                ],
+                "summary": "Get a single ledger for update confirmation",
+                "description": "Retrieve a single ledger with status and column definition details before applying an update. Requires the view_ledgers permission and read access to the folder, the same as the web screens. Returns 403 otherwise.",
+                "operationId": "f82ef3d7cbc65bc813f182a9d597158d",
+                "parameters": [
+                    {
+                        "name": "ledger",
+                        "in": "path",
+                        "description": "Ledger ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LedgerDetailResource"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not found"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "Ledgers"
+                ],
+                "summary": "Partially update a ledger",
+                "description": "Apply a partial update to a ledger after confirming its latest status and current content. Requires both view_ledgers and update_ledgers permissions and read and write access to the ledger folder, the same as the web screens. Returns 403 otherwise.",
+                "operationId": "cce1873b79fe5cb2fa8510e4fa290ad6",
+                "parameters": [
+                    {
+                        "name": "ledger",
+                        "in": "path",
+                        "description": "Ledger ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "Ledger patch payload",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateLedgerRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successfully updated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LedgerDetailResource"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not found"
+                    },
+                    "409": {
+                        "description": "Locked by workflow status, a CSV import is in progress for the ledger definition (response includes ledger_import_id), or the ledger moved past expected_latest_diff_id (response includes expected_latest_diff_id, current_latest_diff_id, changed_by, changed_columns)"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/ledger-defines": {
+            "get": {
+                "tags": [
+                    "Ledger Defines"
+                ],
+                "summary": "Get a list of ledger definitions",
+                "description": "Returns the ledger definitions in folders the user can read. With permission=write, returns only the definitions that POST /api/v1/ledgers accepts for the user, which is empty without the create_ledgers permission. The token ability is not considered: a read-only token gets the same list but cannot create ledgers.",
+                "operationId": "8c2e5acb75c9853eab73e7988a905e69",
+                "parameters": [
+                    {
+                        "name": "permission",
+                        "in": "query",
+                        "description": "Folder permission the user must have. read (default): definitions the user can read. write: definitions the user can create ledgers with (needs create_ledgers and write access to the folder).",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "read",
+                            "enum": [
+                                "read",
+                                "write"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/LedgerDefineResource"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "The token ability does not allow reading, or not a member of the tenant"
+                    },
+                    "422": {
+                        "description": "Unknown permission value"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/etl/ledgers": {
+            "get": {
+                "tags": [
+                    "ETL"
+                ],
+                "summary": "Transfer ledger records to ETL",
+                "description": "Returns records of the ledger definitions selected for transfer, typed and keyed by column name. Not filtered by the caller's folder permissions; use /api/v1/etl/readable-folders for document-level security. Requires a token with the explicit etl:* ability and the transfer_ledger_records permission. Unknown query parameters are rejected with 422.",
+                "operationId": "dcdb4ded80f4652198dbedf619b751c7",
+                "parameters": [
+                    {
+                        "name": "ledger_define_id",
+                        "in": "query",
+                        "description": "Comma-separated IDs",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "folder_id",
+                        "in": "query",
+                        "description": "Includes descendant folders",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "tags",
+                        "in": "query",
+                        "description": "Comma-separated tag names (AND)",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "updated_after",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        }
+                    },
+                    {
+                        "name": "updated_before",
+                        "in": "query",
+                        "description": "Defaults to now on the first page. Send meta.next unchanged for later pages.",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        }
+                    },
+                    {
+                        "name": "last_id",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 1000,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "include_attachment_text",
+                        "in": "query",
+                        "description": "Adds attachment_text (extracted texts per column; files without text are skipped). Extraction finishes asynchronously and does not change updated_at, so incremental runs do not re-send a record whose text arrived later; re-fetch without updated_after to pick it up.",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Records with meta.next (parameters for the next page), meta.next_run (start of the next run) and meta.scope_hash (re-fetch without updated_after when it changes). Use transfer_version with external_gte versioning."
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Not an ETL principal, or not a member of the tenant"
+                    },
+                    "422": {
+                        "description": "Unknown or invalid parameter"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/etl/ledger-deletions": {
+            "get": {
+                "tags": [
+                    "ETL"
+                ],
+                "summary": "Transfer ledger record deletions to ETL",
+                "description": "Returns completed deletions in archive ID order, regardless of the transfer flag (the receiver may still hold records sent before the flag changed). Only IDs, the definition ID, deleted_at and reason are returned. transfer_version is deleted_at in UNIX seconds, for external_gte versioning. The cursor never passes an incomplete deletion; meta.blocked_by_incomplete_deletion_id names it.",
+                "operationId": "add272d5f3b2a497e44f967a9cc109d2",
+                "parameters": [
+                    {
+                        "name": "last_id",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 1000,
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Deletions marked deleted=true"
+                    },
+                    "403": {
+                        "description": "Not an ETL principal, or not a member of the tenant"
+                    },
+                    "422": {
+                        "description": "Unknown or invalid parameter"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/etl/readable-folders": {
+            "get": {
+                "tags": [
+                    "ETL"
+                ],
+                "summary": "Folders each user can read in the tenant",
+                "description": "Per-user readable folder IDs for document-level security. Computed without caches, so a permission change shows on the next call. Rebuild when meta.mapping_hash changes.",
+                "operationId": "27aa902c08cd0e78135ca537bfe4cf0d",
+                "responses": {
+                    "200": {
+                        "description": "Mapping"
+                    },
+                    "403": {
+                        "description": "Not an ETL principal, or not a member of the tenant"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/etl/schema": {
+            "get": {
+                "tags": [
+                    "ETL"
+                ],
+                "summary": "Accepted parameters and column types per analytics pattern",
+                "description": "Lists the parameters each ETL endpoint accepts, the document ID format, and the column names and types per (pattern, tenant).",
+                "operationId": "32cea919481fd56e31d1371d9c1e13c5",
+                "responses": {
+                    "200": {
+                        "description": "Schema"
+                    },
+                    "403": {
+                        "description": "Not an ETL principal, or not a member of the tenant"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/outside-spaces": {
+            "get": {
+                "tags": [
+                    "Search"
+                ],
+                "summary": "Count keyword matches the user cannot view, and who to ask",
+                "description": "Counts keyword matches in the spaces (tenants) the user does not belong to and returns each space's name, count and information owners (name and email). It never returns record IDs, links or content. The one exception is `identities`: when the query exactly equals the value of a column the space owner marked as disclosable, that identifier and title (values of the marked columns) are returned. When a space has more matches than the limit, hit_count is null and many is true. Semantic search is not counted. `unreadable` has the same shape for the spaces the user belongs to: it counts matches in the ledgers the user cannot view (view_ledgers and read access to the folder are both needed), so a record that search leaves out is still known to exist. An AI agent has a stricter rate limit than a person, and a separate limit for `identities` (meta.identity_limited is true when it is exceeded).",
+                "operationId": "47edbbb54b27e9d67380b64086a81036",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "description": "Keyword. Split on spaces and commas; any term may match.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "identity_offset",
+                        "in": "query",
+                        "description": "Number of `identities` rows to skip in every space (paging). A value above 0 reads the result kept from the first call and does not use the identity rate limit.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 0,
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "identity_limit",
+                        "in": "query",
+                        "description": "Maximum number of `identities` rows per space. Default 20, max 50. Each space returns `identity_total` (all exact matches; `identity_capped` is true when the count stopped at the safety limit, read it as \"N or more\").",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 20,
+                            "maximum": 50,
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Counts and information owners per space. `data` is empty when the deployment treats spaces as separate organizations; `unreadable` is not affected."
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "The token ability does not allow reading"
+                    },
+                    "422": {
+                        "description": "Validation Error"
+                    },
+                    "429": {
+                        "description": "Too many requests"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ],
+                "servers": [
+                    {
+                        "url": "{scheme}://{host}",
+                        "description": "Central domain or tenant domain (no tenant in the path)",
+                        "variables": {
+                            "scheme": {
+                                "enum": [
+                                    "https",
+                                    "http"
+                                ],
+                                "default": "https"
+                            },
+                            "host": {
+                                "default": "ledgerleap.example.com",
+                                "description": "Domain of the LedgerLeap server"
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "/api/v1/search": {
+            "get": {
+                "tags": [
+                    "Search"
+                ],
+                "summary": "Search ledgers (GET)",
+                "description": "Advanced search for ledgers based on various criteria. For Japanese or multi-byte characters, consider using POST /api/v1/search or ensure proper URL encoding. Returns only ledgers the user can view: the view_ledgers permission and read access to the folder. Without them the result is empty.",
+                "operationId": "7abc881cbaca3aae0b1c62c2d39e7dcb",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "description": "Full-text search keyword. For Japanese text, use POST method or ensure URL encoding.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "tags",
+                        "in": "query",
+                        "description": "Comma-separated tag names to filter by (AND condition).",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "folder_id",
+                        "in": "query",
+                        "description": "Search recursively within the specified folder ID.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "ledger_define_id",
+                        "in": "query",
+                        "description": "Filter by a specific ledger definition ID.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "exclude_q",
+                        "in": "query",
+                        "description": "Keyword to exclude from results.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "exclude_tags",
+                        "in": "query",
+                        "description": "Comma-separated tag names to exclude.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "mode",
+                        "in": "query",
+                        "description": "Response mode ('search' or 'count').",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "search",
+                            "enum": [
+                                "search",
+                                "count"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Maximum number of items to return.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 10
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "description": "Number of items to skip for pagination.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 0
+                        }
+                    },
+                    {
+                        "name": "created_from",
+                        "in": "query",
+                        "description": "Filter by creation date from (YYYY-MM-DD).",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "created_to",
+                        "in": "query",
+                        "description": "Filter by creation date to (YYYY-MM-DD).",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "updated_from",
+                        "in": "query",
+                        "description": "Filter by last update date from (YYYY-MM-DD). Use with updated_to for incremental sync.",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "updated_to",
+                        "in": "query",
+                        "description": "Filter by last update date to (YYYY-MM-DD).",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "order_by",
+                        "in": "query",
+                        "description": "Sort field. updated_at uses id as secondary sort key for stable ETL paging.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "order_direction",
+                        "in": "query",
+                        "description": "Sort direction (asc or desc).",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "asc",
+                                "desc"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/LedgerResource"
+                                            }
+                                        },
+                                        "meta": {
+                                            "properties": {
+                                                "total": {
+                                                    "type": "integer"
+                                                },
+                                                "limit": {
+                                                    "type": "integer"
+                                                },
+                                                "offset": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "The token ability does not allow reading, or not a member of the tenant"
+                    },
+                    "422": {
+                        "description": "Validation Error"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Search"
+                ],
+                "summary": "Search ledgers (POST)",
+                "description": "Advanced search for ledgers based on various criteria. Recommended for Japanese or multi-byte character queries as it avoids URL encoding issues.",
+                "operationId": "99f5c58345ffaae8012ddb1e54d745e7",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "q": {
+                                        "description": "Full-text search keyword. Supports Japanese without URL encoding (e.g., '株式会社').",
+                                        "type": "string"
+                                    },
+                                    "tags": {
+                                        "description": "Comma-separated tag names to filter by (AND condition).",
+                                        "type": "string"
+                                    },
+                                    "folder_id": {
+                                        "description": "Search recursively within the specified folder ID.",
+                                        "type": "integer"
+                                    },
+                                    "ledger_define_id": {
+                                        "description": "Filter by a specific ledger definition ID.",
+                                        "type": "integer"
+                                    },
+                                    "exclude_q": {
+                                        "description": "Keyword to exclude from results.",
+                                        "type": "string"
+                                    },
+                                    "exclude_tags": {
+                                        "description": "Comma-separated tag names to exclude.",
+                                        "type": "string"
+                                    },
+                                    "mode": {
+                                        "description": "Response mode.",
+                                        "type": "string",
+                                        "default": "search",
+                                        "enum": [
+                                            "search",
+                                            "count"
+                                        ]
+                                    },
+                                    "limit": {
+                                        "description": "Maximum number of items to return.",
+                                        "type": "integer",
+                                        "default": 10
+                                    },
+                                    "offset": {
+                                        "description": "Number of items to skip for pagination.",
+                                        "type": "integer",
+                                        "default": 0
+                                    },
+                                    "created_from": {
+                                        "description": "Filter by creation date from (YYYY-MM-DD).",
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "created_to": {
+                                        "description": "Filter by creation date to (YYYY-MM-DD).",
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "updated_from": {
+                                        "description": "Filter by last update date from (YYYY-MM-DD). Use with updated_to for incremental sync.",
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "updated_to": {
+                                        "description": "Filter by last update date to (YYYY-MM-DD).",
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "order_by": {
+                                        "description": "Sort field. updated_at uses id as secondary sort key for stable ETL paging.",
+                                        "type": "string"
+                                    },
+                                    "order_direction": {
+                                        "description": "Sort direction (asc or desc).",
+                                        "type": "string",
+                                        "enum": [
+                                            "asc",
+                                            "desc"
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/LedgerResource"
+                                            }
+                                        },
+                                        "meta": {
+                                            "properties": {
+                                                "total": {
+                                                    "type": "integer"
+                                                },
+                                                "limit": {
+                                                    "type": "integer"
+                                                },
+                                                "offset": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "The token ability does not allow reading, or not a member of the tenant"
+                    },
+                    "422": {
+                        "description": "Validation Error"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/tenants": {
+            "get": {
+                "tags": [
+                    "Tenants"
+                ],
+                "summary": "List the tenants the user belongs to",
+                "description": "Returns the ID and name of each tenant (department) the authenticated user can enter. Call the content endpoints once per tenant. Works on the central domain.",
+                "operationId": "211e3c0b41e29db47adb477222c4d8f9",
+                "responses": {
+                    "200": {
+                        "description": "Tenants the user belongs to",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string",
+                                                        "example": "demo-tenant"
+                                                    },
+                                                    "name": {
+                                                        "description": "Display name. Falls back to the ID when the tenant has no name.",
+                                                        "type": "string",
+                                                        "example": "営業部"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ],
+                "servers": [
+                    {
+                        "url": "{scheme}://{host}",
+                        "description": "Central domain or tenant domain (no tenant in the path)",
+                        "variables": {
+                            "scheme": {
+                                "enum": [
+                                    "https",
+                                    "http"
+                                ],
+                                "default": "https"
+                            },
+                            "host": {
+                                "default": "ledgerleap.example.com",
+                                "description": "Domain of the LedgerLeap server"
+                            }
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "StoreLedgerRequest": {
+                "title": "Store Ledger Request Body",
+                "required": [
+                    "ledger_define_id",
+                    "folder_id",
+                    "content"
+                ],
+                "properties": {
+                    "ledger_define_id": {
+                        "description": "The ID of the ledger definition.",
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "folder_id": {
+                        "description": "The ID of the folder to store the ledger in.",
+                        "type": "integer",
+                        "example": 5
+                    },
+                    "content": {
+                        "description": "An object where keys are column definition IDs and values are the content.",
+                        "type": "object"
+                    },
+                    "tags": {
+                        "description": "An array of tag names.",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "example": [
+                            "New Project",
+                            "Important"
+                        ]
+                    }
+                },
+                "type": "object"
+            },
+            "UpdateLedgerRequest": {
+                "title": "Update Ledger Request Body",
+                "required": [
+                    "content_patch"
+                ],
+                "properties": {
+                    "content_patch": {
+                        "description": "An object where keys are column definition IDs and values are only the fields to update.",
+                        "type": "object"
+                    },
+                    "comment": {
+                        "description": "Optional comment describing why the update was made.",
+                        "type": "string",
+                        "example": "差し戻し指摘を反映",
+                        "nullable": true
+                    },
+                    "expected_latest_diff_id": {
+                        "description": "Optional version of the ledger when it was read (latest_diff_id from the detail response). When it no longer matches, the update is rejected with 409 and nothing is written. Omit it to keep the previous last-write-wins behavior.",
+                        "type": "integer",
+                        "example": 40,
+                        "nullable": true,
+                        "minimum": 0
+                    }
+                },
+                "type": "object"
+            },
+            "BootstrapManifestResource": {
+                "title": "Bootstrap Manifest Resource",
+                "properties": {
+                    "client_type": {
+                        "type": "string",
+                        "example": "copilot"
+                    },
+                    "language": {
+                        "type": "string",
+                        "example": "ja"
+                    },
+                    "role_profile": {
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "example": "operator"
+                            },
+                            "label": {
+                                "type": "string",
+                                "example": "実務担当者"
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "model_profile": {
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "example": "small-local"
+                            },
+                            "label": {
+                                "type": "string",
+                                "example": "small-local"
+                            },
+                            "text_budget": {
+                                "type": "string",
+                                "example": "compact"
+                            },
+                            "schema_budget": {
+                                "type": "string",
+                                "example": "minimal"
+                            },
+                            "guidance": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "recommended_capabilities": {
+                        "type": "array",
+                        "items": {
+                            "properties": {
+                                "id": {
+                                    "type": "string",
+                                    "example": "ledger-search"
+                                },
+                                "summary": {
+                                    "type": "string"
+                                },
+                                "primary_user_goals": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required_guides": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            },
+                            "type": "object"
+                        }
+                    },
+                    "resources": {
+                        "type": "array",
+                        "items": {
+                            "type": "object"
+                        }
+                    },
+                    "prompts": {
+                        "type": "array",
+                        "items": {
+                            "type": "object"
+                        }
+                    },
+                    "files": {
+                        "type": "array",
+                        "items": {
+                            "type": "object"
+                        }
+                    },
+                    "placement_instructions": {
+                        "type": "object"
+                    },
+                    "warnings": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "LedgerDefineResource": {
+                "title": "Ledger Define Resource",
+                "properties": {
+                    "id": {
+                        "description": "Ledger Define ID",
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "name": {
+                        "description": "Name of the ledger definition",
+                        "type": "string",
+                        "example": "Meeting Minutes"
+                    },
+                    "description": {
+                        "description": "Description of the ledger definition",
+                        "type": "string",
+                        "example": "Record meeting minutes."
+                    },
+                    "columns": {
+                        "description": "Columns of the ledger definition",
+                        "type": "array",
+                        "items": {
+                            "properties": {
+                                "id": {
+                                    "description": "Column ID",
+                                    "type": "integer",
+                                    "example": 1
+                                },
+                                "name": {
+                                    "description": "Column name",
+                                    "type": "string",
+                                    "example": "Meeting Name"
+                                },
+                                "type": {
+                                    "description": "Column type (e.g., text, date, select)",
+                                    "type": "string",
+                                    "example": "text"
+                                },
+                                "options": {
+                                    "description": "Type-specific settings. Select and checkbox columns: the choice labels. Files columns: {accept: \"image\"|\"pdf\"|null, max_size_mb: int|null, max_files: int|null}.",
+                                    "example": [
+                                        "Regular",
+                                        "Extraordinary"
+                                    ],
+                                    "nullable": true,
+                                    "oneOf": [
+                                        {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        {
+                                            "type": "object"
+                                        }
+                                    ]
+                                },
+                                "choices": {
+                                    "description": "Choices of select and checkbox columns, in display order: {label, description, retired}. Write the label. Retired choices are listed for reading existing records and are rejected on write. null for other column types.",
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    },
+                                    "example": [
+                                        {
+                                            "label": "Regular",
+                                            "description": "Every morning",
+                                            "retired": false
+                                        }
+                                    ],
+                                    "nullable": true
+                                },
+                                "placeholder": {
+                                    "description": "Example text shown in the empty input. Empty string when not set.",
+                                    "type": "string",
+                                    "example": "e.g. Press No.3"
+                                }
+                            },
+                            "type": "object"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "LedgerDetailResource": {
+                "title": "Ledger Detail Resource",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "define": {
+                        "properties": {
+                            "id": {
+                                "type": "integer",
+                                "example": 1
+                            },
+                            "name": {
+                                "type": "string",
+                                "example": "日報"
+                            },
+                            "description": {
+                                "type": "string",
+                                "example": "日報入力用の台帳です"
+                            },
+                            "workflow_enabled": {
+                                "type": "boolean",
+                                "example": true
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "content": {
+                        "description": "Content of the ledger, with column names as keys. A checkbox column is a list of the selected labels.",
+                        "type": "object"
+                    },
+                    "content_by_column_id": {
+                        "description": "The same content keyed by column ID. A checkbox column is a list of the selected labels.",
+                        "type": "array",
+                        "items": {}
+                    },
+                    "column_definitions": {
+                        "type": "array",
+                        "items": {
+                            "properties": {
+                                "id": {
+                                    "type": "integer",
+                                    "example": 0
+                                },
+                                "name": {
+                                    "type": "string",
+                                    "example": "件名"
+                                },
+                                "type": {
+                                    "type": "string",
+                                    "example": "text"
+                                },
+                                "required": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "order": {
+                                    "type": "integer",
+                                    "example": 1
+                                }
+                            },
+                            "type": "object"
+                        }
+                    },
+                    "content_attached": {
+                        "description": "Attached file metadata per column. The array index is the column ID. Omitted when the ledger has no attachments.",
+                        "type": "array",
+                        "items": {}
+                    },
+                    "folder": {
+                        "properties": {
+                            "id": {
+                                "type": "integer",
+                                "example": 5
+                            },
+                            "name": {
+                                "type": "string",
+                                "example": "Project A"
+                            },
+                            "path": {
+                                "type": "string",
+                                "example": "/Root/Project A"
+                            }
+                        },
+                        "type": "object",
+                        "nullable": true
+                    },
+                    "tags": {
+                        "type": "array",
+                        "items": {
+                            "properties": {
+                                "id": {
+                                    "type": "integer",
+                                    "example": 1
+                                },
+                                "name": {
+                                    "type": "string",
+                                    "example": "tag1"
+                                }
+                            },
+                            "type": "object"
+                        }
+                    },
+                    "workflow": {
+                        "properties": {
+                            "status": {
+                                "type": "string",
+                                "example": "draft"
+                            },
+                            "status_label": {
+                                "type": "string",
+                                "example": "作成中"
+                            },
+                            "editable": {
+                                "description": "True when the record is not approved and the user can update it (update_ledgers and write access to the folder).",
+                                "type": "boolean",
+                                "example": true
+                            },
+                            "returns_to_draft_on_save": {
+                                "type": "boolean",
+                                "example": false
+                            },
+                            "latest_comment": {
+                                "type": "string",
+                                "nullable": true
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "version": {
+                        "type": "integer",
+                        "example": 2
+                    },
+                    "latest_diff_id": {
+                        "description": "Version of the ledger to pass as expected_latest_diff_id when updating. 0 means the ledger has no version row yet.",
+                        "type": "integer",
+                        "example": 40
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            },
+            "LedgerResource": {
+                "title": "Ledger Resource",
+                "properties": {
+                    "id": {
+                        "description": "Ledger ID",
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "define": {
+                        "description": "The definition of this ledger",
+                        "properties": {
+                            "id": {
+                                "type": "integer",
+                                "example": 1
+                            },
+                            "name": {
+                                "type": "string",
+                                "example": "Sample Ledger Title"
+                            },
+                            "description": {
+                                "type": "string",
+                                "example": "This is a sample ledger."
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "content": {
+                        "description": "Content of the ledger, with column names as keys. A checkbox column is a list of the selected labels.",
+                        "type": "object"
+                    },
+                    "content_attached": {
+                        "description": "Attached file metadata per column. The array index is the column ID. Omitted when the ledger has no attachments.",
+                        "type": "array",
+                        "items": {}
+                    },
+                    "folder": {
+                        "properties": {
+                            "id": {
+                                "type": "integer",
+                                "example": 5
+                            },
+                            "name": {
+                                "type": "string",
+                                "example": "Project A"
+                            },
+                            "path": {
+                                "type": "string",
+                                "example": "/Root/Project A"
+                            }
+                        },
+                        "type": "object",
+                        "nullable": true
+                    },
+                    "tags": {
+                        "type": "array",
+                        "items": {
+                            "properties": {
+                                "id": {
+                                    "type": "integer",
+                                    "example": 1
+                                },
+                                "name": {
+                                    "type": "string",
+                                    "example": "tag1"
+                                }
+                            },
+                            "type": "object"
+                        }
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "sanctum": {
+                "type": "http",
+                "description": "Enter token in format (Bearer <token>). Token abilities: read:* reads only, * reads and writes. mcp:* is for the MCP server and does not open the content endpoints. The ETL endpoints need etl:*.",
+                "bearerFormat": "JWT",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "AI Bootstrap",
+            "description": "AI Bootstrap"
+        },
+        {
+            "name": "Ledgers",
+            "description": "Ledgers"
+        },
+        {
+            "name": "Ledger Defines",
+            "description": "Ledger Defines"
+        },
+        {
+            "name": "ETL",
+            "description": "ETL"
+        },
+        {
+            "name": "Search",
+            "description": "Search"
+        },
+        {
+            "name": "Tenants",
+            "description": "Tenants"
+        }
+    ]
+}

@@ -1,0 +1,68 @@
+/*
+ * マイポータル v2（G3-a）の画面の中で飛ぶ先の強調。
+ * 「はじめに」の手順やお気に入りの空の案内から下の欄へ飛んだとき、どの欄へ来たかを見せる。
+ * 色は付けず、本文色の薄い輪を一度だけ広げて消す（注意の色は使わない。design-detail § 15）。
+ * 飛ぶ先は遅延の骨組みの間も同じ id を持つので、届く前に飛んでも位置は合う。
+ */
+.ll-jump-target {
+    scroll-margin-top: 1rem;
+}
+
+.ll-jump-target:target {
+    animation: ll-jump-arrival 1.8s ease-out;
+}
+
+@keyframes ll-jump-arrival {
+    0%,
+    35% {
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-base-content) 45%, transparent);
+    }
+    100% {
+        box-shadow: 0 0 0 3px transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ll-jump-target:target {
+        animation: none;
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-base-content) 45%, transparent);
+    }
+}
+
+html:has(.ll-portal) {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:has(.ll-portal) {
+        scroll-behavior: auto;
+    }
+}
+
+/*
+ * 列の並び。いつ見るかで分けた 3 つの列に、カードを縦に積む。狭い幅では 1 列になる。
+ * 中身の無いカードは部品の側で hidden にする。カードが 1 つも無い列は消し、残りの列が幅を使う。
+ */
+.ll-portal-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    align-items: start;
+    gap: 1.75rem 1.25rem;
+}
+
+.ll-portal-columns > section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.ll-portal-columns > section > [hidden],
+.ll-portal-columns > section:not(:has(> :not(h2, [hidden]))) {
+    display: none;
+}
+
+/* 端に近い所のツールチップが、狭い幅で画面を横に広げないようにする。 */
+.ll-portal {
+    overflow-x: clip;
+}

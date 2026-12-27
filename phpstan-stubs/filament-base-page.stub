@@ -1,0 +1,23 @@
+<?php
+
+namespace Filament\Pages;
+
+/**
+ * Filament は halt() を `: void` と宣言しているが、実体は必ず Halt 例外を投げる。
+ * vendor/filament/filament/src/Pages/BasePage.php の実装は throw だけで構成される。
+ *
+ * 宣言のまま解釈すると、halt() で終わる catch 節を持つメソッドが
+ * 「戻り値の型を宣言しているのに return が無い」と判定される。
+ * これは到達しない経路への指摘であり、production コード側を歪めて黙らせるより
+ * vendor の宣言をここで補正するほうが正しい。
+ *
+ * 補正が不要になるのは Filament 自身が never を宣言したときで、そのとき本 stub は消す。
+ * 確認日 2026-09-08、filament/filament の該当実装は void のままである。
+ */
+abstract class BasePage
+{
+    /**
+     * @return never
+     */
+    protected function halt(bool $shouldRollbackDatabaseTransaction = false): void;
+}

@@ -1,0 +1,7 @@
+# bin/checks/baseline/entry-point-permission-guard.txt
+#
+# MCP and REST entry points that show no permission check and are known debt.
+# bin/checks/entry-point-permission-guard.sh reads this file.
+# One short class name per line. Each line names its repayment issue.
+# Remove the line in the change that fixes it; the check fails while a fixed entry stays here.
+

@@ -1,0 +1,4195 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to function is_object\(\) with mixed will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: app/Casts/AsColumnArrayJson.php
+
+		-
+			message: '#^Call to an undefined static method App\\Models\\Folder\:\:withoutTenancy\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 2
+			path: app/Console/Commands/AssignTenantIdToFolders.php
+
+		-
+			message: '#^Call to an undefined static method App\\Models\\Folder\:\:withoutTenancy\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Console/Commands/AssignTenantIdToLedgerDefines.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: app/Console/Commands/AttachedFiles/CheckStorageConsistency.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: app/Console/Commands/AttachedFiles/DetectDuplicateHashedBasenames.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: app/Console/Commands/AttachedFiles/DetectStuckAttachedFiles.php
+
+		-
+			message: '#^Property App\\Models\\BiActivityTransferWatermark\:\:\$last_counted_file_date \(Illuminate\\Support\\Carbon\|null\) does not accept Carbon\\Carbon\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Console/Commands/Bi/CheckActivityLogTransferGap.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/Bi/LedgerTransferCommand.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/Bi/LedgerTransferCommand.php
+
+		-
+			message: '#^Parameter \#2 \$folder of method App\\Services\\Bi\\LedgerTransferSettingService\:\:setFolderTransfer\(\) expects App\\Models\\Folder, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/Bi/LedgerTransferCommand.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),Illuminate\\Database\\Eloquent\\Model\>\:\:each\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\|string\)\: mixed, Closure\(App\\Models\\Tenant\)\: void given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/CalculateScores.php
+
+		-
+			message: '#^Call to function is_object\(\) with non\-empty\-array will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: app/Console/Commands/CheckContentAttachedStructure.php
+
+		-
+			message: '#^Property App\\Models\\Ledger\:\:\$content_attached \(array\) does not accept stdClass\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Console/Commands/CreateTestLedgerWithAttachment.php
+
+		-
+			message: '#^Property App\\Models\\Ledger\:\:\$status \(App\\Enums\\WorkflowStatus\) does not accept string\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Console/Commands/CreateTestLedgerWithAttachment.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\Ledger\\FinalizeAttachedFileProcessing\:\:extractOcrTextFromContentAttached\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: app/Console/Commands/Ledger/FinalizeAttachedFileProcessing.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LedgerDefine\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/Ledger/RegenerateLedgerDefaultSort.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Console/Commands/Ledger/RepairJsonColumns.php
+
+		-
+			message: '#^While loop condition is always true\.$#'
+			identifier: while.alwaysTrue
+			count: 1
+			path: app/Console/Commands/Phase26/MeasureEffectiveness.php
+
+		-
+			message: '#^Parameter \#1 \$ledgerId of job class App\\Jobs\\ProcessLedgerForRagJob constructor expects int in App\\Jobs\\ProcessLedgerForRagJob\:\:dispatch\(\), Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/RagBenchmarkCommand.php
+
+		-
+			message: '#^Parameter \#1 \$ledgerId of job class App\\Jobs\\ProcessLedgerForRagJob constructor expects int in App\\Jobs\\ProcessLedgerForRagJob\:\:dispatchSync\(\), Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/RagBenchmarkCommand.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/RagChunkExistingLedgersCommand.php
+
+		-
+			message: '#^Call to method Illuminate\\Support\\Collection\<\(int\|string\),Illuminate\\Database\\Eloquent\\Model\>\:\:isEmpty\(\) will always evaluate to false\.$#'
+			identifier: method.impossibleType
+			count: 1
+			path: app/Console/Commands/ResetScores.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),Illuminate\\Database\\Eloquent\\Model\>\:\:each\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\|string\)\: mixed, Closure\(App\\Models\\Tenant\)\: void given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/ResetScores.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Console/Commands/TestMroongaSearch.php
+
+		-
+			message: '#^Match arm comparison between \$this\(App\\Enums\\FolderPermissionType\)&App\\Enums\\FolderPermissionType\:\:NOTIFY_OFF and App\\Enums\\FolderPermissionType\:\:NOTIFY_OFF is always true\.$#'
+			identifier: match.alwaysTrue
+			count: 2
+			path: app/Enums/FolderPermissionType.php
+
+		-
+			message: '#^Method App\\Exports\\LedgerExport\:\:query\(\) should return Illuminate\\Database\\Query\\Builder but returns Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Ledger\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Exports/LedgerExport.php
+
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\AdminAnnouncementBannerSettings\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Filament/Pages/AdminAnnouncementBannerSettings.php
+
+		-
+			message: '#^Call to an undefined static method App\\Models\\Folder\:\:fixtree\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Filament/Pages/Dashboard.php
+
+		-
+			message: '#^Relation ''organizations'' is not found in App\\Models\\Role model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Filament/Pages/RoleParticipants.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Tenant\|Stancl\\Tenancy\\Database\\TenantCollection\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/AdminAnnouncementResource.php
+
+		-
+			message: '#^Parameter \#1 \$array \(array\{0\?\: array\{label\: mixed, url\: mixed\}\}\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: app/Filament/Resources/AdminAnnouncementResource.php
+
+		-
+			message: '#^Cannot access property \$status on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Filament/Resources/AdminAnnouncementResource/Pages/EditAdminAnnouncement.php
+
+		-
+			message: '#^Cannot call method displayStatusKey\(\) on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Resources/AdminAnnouncementResource/Pages/EditAdminAnnouncement.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Filament/Resources/AutoLinkResource.php
+
+		-
+			message: '#^Parameter \#2 \$subject of function preg_match expects string, null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/AutoLinkResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Filament/Resources/AutoLinkResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$parent\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/FolderResource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:requiredApproverRoles\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Filament/Resources/FolderResource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:requiredInspectorRoles\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Filament/Resources/FolderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Folder\:\:\$depth\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/FolderResource/Pages/ListFolders.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Filament/Resources/FolderResource/RelationManagers/NotificationSettingsRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$permission\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/FolderResource/RelationManagers/NotificationSettingsRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$role_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Resources/FolderResource/RelationManagers/NotificationSettingsRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 5
+			path: app/Filament/Resources/FolderResource/RelationManagers/RoleFolderPermissionRelationManager.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Tenant\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/HangingAttachedFileResource.php
+
+		-
+			message: '#^Access to an undefined property Filament\\Tables\\Contracts\\HasTable\:\:\$activeTab\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/HangingAttachedFileResource.php
+
+		-
+			message: '#^Call to an undefined method Filament\\Tables\\Contracts\\HasTable\:\:openInspector\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/HangingAttachedFileResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/OrganizationResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$org_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/OrganizationResource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:descendantsAndSelf\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/OrganizationResource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:syncRolesWithLogging\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/OrganizationResource/Pages/CreateOrganization.php
+
+		-
+			message: '#^Cannot call method syncRolesWithLogging\(\) on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Resources/OrganizationResource/Pages/EditOrganization.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Organization\:\:\$depth\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/OrganizationResource/Pages/ListOrganizations.php
+
+		-
+			message: '#^Call to an undefined static method App\\Models\\Organization\:\:withDepth\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Filament/Resources/OrganizationResource/Pages/ListOrganizations.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Resources/OrganizationResource/RelationManagers/ChildrenRelationManager.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:ancestorsAndSelf\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/OrganizationResource/RelationManagers/ChildrenRelationManager.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:children\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/OrganizationResource/RelationManagers/ChildrenRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Filament/Resources/OrganizationResource/RelationManagers/UserRelationManager.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:users\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/OrganizationResource/RelationManagers/UserRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$guard_name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/RoleResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Resources/RoleResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$folder\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Resources/RoleResource/RelationManagers/FolderPermissionRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$folder_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/RoleResource/RelationManagers/FolderPermissionRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 16
+			path: app/Filament/Resources/RoleResource/RelationManagers/FolderPermissionRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Resources/RoleResource/RelationManagers/FolderPermissionRelationManager.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Resources/RoleResource/RelationManagers/FolderPermissionRelationManager.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>title" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Resources/RoleResource/RelationManagers/FolderPermissionRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$folder\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/RoleResource/RelationManagers/NotificationSettingsRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 7
+			path: app/Filament/Resources/RoleResource/RelationManagers/NotificationSettingsRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Resources/RoleResource/RelationManagers/NotificationSettingsRelationManager.php
+
+		-
+			message: '#^Call to an undefined method App\\Filament\\Resources\\RoleResource\\RelationManagers\\NotificationSettingsRelationManager\:\:refresh\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/RoleResource/RelationManagers/NotificationSettingsRelationManager.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Resources/RoleResource/RelationManagers/NotificationSettingsRelationManager.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Resources/RoleResource/RelationManagers/NotificationSettingsRelationManager.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>title" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Resources/RoleResource/RelationManagers/NotificationSettingsRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$full_name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/RoleResource/RelationManagers/OrganizationRelationManager.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:organizations\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/RoleResource/RelationManagers/OrganizationRelationManager.php
+
+		-
+			message: '#^Call to an undefined static method Filament\\Resources\\RelationManagers\\RelationManager\:\:getEloquentQuery\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Filament/Resources/RoleResource/RelationManagers/OrganizationRelationManager.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:each\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: mixed, Closure\(App\\Models\\Organization\)\: App\\Models\\Organization given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/RoleResource/RelationManagers/OrganizationRelationManager.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:users\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/RoleResource/RelationManagers/UserRelationManager.php
+
+		-
+			message: '#^Call to an undefined static method Filament\\Resources\\RelationManagers\\RelationManager\:\:getEloquentQuery\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Filament/Resources/RoleResource/RelationManagers/UserRelationManager.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Synonym\\Word\|Illuminate\\Database\\Eloquent\\Collection\<\(int\|string\), App\\Models\\Synonym\\Word\>\:\:\$synonyms\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Synonym/WordResource/RelationManagers/SynonymsRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$word\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Synonym/WordResource/RelationManagers/SynonymsRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/UserResource.php
+
+		-
+			message: '#^Undefined variable\: \$this$#'
+			identifier: variable.undefined
+			count: 1
+			path: app/Filament/Resources/UserResource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:syncRolesWithLogging\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/UserResource/Pages/CreateUser.php
+
+		-
+			message: '#^Cannot access property \$id on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Filament/Resources/UserResource/Pages/EditUser.php
+
+		-
+			message: '#^Cannot call method syncRolesWithLogging\(\) on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Resources/UserResource/Pages/EditUser.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Filament/Resources/UserResource/RelationManagers/OrganizationRelationManager.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:assignOrganization\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/UserResource/RelationManagers/OrganizationRelationManager.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:organizations\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Filament/Resources/UserResource/RelationManagers/OrganizationRelationManager.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:removeOrganization\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/UserResource/RelationManagers/OrganizationRelationManager.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:each\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: mixed, Closure\(App\\Models\\Organization\)\: mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/UserResource/RelationManagers/OrganizationRelationManager.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:createToken\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/UserResource/RelationManagers/TokensRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$pivot\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Filament/Tables/Actions/DeleteNotification.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Tenant\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Widgets/DashboardLinksWidget.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Helpers/ActivityLogFormatter.php
+
+		-
+			message: '#^Call to function is_array\(\) with bool\|string\|null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: app/Helpers/ActivityLogFormatter.php
+
+		-
+			message: '#^Call to function is_object\(\) with bool\|string\|null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: app/Helpers/ActivityLogFormatter.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 2
+			path: app/Helpers/ActivityLogFormatter.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Helpers/ActivityLogFormatter.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Helpers/LedgerDefineBackgroundImageUrlHelper.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Helpers/SearchHelper.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 1
+			path: app/Helpers/Version.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Enums\\WorkflowStatus\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 4
+			path: app/Http/Controllers/Api/V1/LedgerController.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LedgerDefine\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Api/V1/LedgerController.php
+
+		-
+			message: '#^Parameter \#1 \$user of class Illuminate\\Auth\\Events\\Verified constructor expects Illuminate\\Contracts\\Auth\\MustVerifyEmail, App\\Ldap\\User\|App\\Models\\User\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Auth/VerifyEmailController.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Requests\\Folder\\UpdateRequest\:\:folderId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Folder/UpdateController.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Requests\\Folder\\UpdateRequest\:\:title\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Folder/UpdateController.php
+
+		-
+			message: '#^Parameter \#1 \$view of static method Illuminate\\View\\Factory\:\:make\(\) expects view\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Folder/UpdateController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\FolderController\:\:create\(\) should return Illuminate\\Http\\Response but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Http/Controllers/FolderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\FolderController\:\:destroy\(\) should return Illuminate\\Http\\Response but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Http/Controllers/FolderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\FolderController\:\:edit\(\) should return Illuminate\\Http\\Response but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Http/Controllers/FolderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\FolderController\:\:index\(\) should return Illuminate\\Http\\Response but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Http/Controllers/FolderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\FolderController\:\:show\(\) should return Illuminate\\Http\\Response but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Http/Controllers/FolderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\FolderController\:\:store\(\) should return Illuminate\\Http\\Response but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Http/Controllers/FolderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\FolderController\:\:update\(\) should return Illuminate\\Http\\Response but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Http/Controllers/FolderController.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: app/Http/Controllers/Ledger/CreateController.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: app/Http/Controllers/Ledger/DuplicateController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Ledger\\IndexController\:\:__invoke\(\) should return Illuminate\\Http\\Response but returns Illuminate\\View\\View\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Ledger/IndexController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Ledger\\SearchController\:\:__invoke\(\) should return Illuminate\\Http\\Response but returns Illuminate\\View\\View\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Ledger/SearchController.php
+
+		-
+			message: '#^PHPDoc tag @param for parameter \$request with type Illuminate\\Http\\Request is not subtype of native type App\\Http\\Requests\\Ledger\\SearchRequest\.$#'
+			identifier: parameter.phpDocType
+			count: 1
+			path: app/Http/Controllers/Ledger/SearchController.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: app/Http/Controllers/Ledger/ShowController.php
+
+		-
+			message: '#^Variable \$ledger in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: app/Http/Controllers/Ledger/ShowController.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: app/Http/Controllers/Ledger/UpdateController.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: app/Http/Controllers/LedgerDefine/UpdateController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\LedgerDiff\\ShowController\:\:__invoke\(\) should return Illuminate\\Http\\Response but returns Illuminate\\Contracts\\View\\View\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/LedgerDiff/ShowController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Tenant\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/LedgerLookupController.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Http/Controllers/LedgerLookupController.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Http/Controllers/LedgerLookupController.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/SynonymController.php
+
+		-
+			message: '#^Variable \$word might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: app/Http/Controllers/SynonymController.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Http/Requests/Api/V1/Etl/AllowListedEtlRequest.php
+
+		-
+			message: '#^Call to an undefined method Stancl\\Tenancy\\Tenancy\:\:tenant\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: app/Http/Requests/Auth/LoginRequest.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 1
+			path: app/Http/Requests/Auth/LoginRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\Folder\\UpdateRequest\:\:authorize\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Http/Requests/Folder/UpdateRequest.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-falsy\-string will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: app/Http/Requests/Ledger/SearchRequest.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function array_filter expects \(callable\(string\)\: bool\)\|null, ''strlen'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Requests/Ledger/SearchRequest.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Api\\V1\\LedgerDefineResource\:\:\$column_define\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/LedgerDefineResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Api\\V1\\LedgerDefineResource\:\:\$create_description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/LedgerDefineResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Api\\V1\\LedgerDefineResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/LedgerDefineResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Api\\V1\\LedgerDefineResource\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/LedgerDefineResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Api\\V1\\LedgerDetailResource\:\:\$content\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/LedgerDetailResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Api\\V1\\LedgerDetailResource\:\:\$content_attached\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/LedgerDetailResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Api\\V1\\LedgerDetailResource\:\:\$define\.$#'
+			identifier: property.notFound
+			count: 8
+			path: app/Http/Resources/Api/V1/LedgerDetailResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Api\\V1\\LedgerDetailResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/LedgerDetailResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Api\\V1\\LedgerDetailResource\:\:\$latestDiff\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/LedgerDetailResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Api\\V1\\LedgerDetailResource\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/LedgerDetailResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Api\\V1\\LedgerDetailResource\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/LedgerDetailResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Api\\V1\\LedgerDetailResource\:\:\$version\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/LedgerDetailResource.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Resources\\Api\\V1\\LedgerDetailResource\:\:isLocked\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/LedgerDetailResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Resources/Api/V1/LedgerDetailResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Api\\V1\\LedgerResource\:\:\$content\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/LedgerResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Api\\V1\\LedgerResource\:\:\$content_attached\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/LedgerResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Api\\V1\\LedgerResource\:\:\$define\.$#'
+			identifier: property.notFound
+			count: 7
+			path: app/Http/Resources/Api/V1/LedgerResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Api\\V1\\LedgerResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/LedgerResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Api\\V1\\LedgerResource\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/LedgerResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\LedgerResource\:\:\$content\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/LedgerResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\LedgerResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/LedgerResource.php
+
+		-
+			message: '#^Binary operation "\+" between int\|list\<array\{ledger_id\: int, field\: string, from\: int, to\: int\}\> and int\<1, max\> results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: app/Imports/LedgerImport.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Imports/LedgerImportPreflight.php
+
+		-
+			message: '#^Instanceof between App\\Enums\\WorkflowStatus and App\\Enums\\WorkflowStatus will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: app/Imports/LedgerImportPreflight.php
+
+		-
+			message: '#^Parameter \#3 \$deleted of class App\\Imports\\LedgerImportTargets constructor expects array\<int, true\>, array\<int, bool\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Imports/LedgerImportTargets.php
+
+		-
+			message: '#^Argument of an invalid type Vaites\\ApacheTika\\Metadata\\MetadataInterface supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: app/Jobs/Ledger/ProcessAttachedFile.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Jobs/Ledger/ProcessAttachedFile.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array\<int, non\-empty\-array\<mixed\>\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Jobs/Ledger/ProcessAttachedFile.php
+
+		-
+			message: '#^Call to function is_object\(\) with Vaites\\ApacheTika\\Metadata\\MetadataInterface will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: app/Jobs/Ledger/ProcessAttachedFile.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 2
+			path: app/Jobs/Ledger/ProcessAttachedFile.php
+
+		-
+			message: '#^Method App\\Jobs\\Ledger\\ProcessAttachedFile\:\:shouldProcessWithVlm\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: app/Jobs/Ledger/ProcessAttachedFile.php
+
+		-
+			message: '#^Property App\\Models\\AttachedFile\:\:\$status \(App\\Enums\\AttachedFileStatus\) does not accept string\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Jobs/Ledger/ProcessAttachedFile.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Jobs/Ledger/ProcessVlmExtraction.php
+
+		-
+			message: '#^Variable \$columnDefinesData in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: app/Jobs/ProcessLedgerForRagJob.php
+
+		-
+			message: '#^Method App\\Jobs\\RefreshColumnNameSuggestionsCache\:\:uniqueVia\(\) should return Illuminate\\Cache\\Repository but returns Illuminate\\Contracts\\Cache\\Repository\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Jobs/RefreshColumnNameSuggestionsCache.php
+
+		-
+			message: '#^Call to function method_exists\(\) with \$this\(App\\Livewire\\AttachedFile\\FileInspector\) and ''getPerformanceConte…'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Livewire/AttachedFile/FileInspector.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: app/Livewire/AttachedFile/FileInspector.php
+
+		-
+			message: '#^Offset ''ocr''\|''tika''\|''vlm'' on array\{vlm\: \(array\|string\), ocr\: \(array\|string\), tika\: \(array\|string\)\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Livewire/AttachedFile/FileInspector.php
+
+		-
+			message: '#^Parameter \#1 \$payload of method App\\Livewire\\AttachedFile\\FileInspector\:\:openInspector\(\) expects array\|null, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Livewire/AttachedFile/FileInspector.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Livewire/AttachedFile/FileInspector.php
+
+		-
+			message: '#^Constant App\\Livewire\\Common\\ActivityHistoryDisplay\:\:TEXT_COLOR_ERROR is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: app/Livewire/Common/ActivityHistoryDisplay.php
+
+		-
+			message: '#^Constant App\\Livewire\\Common\\ActivityHistoryDisplay\:\:TEXT_COLOR_INFO is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: app/Livewire/Common/ActivityHistoryDisplay.php
+
+		-
+			message: '#^Constant App\\Livewire\\Common\\ActivityHistoryDisplay\:\:TEXT_COLOR_NEUTRAL is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: app/Livewire/Common/ActivityHistoryDisplay.php
+
+		-
+			message: '#^Constant App\\Livewire\\Common\\ActivityHistoryDisplay\:\:TEXT_COLOR_SUCCESS is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: app/Livewire/Common/ActivityHistoryDisplay.php
+
+		-
+			message: '#^Constant App\\Livewire\\Common\\ActivityHistoryDisplay\:\:TEXT_STYLE_ITALIC_MUTED is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: app/Livewire/Common/ActivityHistoryDisplay.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:reject\(\) expects bool\|\(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: bool\)\|Illuminate\\Database\\Eloquent\\Model, Closure\(App\\Models\\CustomActivity\)\: bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Livewire/Common/ActivityHistoryDisplay.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: app/Livewire/Common/ActivityHistoryDisplay.php
+
+		-
+			message: '#^Cannot call method toHtml\(\) on SimpleSoftwareIO\\QrCode\\Illuminate\\Support\\HtmlString\|string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Livewire/Common/PageQrCode.php
+
+		-
+			message: '#^Generic type Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\<App\\Models\\User\> in PHPDoc tag @return does not specify all template types of interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\: TKey, TValue$#'
+			identifier: generics.lessTypes
+			count: 1
+			path: app/Livewire/Common/PermissionDisplay.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(Collection\<object\{\.\.\.\}\>\)\: Unexpected token "\.\.\.", expected type at offset 130 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Livewire/Common/PermissionDisplay.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(Collection\<object\{\.\.\.\}\>\)\: Unexpected token "\.\.\.", expected type at offset 133 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Livewire/Common/PermissionDisplay.php
+
+		-
+			message: '#^Relation ''folder'' is not found in App\\Models\\LedgerDefine model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Livewire/Common/PermissionDisplay.php
+
+		-
+			message: '#^Type App\\Models\\User in generic type Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\<App\\Models\\User\> in PHPDoc tag @return is not subtype of template type TKey of \(int\|string\) of interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\.$#'
+			identifier: generics.notSubtype
+			count: 1
+			path: app/Livewire/Common/PermissionDisplay.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Folder\>\:\:toTree\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Livewire/Folder/FolderForm.php
+
+		-
+			message: '#^Instanceof between App\\Models\\Folder and App\\Models\\Folder will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: app/Livewire/Folder/FolderForm.php
+
+		-
+			message: '#^Access to an undefined property App\\Livewire\\Ledger\\CreateColumn\:\:\$prefillUrlLength\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Ledger/CreateColumn.php
+
+		-
+			message: '#^Call to an undefined method App\\Livewire\\Ledger\\CreateColumn\:\:saveChanges\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Livewire/Ledger/CreateColumn.php
+
+		-
+			message: '#^Call to an undefined method App\\Livewire\\Ledger\\CreateColumn\:\:saveChangesAndReturnToDraft\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Livewire/Ledger/CreateColumn.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: app/Livewire/Ledger/CreateColumn.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Livewire/Ledger/CreateColumn.php
+
+		-
+			message: '#^Parameter \#1 \$value of function collect expects Illuminate\\Contracts\\Support\\Arrayable\<\(int\|string\), mixed\>\|iterable\<\(int\|string\), mixed\>\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Livewire/Ledger/CreateColumn.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function array_filter expects \(callable\(mixed\)\: bool\)\|null, ''strlen'' given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Livewire/Ledger/CreateColumn.php
+
+		-
+			message: '#^Access to an undefined property App\\Livewire\\Ledger\\Export\:\:\$exportBatch\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Ledger/Export.php
+
+		-
+			message: '#^Call to function is_array\(\) with string will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: app/Livewire/Ledger/Export.php
+
+		-
+			message: '#^Variable \$filter on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: app/Livewire/Ledger/Export.php
+
+		-
+			message: '#^Variable \$keywords on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: app/Livewire/Ledger/Export.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\HasMany\:\:withTrashed\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Livewire/Ledger/LedgerDiffViewer.php
+
+		-
+			message: '#^Relation ''modifier'' is not found in App\\Models\\LedgerDiff model\.$#'
+			identifier: larastan.relationExistence
+			count: 3
+			path: app/Livewire/Ledger/LedgerDiffViewer.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between array and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Livewire/Ledger/LedgerDiffViewer.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 4
+			path: app/Livewire/Ledger/LedgerDiffViewer.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$comments\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Livewire/Ledger/LedgerHistoryManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Ledger/LedgerHistoryManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$modifier_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Livewire/Ledger/LedgerHistoryManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$version\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Livewire/Ledger/LedgerHistoryManager.php
+
+		-
+			message: '#^Call to an undefined static method App\\Models\\LedgerDiff\:\:withoutTenancy\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Livewire/Ledger/LedgerHistoryManager.php
+
+		-
+			message: '#^Call to function is_int\(\) with null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: app/Livewire/Ledger/LedgerHistoryManager.php
+
+		-
+			message: '#^Call to function method_exists\(\) with \$this\(App\\Livewire\\Ledger\\LedgerHistoryManager\) and ''getPerformanceConte…'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Livewire/Ledger/LedgerHistoryManager.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Livewire/Ledger/LedgerHistoryManager.php
+
+		-
+			message: '#^Parameter \#2 \$comparisonTargetDiff of method App\\Services\\Ledger\\LedgerDiffProcessor\:\:prepareContentDiff\(\) expects App\\Models\\LedgerDiff\|null, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Livewire/Ledger/LedgerHistoryManager.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Livewire/Ledger/LedgerHistoryManager.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>value" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Livewire/Ledger/LedgerHistoryManager.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LedgerDefine\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Livewire/Ledger/LedgerHistoryManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$conditions\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Ledger/LedgerIndexComponent.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Ledger/LedgerIndexComponent.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Ledger/LedgerIndexComponent.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Livewire/Ledger/LedgerIndexComponent.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Ledger/LedgerIndexComponent.php
+
+		-
+			message: '#^Call to function method_exists\(\) with \$this\(App\\Livewire\\Ledger\\LedgerIndexComponent\) and ''getPerformanceConte…'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Livewire/Ledger/LedgerIndexComponent.php
+
+		-
+			message: '#^Offset ''items'' on array\{total\: int, overflow\: int, items\: array\<int, array\{id\: int, label\: string\}\>\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Livewire/Ledger/LedgerIndexComponent.php
+
+		-
+			message: '#^Offset ''overflow'' on array\{total\: int, overflow\: int, items\: array\<int, array\{id\: int, label\: string\}\>\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Livewire/Ledger/LedgerIndexComponent.php
+
+		-
+			message: '#^Offset ''total'' on array\{total\: int, overflow\: int, items\: array\<int, array\{id\: int, label\: string\}\>\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Livewire/Ledger/LedgerIndexComponent.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<\(int\|string\),Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 2
+			path: app/Livewire/Ledger/LedgerIndexComponent.php
+
+		-
+			message: '#^Relation ''ledgers'' is not found in App\\Models\\LedgerDefine model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Livewire/Ledger/LedgerIndexComponent.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 2
+			path: app/Livewire/Ledger/LedgerIndexComponent.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\|Stancl\\Tenancy\\Contracts\\Tenant\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Livewire/Ledger/ModifyColumn.php
+
+		-
+			message: '#^Cannot access property \$value on null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Livewire/Ledger/ModifyColumn.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>mime" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Livewire/Ledger/ModifyColumn.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>original_mime_type" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Livewire/Ledger/ModifyColumn.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\|Stancl\\Tenancy\\Contracts\\Tenant\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Ledger/RecordsTable.php
+
+		-
+			message: '#^Call to function method_exists\(\) with \$this\(App\\Livewire\\Ledger\\RecordsTable\) and ''getPerformanceConte…'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Livewire/Ledger/RecordsTable.php
+
+		-
+			message: '#^Method App\\Livewire\\Ledger\\RecordsTable\:\:isPurelyNumericAutoNumber\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: app/Livewire/Ledger/RecordsTable.php
+
+		-
+			message: '#^Method App\\Livewire\\Ledger\\RecordsTable\:\:lastPage\(\) should return int but returns float\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Livewire/Ledger/RecordsTable.php
+
+		-
+			message: '#^Offset ''cache_hit'' on array\{stats_compute_ms\: float, grouping_ms\: float, cache_hit\: bool\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Livewire/Ledger/RecordsTable.php
+
+		-
+			message: '#^Offset ''stats_compute_ms'' on array\{stats_compute_ms\: float, grouping_ms\: float, cache_hit\: bool\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Livewire/Ledger/RecordsTable.php
+
+		-
+			message: '#^Property App\\Livewire\\Ledger\\RecordsTable\:\:\$savedUseSynonymState is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Livewire/Ledger/RecordsTable.php
+
+		-
+			message: '#^Property App\\Livewire\\Ledger\\RecordsTable\:\:\$synonymService is unused\.$#'
+			identifier: property.unused
+			count: 1
+			path: app/Livewire/Ledger/RecordsTable.php
+
+		-
+			message: '#^Relation ''ledgers'' is not found in App\\Models\\LedgerDefine model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Livewire/Ledger/RecordsTable.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Livewire/Ledger/RecordsTable.php
+
+		-
+			message: '#^Variable \$ledgerRecordsQueryCountDurationMs on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: app/Livewire/Ledger/RecordsTable.php
+
+		-
+			message: '#^Variable \$ledgerRecordsQueryPaginateDurationMs on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: app/Livewire/Ledger/RecordsTable.php
+
+		-
+			message: '#^Variable \$ledgerRecordsQueryPrepDurationMs on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: app/Livewire/Ledger/RecordsTable.php
+
+		-
+			message: '#^Variable \$missingDefineFetchDurationMs on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: app/Livewire/Ledger/RecordsTable.php
+
+		-
+			message: '#^Variable \$pageLedgerDefineCount on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: app/Livewire/Ledger/RecordsTable.php
+
+		-
+			message: '#^Variable \$relatedLedgerDefineIdsDurationMs on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: app/Livewire/Ledger/RecordsTable.php
+
+		-
+			message: '#^Variable \$searchTargetLedgerDefineIds on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: app/Livewire/Ledger/RecordsTable.php
+
+		-
+			message: '#^Property App\\Livewire\\Ledger\\RelatedLedgers\:\:\$lastError is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Livewire/Ledger/RelatedLedgers.php
+
+		-
+			message: '#^Relation ''folder'' is not found in App\\Models\\LedgerDefine model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Livewire/Ledger/RelatedLedgers.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Livewire/Ledger/RelatedLedgers.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: app/Livewire/Ledger/Show.php
+
+		-
+			message: '#^Relation ''modifier'' is not found in App\\Models\\LedgerDiff model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Livewire/Ledger/Show.php
+
+		-
+			message: '#^Access to an undefined property App\\Livewire\\Ledger\\ShowDiff\:\:\$attachmentIdMap\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Livewire/Ledger/ShowDiff.php
+
+		-
+			message: '#^Relation ''modifier'' is not found in App\\Models\\LedgerDiff model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Livewire/Ledger/ShowDiff.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Ledger/V2/IndexManager.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:isRoot\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Livewire/Ledger/V2/IndexManager.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with int will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Livewire/Ledger/V2/IndexManager.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between non\-empty\-string and '''' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Livewire/Ledger/V2/IndexManager.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 2
+			path: app/Livewire/Ledger/V2/RelatedPanel.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$comments\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Livewire/Ledger/WorkflowHistoryList.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$modifier_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Livewire/Ledger/WorkflowHistoryList.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Livewire/Ledger/WorkflowHistoryList.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$version\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Livewire/Ledger/WorkflowHistoryList.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LedgerDefine\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Livewire/Ledger/WorkflowStatusCard.php
+
+		-
+			message: '#^Property App\\Models\\LedgerDefine\:\:\$column_define \(Illuminate\\Support\\Collection\<int, App\\Models\\ColumnDefine\>\) does not accept array\<int, array\<string, mixed\>\>\.$#'
+			identifier: assign.propertyType
+			count: 2
+			path: app/Livewire/LedgerDefine/ModifyColumn.php
+
+		-
+			message: '#^Variable \$currentFolder in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: app/Livewire/LedgerDefine/RecordsTable.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Folder\>\:\:withDepth\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Livewire/MyPortal.php
+
+		-
+			message: '#^Property App\\Livewire\\MyPortal\:\:\$folderFilterIndex \(array\<int, string\>\) does not accept array\<string, array\<int, array\<string, array\<int, array\<string, array\<int, string\>\|int\|string\>\>\|string\>\|int\|null\>\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Livewire/MyPortal.php
+
+		-
+			message: '#^Property App\\Livewire\\MyPortal\:\:\$folderFilterIndex \(array\<int, string\>\) does not accept default value of type array\<string, array\>\.$#'
+			identifier: property.defaultValue
+			count: 1
+			path: app/Livewire/MyPortal.php
+
+		-
+			message: '#^Relation ''ledgerDefines'' is not found in App\\Models\\Folder model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Livewire/MyPortal.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Livewire/MyPortal.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$displayData\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Notifications/NotificationList.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Support\\Collection\<\(int\|string\), mixed\>\:\:paginate\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Livewire/Notifications/NotificationList.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Livewire/Notifications/NotificationList.php
+
+		-
+			message: '#^Attribute class App\\Livewire\\Notifications\\Computed does not exist\.$#'
+			identifier: attribute.notFound
+			count: 1
+			path: app/Livewire/Notifications/Settings.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$folders_tree\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/TenantSwitcher.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/TenantSwitcher.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$is_member\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/TenantSwitcher.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Collection\<\(int\|string\), App\\Models\\Folder\>\:\:toTree\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Livewire/TenantSwitcher.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:run\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Livewire/TenantSwitcher.php
+
+		-
+			message: '#^Call to function method_exists\(\) with \$this\(App\\Livewire\\Ledger\\CreateColumn\) and ''updateContentStatus…'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Livewire/Traits/HandlesFormInitialization.php
+
+		-
+			message: '#^Call to function method_exists\(\) with \$this\(App\\Livewire\\Ledger\\CreateColumn\) and ''expandErrorGroups'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Livewire/Traits/HandlesValidationUX.php
+
+		-
+			message: '#^Call to function property_exists\(\) with \$this\(App\\Livewire\\Ledger\\CreateColumn\) and ''collapsedStates'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Livewire/Traits/HandlesValidationUX.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Livewire/Workflow/OtherRelatedTasksList.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LedgerDefine\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 3
+			path: app/Livewire/Workflow/OtherRelatedTasksList.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Ledger\:\:\$required_roles_progress_summary\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Livewire/Workflow/PendingList.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$inspector_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Livewire/Workflow/PendingList.php
+
+		-
+			message: '#^Attribute class App\\Livewire\\Workflow\\Locked does not exist\.$#'
+			identifier: attribute.notFound
+			count: 1
+			path: app/Livewire/Workflow/PendingList.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\:\:getCollection\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Livewire/Workflow/PendingList.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: app/Livewire/Workflow/PendingList.php
+
+		-
+			message: '#^PHPDoc tag @var for property App\\Livewire\\Workflow\\PendingList\:\:\$comments with type mixed is not subtype of native type string\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Livewire/Workflow/PendingList.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LedgerDefine\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Livewire/Workflow/PendingList.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$custom_organization_name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Workflow/WorkflowAssigneeSelect.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$custom_reason_presentations\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Workflow/WorkflowAssigneeSelect.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$custom_reasons\.$#'
+			identifier: property.notFound
+			count: 8
+			path: app/Livewire/Workflow/WorkflowAssigneeSelect.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$custom_roles_string\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Workflow/WorkflowAssigneeSelect.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$custom_sort_priority\.$#'
+			identifier: property.notFound
+			count: 6
+			path: app/Livewire/Workflow/WorkflowAssigneeSelect.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$approver_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Workflow/WorkflowAssigneeSelect.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$custom_reasons\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Workflow/WorkflowAssigneeSelect.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$custom_sort_priority\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Workflow/WorkflowAssigneeSelect.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Livewire/Workflow/WorkflowAssigneeSelect.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$inspector_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Workflow/WorkflowAssigneeSelect.php
+
+		-
+			message: '#^Relation ''organizations'' is not found in App\\Models\\User model\.$#'
+			identifier: larastan.relationExistence
+			count: 4
+			path: app/Livewire/Workflow/WorkflowAssigneeSelect.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Livewire/Workflow/WorkflowAssigneeSelect.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 2
+			path: app/Mail/TaskClaimedMail.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 3
+			path: app/Mail/TaskClaimedMail.php
+
+		-
+			message: '#^Cannot access property \$creator on null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Mail/WorkflowActionMail.php
+
+		-
+			message: '#^Cannot access property \$define on null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Mail/WorkflowActionMail.php
+
+		-
+			message: '#^Cannot access property \$id on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Mail/WorkflowActionMail.php
+
+		-
+			message: '#^Cannot access property \$ledger on null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Mail/WorkflowActionMail.php
+
+		-
+			message: '#^Expression on left side of \?\? is always null\.$#'
+			identifier: nullCoalesce.expr
+			count: 2
+			path: app/Mail/WorkflowActionMail.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Mail/WorkflowActionMail.php
+
+		-
+			message: '#^Instanceof between string and App\\Models\\Ledger will always evaluate to false\.$#'
+			identifier: instanceof.alwaysFalse
+			count: 2
+			path: app/Mail/WorkflowActionMail.php
+
+		-
+			message: '#^Instanceof between string and App\\Models\\LedgerDiff will always evaluate to false\.$#'
+			identifier: instanceof.alwaysFalse
+			count: 2
+			path: app/Mail/WorkflowActionMail.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 6
+			path: app/Mail/WorkflowActionMail.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Mail/WorkflowActionMail.php
+
+		-
+			message: '#^Variable \$ledgerTitle on left side of \?\? always exists and is always null\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: app/Mail/WorkflowActionMail.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Mcp/Tools/ClaimWorkflowTaskTool.php
+
+		-
+			message: '#^Match arm comparison between ''approved''\|''draft''\|''none''\|''pending_approval''\|''pending_inspection'' and ''PENDING_APPROVAL'' is always false\.$#'
+			identifier: match.alwaysFalse
+			count: 1
+			path: app/Mcp/Tools/ClaimWorkflowTaskTool.php
+
+		-
+			message: '#^Match arm comparison between ''approved''\|''draft''\|''none''\|''pending_approval''\|''pending_inspection'' and ''PENDING_INSPECTION'' is always false\.$#'
+			identifier: match.alwaysFalse
+			count: 1
+			path: app/Mcp/Tools/ClaimWorkflowTaskTool.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 2
+			path: app/Mcp/Tools/ClaimWorkflowTaskTool.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
+			count: 1
+			path: app/Mcp/Tools/ClaimWorkflowTaskTool.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Mcp/Tools/ExecuteApprovalTool.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 2
+			path: app/Mcp/Tools/ExecuteApprovalTool.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
+			count: 1
+			path: app/Mcp/Tools/ExecuteApprovalTool.php
+
+		-
+			message: '#^Method App\\Mcp\\Tools\\GetClientBootstrapManifestTool\:\:schema\(\) should return array\<string, Illuminate\\Contracts\\JsonSchema\\JsonSchema\> but returns array\<string, Illuminate\\JsonSchema\\Types\\StringType\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Mcp/Tools/GetClientBootstrapManifestTool.php
+
+		-
+			message: '#^Method App\\Mcp\\Tools\\GetFolderStatsTool\:\:schema\(\) should return array\<string, Illuminate\\Contracts\\JsonSchema\\JsonSchema\> but returns array\<string, Illuminate\\JsonSchema\\Types\\StringType\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Mcp/Tools/GetFolderStatsTool.php
+
+		-
+			message: '#^Method App\\Mcp\\Tools\\GetFoldersTool\:\:schema\(\) should return array\<string, Illuminate\\Contracts\\JsonSchema\\JsonSchema\> but returns array\<string, Illuminate\\JsonSchema\\Types\\StringType\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Mcp/Tools/GetFoldersTool.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{id\: int, title\: string, path\: non\-falsy\-string, parent_id\: int\|null\}, Closure\(App\\Models\\Folder\)\: array\{id\: int, title\: string, path\: non\-falsy\-string, parent_id\: int\|null\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Mcp/Tools/GetFoldersTool.php
+
+		-
+			message: '#^Call to function is_array\(\) with App\\Models\\ColumnDefine\|null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: app/Mcp/Tools/GetLedgerDetailTool.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 2
+			path: app/Mcp/Tools/GetLedgerDetailTool.php
+
+		-
+			message: '#^Method App\\Mcp\\Tools\\GetLedgerDetailTool\:\:schema\(\) should return array\<string, Illuminate\\Contracts\\JsonSchema\\JsonSchema\> but returns array\<string, Illuminate\\JsonSchema\\Types\\ArrayType\|Illuminate\\JsonSchema\\Types\\BooleanType\|Illuminate\\JsonSchema\\Types\\IntegerType\|Illuminate\\JsonSchema\\Types\\StringType\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Mcp/Tools/GetLedgerDetailTool.php
+
+		-
+			message: '#^Offset ''id'' on \*NEVER\* in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: app/Mcp/Tools/GetLedgerDetailTool.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type App\\Enums\\WorkflowStatus\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 3
+			path: app/Mcp/Tools/GetLedgerDetailTool.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LedgerDefine\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Mcp/Tools/GetLedgerDetailTool.php
+
+		-
+			message: '#^Method App\\Mcp\\Tools\\GetLedgerStatsTool\:\:schema\(\) should return array\<string, Illuminate\\Contracts\\JsonSchema\\JsonSchema\> but returns array\<string, Illuminate\\JsonSchema\\Types\\StringType\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Mcp/Tools/GetLedgerStatsTool.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Mcp/Tools/GetPendingApprovalsTool.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 2
+			path: app/Mcp/Tools/GetPendingApprovalsTool.php
+
+		-
+			message: '#^Parameter \#1 \$days of static method App\\Mcp\\Helpers\\TranslationHelper\:\:formatAgeDays\(\) expects int, float given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Mcp/Tools/GetPendingApprovalsTool.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
+			count: 1
+			path: app/Mcp/Tools/GetPendingApprovalsTool.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 4
+			path: app/Mcp/Tools/GetPendingApprovalsTool.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Mcp/Tools/GetRelatedLedgersTool.php
+
+		-
+			message: '#^Method App\\Mcp\\Tools\\GetRelatedLedgersTool\:\:schema\(\) should return array\<string, Illuminate\\Contracts\\JsonSchema\\JsonSchema\> but returns array\<string, Illuminate\\JsonSchema\\Types\\BooleanType\|Illuminate\\JsonSchema\\Types\\IntegerType\|Illuminate\\JsonSchema\\Types\\StringType\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Mcp/Tools/GetRelatedLedgersTool.php
+
+		-
+			message: '#^Offset ''id'' on null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Mcp/Tools/GetRelatedLedgersTool.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type App\\Enums\\WorkflowStatus\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Mcp/Tools/GetRelatedLedgersTool.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Enums\\WorkflowStatus\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Mcp/Tools/GetRelatedLedgersTool.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LedgerDefine\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 4
+			path: app/Mcp/Tools/GetRelatedLedgersTool.php
+
+		-
+			message: '#^Method App\\Mcp\\Tools\\GetSearchTermsTool\:\:schema\(\) should return array\<string, Illuminate\\Contracts\\JsonSchema\\JsonSchema\> but returns array\<string, Illuminate\\JsonSchema\\Types\\StringType\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Mcp/Tools/GetSearchTermsTool.php
+
+		-
+			message: '#^Method App\\Mcp\\Tools\\GetTagsTool\:\:schema\(\) should return array\<string, Illuminate\\Contracts\\JsonSchema\\JsonSchema\> but returns array\<string, Illuminate\\JsonSchema\\Types\\StringType\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Mcp/Tools/GetTagsTool.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{id\: int, name\: string, folder_id\: int, ledger_define_id\: int\}, Closure\(App\\Models\\Tag\)\: array\{id\: int, name\: string, folder_id\: int, ledger_define_id\: int\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Mcp/Tools/GetTagsTool.php
+
+		-
+			message: '#^Method App\\Mcp\\Tools\\GetUserActivityStatsTool\:\:schema\(\) should return array\<string, Illuminate\\Contracts\\JsonSchema\\JsonSchema\> but returns array\<string, Illuminate\\JsonSchema\\Types\\StringType\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Mcp/Tools/GetUserActivityStatsTool.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Mcp/Tools/GetWorkflowHistoryTool.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 2
+			path: app/Mcp/Tools/GetWorkflowHistoryTool.php
+
+		-
+			message: '#^Offset ''id'' on null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Mcp/Tools/GetWorkflowHistoryTool.php
+
+		-
+			message: '#^Relation ''modifier'' is not found in App\\Models\\LedgerDiff model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Mcp/Tools/GetWorkflowHistoryTool.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 2
+			path: app/Mcp/Tools/GetWorkflowHistoryTool.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
+			count: 1
+			path: app/Mcp/Tools/GetWorkflowHistoryTool.php
+
+		-
+			message: '#^Right side of && is always false\.$#'
+			identifier: booleanAnd.rightAlwaysFalse
+			count: 1
+			path: app/Mcp/Tools/GetWorkflowHistoryTool.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between ''approved''\|''draft''\|''none''\|''pending_approval''\|''pending_inspection'' and ''APPROVED'' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Mcp/Tools/GetWorkflowHistoryTool.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between ''approved''\|''draft''\|''none''\|''pending_approval''\|''pending_inspection'' and ''NONE'' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Mcp/Tools/GetWorkflowHistoryTool.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between ''approved''\|''draft''\|''none''\|''pending_approval''\|''pending_inspection'' and ''PENDING_APPROVAL'' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Mcp/Tools/GetWorkflowHistoryTool.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between ''approved''\|''draft''\|''none''\|''pending_approval''\|''pending_inspection'' and ''PENDING_INSPECTION'' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Mcp/Tools/GetWorkflowHistoryTool.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 1
+			path: app/Mcp/Tools/GetWorkflowHistoryTool.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 4
+			path: app/Mcp/Tools/GetWorkflowHistoryTool.php
+
+		-
+			message: '#^Method App\\Mcp\\Tools\\ReadMcpResourceTool\:\:schema\(\) should return array\<string, Illuminate\\Contracts\\JsonSchema\\JsonSchema\> but returns array\<string, Illuminate\\JsonSchema\\Types\\BooleanType\|Illuminate\\JsonSchema\\Types\\IntegerType\|Illuminate\\JsonSchema\\Types\\StringType\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Mcp/Tools/ReadMcpResourceTool.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Mcp/Tools/SearchLedgersTool.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Mcp/Tools/SuggestQueriesTool.php
+
+		-
+			message: '#^Call to function is_array\(\) with App\\Models\\ColumnDefine\|null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: app/Mcp/Tools/UpdateLedgerTool.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 3
+			path: app/Mcp/Tools/UpdateLedgerTool.php
+
+		-
+			message: '#^Method App\\Mcp\\Tools\\UpdateLedgerTool\:\:schema\(\) should return array\<string, Illuminate\\Contracts\\JsonSchema\\JsonSchema\> but returns array\<string, Illuminate\\JsonSchema\\Types\\ArrayType\|Illuminate\\JsonSchema\\Types\\BooleanType\|Illuminate\\JsonSchema\\Types\\IntegerType\|Illuminate\\JsonSchema\\Types\\StringType\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Mcp/Tools/UpdateLedgerTool.php
+
+		-
+			message: '#^Offset ''id'' on \*NEVER\* in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: app/Mcp/Tools/UpdateLedgerTool.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type App\\Enums\\WorkflowStatus\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 4
+			path: app/Mcp/Tools/UpdateLedgerTool.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Enums\\WorkflowStatus\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Mcp/Tools/UpdateLedgerTool.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LedgerDefine\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Mcp/Tools/UpdateLedgerTool.php
+
+		-
+			message: '#^Call to function method_exists\(\) with App\\Models\\User and ''currentAccessToken'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Mcp/Traits/AuthenticatedMcpTool.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between Laravel\\Sanctum\\PersonalAccessToken and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Mcp/Traits/AuthenticatedMcpTool.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/AttachedFile.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$event\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/AttachedFile.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$properties\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/AttachedFile.php
+
+		-
+			message: '#^Parameter \#1 \$activity of static method App\\Helpers\\ActivityLogFormatter\:\:getOperationDescription\(\) expects App\\Models\\CustomActivity\|array, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/AttachedFile.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Models/AttachedFile.php
+
+		-
+			message: '#^Property App\\Models\\AttachedFile\:\:\$status \(App\\Enums\\AttachedFileStatus\) does not accept string\.$#'
+			identifier: assign.propertyType
+			count: 2
+			path: app/Models/AttachedFile.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between string and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Models/AttachedFile.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 3
+			path: app/Models/AttachedFile.php
+
+		-
+			message: '#^PHPDoc tag @param for parameter \$sortIndex with type mixed is not subtype of native type int\|null\.$#'
+			identifier: parameter.phpDocType
+			count: 1
+			path: app/Models/ColumnDefine.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$primaryOrganization\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/ColumnTypes/UserNameType.php
+
+		-
+			message: '#^PHPDoc tag @method for method App\\Models\\Folder\:\:d\(\) return type contains generic type Kalnoy\\Nestedset\\QueryBuilder\<static\(App\\Models\\Folder\)\> but class Kalnoy\\Nestedset\\QueryBuilder is not generic\.$#'
+			identifier: generics.notGeneric
+			count: 1
+			path: app/Models/Folder.php
+
+		-
+			message: '#^PHPDoc tag @method for method App\\Models\\Folder\:\:newModelQuery\(\) return type contains generic type Kalnoy\\Nestedset\\QueryBuilder\<static\(App\\Models\\Folder\)\> but class Kalnoy\\Nestedset\\QueryBuilder is not generic\.$#'
+			identifier: generics.notGeneric
+			count: 1
+			path: app/Models/Folder.php
+
+		-
+			message: '#^PHPDoc tag @method for method App\\Models\\Folder\:\:newQuery\(\) return type contains generic type Kalnoy\\Nestedset\\QueryBuilder\<static\(App\\Models\\Folder\)\> but class Kalnoy\\Nestedset\\QueryBuilder is not generic\.$#'
+			identifier: generics.notGeneric
+			count: 1
+			path: app/Models/Folder.php
+
+		-
+			message: '#^PHPDoc tag @method for method App\\Models\\Folder\:\:query\(\) return type contains generic type Kalnoy\\Nestedset\\QueryBuilder\<static\(App\\Models\\Folder\)\> but class Kalnoy\\Nestedset\\QueryBuilder is not generic\.$#'
+			identifier: generics.notGeneric
+			count: 1
+			path: app/Models/Folder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:searchContext\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Ledger.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:statusFilter\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Ledger.php
+
+		-
+			message: '#^Method App\\Models\\Ledger\:\:scopeSearch\(\) with return type void returns Illuminate\\Database\\Eloquent\\Builder but should not return anything\.$#'
+			identifier: return.void
+			count: 3
+			path: app/Models/Ledger.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 2
+			path: app/Models/Ledger.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
+			count: 1
+			path: app/Models/Ledger.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type App\\Services\\Ledger\\ColumnHtmlService\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Models/Ledger.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LedgerDefine\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 9
+			path: app/Models/Ledger.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\ColumnTypes\\DateType\:\:\$default_offset\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/LedgerDefine.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\ColumnTypes\\DateType\:\:\$overwrite_existing\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/LedgerDefine.php
+
+		-
+			message: '#^Call to an undefined static method Spatie\\Permission\\Exceptions\\RoleDoesNotExist\:\:create\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Models/LedgerDefine.php
+
+		-
+			message: '#^PHPDoc tag @method for method App\\Models\\LedgerImportRun\:\:factory\(\) return type contains unknown class Database\\Factories\\LedgerImportRunFactory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Models/LedgerImportRun.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Organization\:\:ancestorsAndSelf\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Organization.php
+
+		-
+			message: '#^PHPDoc tag @method for method App\\Models\\Organization\:\:d\(\) return type contains generic type Kalnoy\\Nestedset\\QueryBuilder\<static\(App\\Models\\Organization\)\> but class Kalnoy\\Nestedset\\QueryBuilder is not generic\.$#'
+			identifier: generics.notGeneric
+			count: 1
+			path: app/Models/Organization.php
+
+		-
+			message: '#^PHPDoc tag @method for method App\\Models\\Organization\:\:newModelQuery\(\) return type contains generic type Kalnoy\\Nestedset\\QueryBuilder\<static\(App\\Models\\Organization\)\> but class Kalnoy\\Nestedset\\QueryBuilder is not generic\.$#'
+			identifier: generics.notGeneric
+			count: 1
+			path: app/Models/Organization.php
+
+		-
+			message: '#^PHPDoc tag @method for method App\\Models\\Organization\:\:newQuery\(\) return type contains generic type Kalnoy\\Nestedset\\QueryBuilder\<static\(App\\Models\\Organization\)\> but class Kalnoy\\Nestedset\\QueryBuilder is not generic\.$#'
+			identifier: generics.notGeneric
+			count: 1
+			path: app/Models/Organization.php
+
+		-
+			message: '#^PHPDoc tag @method for method App\\Models\\Organization\:\:permission\(\) return type contains generic type Kalnoy\\Nestedset\\QueryBuilder\<static\(App\\Models\\Organization\)\> but class Kalnoy\\Nestedset\\QueryBuilder is not generic\.$#'
+			identifier: generics.notGeneric
+			count: 1
+			path: app/Models/Organization.php
+
+		-
+			message: '#^PHPDoc tag @method for method App\\Models\\Organization\:\:query\(\) return type contains generic type Kalnoy\\Nestedset\\QueryBuilder\<static\(App\\Models\\Organization\)\> but class Kalnoy\\Nestedset\\QueryBuilder is not generic\.$#'
+			identifier: generics.notGeneric
+			count: 1
+			path: app/Models/Organization.php
+
+		-
+			message: '#^PHPDoc tag @method for method App\\Models\\Organization\:\:role\(\) return type contains generic type Kalnoy\\Nestedset\\QueryBuilder\<static\(App\\Models\\Organization\)\> but class Kalnoy\\Nestedset\\QueryBuilder is not generic\.$#'
+			identifier: generics.notGeneric
+			count: 1
+			path: app/Models/Organization.php
+
+		-
+			message: '#^PHPDoc tag @method for method App\\Models\\Organization\:\:team\(\) return type contains generic type Kalnoy\\Nestedset\\QueryBuilder\<static\(App\\Models\\Organization\)\> but class Kalnoy\\Nestedset\\QueryBuilder is not generic\.$#'
+			identifier: generics.notGeneric
+			count: 1
+			path: app/Models/Organization.php
+
+		-
+			message: '#^PHPDoc tag @method for method App\\Models\\Organization\:\:withoutPermission\(\) return type contains generic type Kalnoy\\Nestedset\\QueryBuilder\<static\(App\\Models\\Organization\)\> but class Kalnoy\\Nestedset\\QueryBuilder is not generic\.$#'
+			identifier: generics.notGeneric
+			count: 1
+			path: app/Models/Organization.php
+
+		-
+			message: '#^PHPDoc tag @method for method App\\Models\\Organization\:\:withoutRole\(\) return type contains generic type Kalnoy\\Nestedset\\QueryBuilder\<static\(App\\Models\\Organization\)\> but class Kalnoy\\Nestedset\\QueryBuilder is not generic\.$#'
+			identifier: generics.notGeneric
+			count: 1
+			path: app/Models/Organization.php
+
+		-
+			message: '#^PHPDoc tag @method for method App\\Models\\Organization\:\:withoutTeam\(\) return type contains generic type Kalnoy\\Nestedset\\QueryBuilder\<static\(App\\Models\\Organization\)\> but class Kalnoy\\Nestedset\\QueryBuilder is not generic\.$#'
+			identifier: generics.notGeneric
+			count: 1
+			path: app/Models/Organization.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$roles$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/Models/Organization.php
+
+		-
+			message: '#^Property App\\Models\\Synonym\\Sense\:\:\$primaryKey \(string\) does not accept default value of type array\<int, string\>\.$#'
+			identifier: property.defaultValue
+			count: 1
+			path: app/Models/Synonym/Sense.php
+
+		-
+			message: '#^PHPDoc tag @property has invalid value \(\$CANDIDATES\)\: Unexpected token "\$CANDIDATES", expected type at offset 164 on line 9$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Models/Synonym/Tansi.php
+
+		-
+			message: '#^PHPDoc tag @property has invalid value \(\$WORD\)\: Unexpected token "\$WORD", expected type at offset 39 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Models/Synonym/Tansi.php
+
+		-
+			message: '#^PHPDoc tag @property has invalid value \(\$category1\)\: Unexpected token "\$category1", expected type at offset 116 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Models/Synonym/Tansi.php
+
+		-
+			message: '#^PHPDoc tag @property has invalid value \(\$category2\)\: Unexpected token "\$category2", expected type at offset 140 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Models/Synonym/Tansi.php
+
+		-
+			message: '#^PHPDoc tag @property has invalid value \(\$pronunciation1\)\: Unexpected token "\$pronunciation1", expected type at offset 58 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Models/Synonym/Tansi.php
+
+		-
+			message: '#^PHPDoc tag @property has invalid value \(\$pronunciation2\)\: Unexpected token "\$pronunciation2", expected type at offset 87 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Models/Synonym/Tansi.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\Synonym\\Tansi\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/Synonym/Tansi.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\Synonym\\Word\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/Synonym/Word.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/User.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$roles$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\User\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\User\:\:\$hidden is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$hidden\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Instanceof between App\\Models\\User and App\\Models\\User will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 2
+			path: app/Notifications/GenericNotification.php
+
+		-
+			message: '#^Method App\\Notifications\\GenericNotification\:\:toMail\(\) should return App\\Mail\\WorkflowActionMail\|null but returns App\\Mail\\TaskClaimedMail\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Notifications/GenericNotification.php
+
+		-
+			message: '#^Parameter \#1 \$object of function get_class expects object, null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Notifications/GenericNotification.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LedgerDefine\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Notifications/GenericNotification.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\|Stancl\\Tenancy\\Contracts\\Tenant\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Notifications/WorkflowSummaryNotification.php
+
+		-
+			message: '#^Instanceof between App\\Models\\User and App\\Models\\User will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 2
+			path: app/Notifications/WorkflowSummaryNotification.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Observers/UserPermissionsObserver.php
+
+		-
+			message: '#^PHPDoc tag @var for property App\\Observers\\UserPermissionsObserver\:\:\$userService with type bool is incompatible with native type App\\Services\\UserService\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Observers/UserPermissionsObserver.php
+
+		-
+			message: '#^Method App\\Policies\\FolderPolicy\:\:delete\(\) should return bool\|Illuminate\\Auth\\Access\\Response but returns null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Policies/FolderPolicy.php
+
+		-
+			message: '#^Property App\\Policies\\FolderPolicy\:\:\$writableFolderRepository is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Policies/FolderPolicy.php
+
+		-
+			message: '#^PHPDoc type array of property App\\Providers\\EventServiceProvider\:\:\$observers is not covariant with PHPDoc type array\<string, array\<int, object\|string\>\|object\|string\> of overridden property Illuminate\\Foundation\\Support\\Providers\\EventServiceProvider\:\:\$observers\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Providers/EventServiceProvider.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Repositories/WritableFolderRepository.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function array_filter expects \(callable\(mixed\)\: bool\)\|null, ''strlen'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Rules/RequiredCheckbox.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$content\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/UniqueAutoNumber.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$content\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/UniqueColumnValue.php
+
+		-
+			message: '#^Call to an undefined method Stancl\\Tenancy\\Tenancy\:\:tenant\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/AdSyncService.php
+
+		-
+			message: '#^Call to an undefined static method App\\Models\\Organization\:\:fixTree\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Services/AdSyncService.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 4
+			path: app/Services/AdSyncService.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: app/Services/AdSyncService.php
+
+		-
+			message: '#^Relation ''organizations'' is not found in App\\Models\\User model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/AdSyncService.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: app/Services/AdSyncService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/AdSyncService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Services/AdSyncService.php
+
+		-
+			message: '#^Parameter \#1 \.\.\.\$values of method Illuminate\\Support\\Collection\<int,array\<string, bool\|string\>\>\:\:push\(\) expects array\{relative_path\: string, kind\: string, required\: bool, capability_id\: string\}, array\{relative_path\: ''CLAUDE\.md\.snippet'', kind\: ''snippet'', required\: false\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Ai/BootstrapManifestService.php
+
+		-
+			message: '#^Parameter \#1 \.\.\.\$values of method Illuminate\\Support\\Collection\<int,array\<string, bool\|string\>\>\:\:push\(\) expects array\{relative_path\: string, kind\: string, required\: bool, capability_id\: string\}, array\{relative_path\: ''GEMINI\.md\.snippet'', kind\: ''snippet'', required\: false\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Ai/BootstrapManifestService.php
+
+		-
+			message: '#^Parameter \#1 \.\.\.\$values of method Illuminate\\Support\\Collection\<int,array\<string, bool\|string\>\>\:\:push\(\) expects array\{relative_path\: string, kind\: string, required\: bool, capability_id\: string\}, array\{relative_path\: ''README\.md'', kind\: ''readme'', required\: false\} given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/Services/Ai/BootstrapManifestService.php
+
+		-
+			message: '#^Method App\\Services\\Ai\\CapabilityManifestRepository\:\:all\(\) should return Illuminate\\Support\\Collection\<int, array\<string, mixed\>\> but returns Illuminate\\Support\\Collection\<int, non\-empty\-array\<string, mixed\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Ai/CapabilityManifestRepository.php
+
+		-
+			message: '#^Call to function is_scalar\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Services/Ai/ClientSkillBootstrapService.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: app/Services/Ai/ClientSkillBootstrapService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Tenant\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AiActivityReviewService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$define\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/AiActivityReviewService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<\(int\|string\),Illuminate\\Database\\Eloquent\\Model\>\:\:mapWithKeys\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\|string\)\: array\<string, mixed\>, Closure\(App\\Models\\Tenant\)\: non\-empty\-array\<string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/AiActivityReviewService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CustomActivity\:\:\$count\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/AnalyticsService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CustomActivity\:\:\$hour\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AnalyticsService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Ledger\:\:\$count\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/AnalyticsService.php
+
+		-
+			message: '#^Call to function is_object\(\) with App\\Enums\\WorkflowStatus will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Services/AnalyticsService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\CustomActivity\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 3
+			path: app/Services/AnalyticsService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Ledger\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 3
+			path: app/Services/AnalyticsService.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: app/Services/AutoLinkService.php
+
+		-
+			message: '#^Method App\\Services\\AutoLinkService\:\:generateAutoNumberPattern\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: app/Services/AutoLinkService.php
+
+		-
+			message: '#^Method App\\Services\\AutoLinkService\:\:replaceTextNodeWithHtml\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: app/Services/AutoLinkService.php
+
+		-
+			message: '#^Relation ''scopes'' is not found in App\\Models\\AutoLink model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Services/AutoLinkService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/AutoLinkService.php
+
+		-
+			message: '#^Relation ''folder'' is not found in App\\Models\\LedgerDefine model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/AutoNumberPatternService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Bi/ActivityTransferLogBuilder.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LedgerDefine\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Services/Bi/ActivityTransferLogBuilder.php
+
+		-
+			message: '#^Instanceof between Laravel\\Sanctum\\PersonalAccessToken and Laravel\\Sanctum\\PersonalAccessToken will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: app/Services/Bi/EtlAccess.php
+
+		-
+			message: '#^Instanceof between App\\Enums\\WorkflowStatus and BackedEnum will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: app/Services/Bi/LedgerTransferRecordBuilder.php
+
+		-
+			message: '#^Method App\\Services\\Bi\\LedgerTransferRecordBuilder\:\:loadChannels\(\) should return Illuminate\\Support\\Collection\<int, string\|null\> but returns Illuminate\\Support\\Collection\<int, ''api''\|''console''\|''mcp''\|''web''\|null\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Bi/LedgerTransferRecordBuilder.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between int and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Services/Bi/LedgerTransferRecordBuilder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LedgerDeletion\:\:\$snapshot_version\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Bi/LedgerTransferService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$_lft\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Bi/LedgerTransferService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$_rgt\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Bi/LedgerTransferService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{int, string, int\|null, string\|null\}, Closure\(App\\Models\\Folder\)\: array\{int, string, int\|null, string\|null\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Bi/LedgerTransferService.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type Carbon\\Carbon\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Bi/LedgerTransferService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$_lft\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Bi/ReadableFolderMapService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$_rgt\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Bi/ReadableFolderMapService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Bi/ReadableFolderMapService.php
+
+		-
+			message: '#^Instanceof between App\\Enums\\FolderPermissionType and App\\Enums\\FolderPermissionType will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: app/Services/Bi/ReadableFolderMapService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Cache\\Repository\:\:lock\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/ColumnNameSuggestionService.php
+
+		-
+			message: '#^Call to an undefined static method App\\Models\\Folder\:\:withoutTenancy\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Services/ColumnNameSuggestionService.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: app/Services/ColumnNameSuggestionService.php
+
+		-
+			message: '#^Property App\\Services\\ColumnNameSuggestionService\:\:\$cache \(Illuminate\\Cache\\Repository\) does not accept Illuminate\\Contracts\\Cache\\Repository\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Services/ColumnNameSuggestionService.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: app/Services/ColumnNameSuggestionService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ConfidentialityLevelService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/ConfidentialityLevelService.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Folder\:\:ancestorsAndSelf\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/ConfidentialityLevelService.php
+
+		-
+			message: '#^Instanceof between App\\Models\\Folder and App\\Models\\Folder will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: app/Services/ConfidentialityLevelService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/ConfidentialityLevelService.php
+
+		-
+			message: '#^Parameter \#3 \$callback of static method Illuminate\\Cache\\Repository\:\:remember\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/ConfidentialityLevelService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: app/Services/ConfidentialityLevelService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>abbreviation" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 4
+			path: app/Services/ConfidentialityLevelService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>description" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Services/ConfidentialityLevelService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/ConfidentialityLevelService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 4
+			path: app/Services/ConfidentialityLevelService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/EffectivePermissionService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$pivot\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/EffectivePermissionService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:descendantsAndSelf\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/EffectivePermissionService.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 2
+			path: app/Services/Embedding/RuriChunkFormatter.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: app/Services/Embedding/RuriChunkFormatter.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type App\\Enums\\WorkflowStatus\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Embedding/RuriChunkFormatter.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Embedding/RuriChunkFormatter.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>title" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Embedding/RuriChunkFormatter.php
+
+		-
+			message: '#^Relation ''ledgerDefines'' is not found in App\\Models\\Folder model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/Folder/FolderTreeDataService.php
+
+		-
+			message: '#^Parameter \#2 \$replacement of function preg_replace expects array\<float\|int\|string\>\|string, float\|int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/JpDatetimeService.php
+
+		-
+			message: '#^Call to function method_exists\(\) with \$this\(App\\Services\\Ledger\\ColumnHtmlService\) and ''getPerformanceConte…'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Services/Ledger/ColumnHtmlService.php
+
+		-
+			message: '#^Method App\\Services\\Ledger\\ColumnHtmlService\:\:getFileIconClass\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: app/Services/Ledger/ColumnHtmlService.php
+
+		-
+			message: '#^PHPDoc tag @var for property App\\Services\\Ledger\\ColumnHtmlService\:\:\$attachmentContents with type mixed is not subtype of native type array\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Services/Ledger/ColumnHtmlService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 3
+			path: app/Services/Ledger/ColumnHtmlService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>tenant_id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 4
+			path: app/Services/Ledger/ColumnHtmlService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>timestamp" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Services/Ledger/ColumnHtmlService.php
+
+		-
+			message: '#^Parameter \#2 \$currentDiffs of method App\\Services\\Ledger\\LedgerArchiveService\:\:mergeDiffs\(\) expects Illuminate\\Support\\Collection\<int, object\>, Illuminate\\Support\\Collection\<int, stdClass\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Ledger/LedgerArchiveService.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Services/Ledger/LedgerAttachmentBinaryResourceService.php
+
+		-
+			message: '#^Instanceof between App\\Models\\AttachedFile and App\\Models\\AttachedFile will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: app/Services/Ledger/LedgerAttachmentResourceService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>filename" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Ledger/LedgerAttachmentResourceService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>finalized_source" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Ledger/LedgerAttachmentResourceService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Ledger/LedgerAttachmentResourceService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>mime" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Ledger/LedgerAttachmentResourceService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>original_mime_type" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Ledger/LedgerAttachmentResourceService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>tenant_id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Ledger/LedgerAttachmentResourceService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>vlm_markdown" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Ledger/LedgerAttachmentResourceService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>vlm_structured_data" in empty\(\) is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Ledger/LedgerAttachmentResourceService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Ledger/LedgerDefineGuideCacheService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>timestamp" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Ledger/LedgerDefineGuideCacheService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Ledger\:\:\$avg_score\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Ledger/LedgerDefineStatsService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Ledger\:\:\$count\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Ledger/LedgerDefineStatsService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Ledger\:\:\$max_score\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Ledger/LedgerDefineStatsService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Ledger\:\:\$min_score\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Ledger/LedgerDefineStatsService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Ledger\:\:\$positive_score_count\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Ledger/LedgerDefineStatsService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Services/Ledger/LedgerDefineStatsService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between int and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Services/Ledger/LedgerDiffProcessor.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between null and null will always evaluate to true\.$#'
+			identifier: identical.alwaysTrue
+			count: 1
+			path: app/Services/Ledger/LedgerDiffProcessor.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Services/Ledger/LedgerEditConflictService.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Services/Ledger/LedgerEditConflictService.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 3
+			path: app/Services/Ledger/LedgerImportAttachmentAttacher.php
+
+		-
+			message: '#^Parameter &\$additions by\-ref type of method App\\Services\\Ledger\\LedgerImportAttachmentAttacher\:\:processReuseRow\(\) expects list\<array\{column_id\: int, hash\: string, name\: string, meta\: array\<string, mixed\>\|null\}\>, non\-empty\-list\<array\{column_id\: int, hash\: string, name\: string, meta\: array\<mixed\>\|null\}\> given\.$#'
+			identifier: parameterByRef.type
+			count: 1
+			path: app/Services/Ledger/LedgerImportAttachmentAttacher.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Services/Ledger/LedgerImportWriter.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Ledger\:\:\$semantic_score\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Ledger/LedgerListRecords.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Contracts\\Pagination\\Paginator\:\:pluck\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/Ledger/LedgerListRecords.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Services/Ledger/LedgerListRecords.php
+
+		-
+			message: '#^Method App\\Services\\Ledger\\LedgerListRecords\:\:visibleColumns\(\) should return Illuminate\\Support\\Collection\<int, Illuminate\\Support\\Collection\> but returns Illuminate\\Support\\Collection\<int, Illuminate\\Support\\Collection\<int, App\\Models\\ColumnDefine\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Ledger/LedgerListRecords.php
+
+		-
+			message: '#^Parameter \$records of class App\\Services\\Ledger\\LedgerListPage constructor expects Illuminate\\Pagination\\LengthAwarePaginator\<int, App\\Models\\Ledger\>\|Illuminate\\Pagination\\Paginator\<int, App\\Models\\Ledger\>, Illuminate\\Pagination\\Paginator\<int, Illuminate\\Database\\Eloquent\\Model\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Ledger/LedgerListRecords.php
+
+		-
+			message: '#^Relation ''folder'' is not found in App\\Models\\LedgerDefine model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/Ledger/LedgerListRecords.php
+
+		-
+			message: '#^Relation ''tags'' is not found in App\\Models\\LedgerDefine model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/Ledger/LedgerListRecords.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AttachedFile\:\:\$bytes\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Ledger/LedgerRowDetails.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AttachedFile\:\:\$files\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Ledger/LedgerRowDetails.php
+
+		-
+			message: '#^Method App\\Services\\Ledger\\PendingAttachmentLookupService\:\:forLedgerIds\(\) should return Illuminate\\Support\\Collection\<int, Illuminate\\Support\\Collection\<int, App\\Models\\LedgerImportAttachment\>\> but returns Illuminate\\Database\\Eloquent\\Collection\<\(int\|string\), Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\LedgerImportAttachment\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Ledger/PendingAttachmentLookupService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between int and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Services/Ledger/PendingAttachmentLookupService.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: app/Services/Ledger/RecordsGroupingService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Ledger/RecordsGroupingService.php
+
+		-
+			message: '#^Method App\\Services\\Ledger\\RelatedLedgerService\:\:searchByIdentifiers\(\) should return Illuminate\\Support\\Collection\<int, array\{ledger\: App\\Models\\Ledger, matched_keys\: array\<int, array\<string, string\>\>\}\> but returns Illuminate\\Support\\Collection\<int, array\{ledger\: App\\Models\\Ledger, matched_keys\: array\<int, array\{value\: string, source\: string, column\: string\}\>\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Ledger/RelatedLedgerService.php
+
+		-
+			message: '#^Method App\\Services\\Ledger\\RelatedLedgerService\:\:searchBySemantic\(\) should return array\{results\: Illuminate\\Support\\Collection\<int, array\{ledger\: App\\Models\\Ledger, score\: float\}\>, rag_available\: bool, error\: string\} but returns array\{results\: Illuminate\\Support\\Collection\<int, array\{ledger\: App\\Models\\Ledger, score\: mixed\}\>, rag_available\: true, error\: ''''\}\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Ledger/RelatedLedgerService.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 2
+			path: app/Services/Ledger/RelatedLedgerService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$approver_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Ledger/RollbackService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$inspector_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Ledger/RollbackService.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LedgerDefine\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Ledger/RollbackService.php
+
+		-
+			message: '#^Offset ''kind'' on array\{term\: string, kind\: string\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Services/Ledger/SearchContext.php
+
+		-
+			message: '#^Offset ''term'' on array\{term\: string, kind\: string\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Services/Ledger/SearchContext.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$filter$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/Services/Ledger/SearchContext.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$search$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/Services/Ledger/SearchContext.php
+
+		-
+			message: '#^Property App\\Services\\Ledger\\SearchContext\:\:\$search \(string\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: app/Services/Ledger/SearchContext.php
+
+		-
+			message: '#^Offset ''is_proper_noun'' on array\{surface\: string, pos\: string, pos_sub\: string, is_proper_noun\: bool\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Services/Ledger/SearchKeywordService.php
+
+		-
+			message: '#^Offset ''pos'' on array\{surface\: string, pos\: string, pos_sub\: string, is_proper_noun\: bool\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Services/Ledger/SearchKeywordService.php
+
+		-
+			message: '#^Offset ''pos_sub'' on array\{surface\: string, pos\: string, pos_sub\: string, is_proper_noun\: bool\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Services/Ledger/SearchKeywordService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{query_text\: string, search_count\: int, match_rate\: float, score\: float\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 2
+			path: app/Services/Ledger/SearchKeywordService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{query_text\: string, search_count\: int, score\: float\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: app/Services/Ledger/SearchKeywordService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:search\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/LedgerService.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 5
+			path: app/Services/LedgerService.php
+
+		-
+			message: '#^Method App\\Services\\LedgerService\:\:getLedgers\(\) should return Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Builder\> but returns Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Ledger\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/LedgerService.php
+
+		-
+			message: '#^Method App\\Services\\LedgerService\:\:searchLedgers\(\) should return Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Builder\> but returns Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Ledger\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/LedgerService.php
+
+		-
+			message: '#^Type Illuminate\\Database\\Eloquent\\Builder in generic type Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Builder\> in PHPDoc tag @return is not subtype of template type TModel of Illuminate\\Database\\Eloquent\\Model of class Illuminate\\Database\\Eloquent\\Collection\.$#'
+			identifier: generics.notSubtype
+			count: 2
+			path: app/Services/LedgerService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/LedgerService.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Enums\\WorkflowStatus\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/LedgerService.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LedgerDefine\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/LedgerService.php
+
+		-
+			message: '#^Variable \$items on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: app/Services/LedgerService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Services/NotificationService.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Folder\:\:ancestorsAndSelf\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Services/NotificationService.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: app/Services/NotificationService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: app/Services/NotificationService.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$columnType$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/Services/NumberingService.php
+
+		-
+			message: '#^Parameter \#1 \$string of function str_pad expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/NumberingService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$categorized_permissions\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/PermissionService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$categorized_roles\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/PermissionService.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Organization\:\:descendantsAndSelf\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/PermissionService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:getAllRoles\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/PermissionService.php
+
+		-
+			message: '#^Generic type Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\<App\\Models\\User\> in PHPDoc tag @return does not specify all template types of interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\: TKey, TValue$#'
+			identifier: generics.lessTypes
+			count: 1
+			path: app/Services/PermissionService.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Services/PermissionService.php
+
+		-
+			message: '#^Method App\\Services\\PermissionService\:\:getAccessUsers\(\) should return Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\<App\\Models\\User\> but returns Illuminate\\Pagination\\LengthAwarePaginator\<int, App\\Models\\User\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/PermissionService.php
+
+		-
+			message: '#^Relation ''ancestors'' is not found in App\\Models\\User model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/PermissionService.php
+
+		-
+			message: '#^Relation ''folder'' is not found in App\\Models\\LedgerDefine model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/PermissionService.php
+
+		-
+			message: '#^Relation ''organizations'' is not found in App\\Models\\User model\.$#'
+			identifier: larastan.relationExistence
+			count: 3
+			path: app/Services/PermissionService.php
+
+		-
+			message: '#^Type App\\Models\\User in generic type Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\<App\\Models\\User\> in PHPDoc tag @return is not subtype of template type TKey of \(int\|string\) of interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\.$#'
+			identifier: generics.notSubtype
+			count: 1
+			path: app/Services/PermissionService.php
+
+		-
+			message: '#^Variable \$role in PHPDoc tag @var does not match any variable in the foreach loop\: \$permType$#'
+			identifier: varTag.differentVariable
+			count: 1
+			path: app/Services/PermissionService.php
+
+		-
+			message: '#^Call to an undefined static method App\\Models\\Folder\:\:withoutTenancy\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Services/QrCodeDownloadFileNameService.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Services/QrCodeDownloadFileNameService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>title" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 3
+			path: app/Services/QrCodeDownloadFileNameService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Ledger\:\:\$best_chunk_text\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/RagSearchService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Ledger\:\:\$chunk_count\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/RagSearchService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Ledger\:\:\$semantic_score\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/RagSearchService.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$limit$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/Services/RagSearchService.php
+
+		-
+			message: '#^PHPDoc tag @return with type array is incompatible with native type Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: app/Services/RagSearchService.php
+
+		-
+			message: '#^Variable \$chunkIds in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: app/Services/RagSearchService.php
+
+		-
+			message: '#^Variable \$groonga_filter in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: app/Services/RagSearchService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$grounding_organizations\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/RoleParticipantService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$is_direct_participant\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/RoleParticipantService.php
+
+		-
+			message: '#^Generic type Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\<App\\Models\\User\> in PHPDoc tag @return does not specify all template types of interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\: TKey, TValue$#'
+			identifier: generics.lessTypes
+			count: 1
+			path: app/Services/RoleParticipantService.php
+
+		-
+			message: '#^Method App\\Services\\RoleParticipantService\:\:getParticipantUsers\(\) should return Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\<App\\Models\\User\> but returns Illuminate\\Pagination\\LengthAwarePaginator\<int, App\\Models\\User\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/RoleParticipantService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),Illuminate\\Database\\Eloquent\\Model\>\:\:filter\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\|string\)\: bool\)\|null, Closure\(App\\Models\\Organization\)\: mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/RoleParticipantService.php
+
+		-
+			message: '#^Relation ''ancestors'' is not found in App\\Models\\User model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/RoleParticipantService.php
+
+		-
+			message: '#^Relation ''organizations'' is not found in App\\Models\\User model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Services/RoleParticipantService.php
+
+		-
+			message: '#^Type App\\Models\\User in generic type Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\<App\\Models\\User\> in PHPDoc tag @return is not subtype of template type TKey of \(int\|string\) of interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\.$#'
+			identifier: generics.notSubtype
+			count: 1
+			path: app/Services/RoleParticipantService.php
+
+		-
+			message: '#^Property App\\Services\\Scoring\\ActivityScoreService\:\:\$windows is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Services/Scoring/ActivityScoreService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<non\-empty\-string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: app/Services/Search/MroongaQuery.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{int, string\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Services/Search/SearchScopeCandidateService.php
+
+		-
+			message: '#^Offset ''folder''\|''ledger_define''\|''tag'' on array\{tag\: Illuminate\\Database\\Eloquent\\Collection\<int, array\{int, string\}\>, folder\: Illuminate\\Support\\Collection\<int, array\{int, string\}\>, ledger_define\: Illuminate\\Support\\Collection\<int, array\{int, string\}\>\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Services/Search/SearchScopeCandidateService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: App\\Services\\Search\\SearchScopeCandidate, Closure\(App\\Models\\LedgerDefine\)\: App\\Services\\Search\\SearchScopeCandidate given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Search/SearchScopeCandidateService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: App\\Services\\Search\\SearchScopeCandidate, Closure\(App\\Models\\Tag\)\: App\\Services\\Search\\SearchScopeCandidate given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Search/SearchScopeCandidateService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:filter\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: bool\)\|null, Closure\(App\\Models\\LedgerDefine\)\: bool given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Services/Search/SearchScopeCandidateService.php
+
+		-
+			message: '#^Parameter \#1 \$key of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:unique\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: mixed\)\|string\|null, Closure\(App\\Models\\Tag\)\: lowercase\-string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Search/SearchScopeCandidateService.php
+
+		-
+			message: '#^Relation ''folder'' is not found in App\\Models\\LedgerDefine model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/Search/SearchScopeCandidateService.php
+
+		-
+			message: '#^Relation ''tags'' is not found in App\\Models\\LedgerDefine model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/Search/SearchScopeCandidateService.php
+
+		-
+			message: '#^Offset 0 on array\{list\<string\>\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Services/Search/SearchScopeQuery.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function array_filter expects \(callable\(string\)\: bool\)\|null, ''strlen'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Search/SearchScopeQuery.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:synonyms\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/SynonymService.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Folder\:\:ancestorsAndSelf\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Services/UserService.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Organization\:\:ancestorsAndSelf\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Services/UserService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Support\\HigherOrderCollectionProxy\<string, Illuminate\\Database\\Eloquent\\Model, iterable\<int, App\\Models\\Organization\>&Kalnoy\\Nestedset\\Collection\>\:\:getAllRoles\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/UserService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Support\\HigherOrderCollectionProxy\<string, Illuminate\\Database\\Eloquent\\Model, iterable\<int, App\\Models\\Organization\>&Kalnoy\\Nestedset\\Collection\>\:\:getAllUniquePermissions\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/UserService.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LedgerDefine\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/UserService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Contracts\\Cache\\Repository\:\:lock\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Services/VlmCircuitBreaker.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 2
+			path: app/Services/VlmClientService.php
+
+		-
+			message: '#^Variable \$startTime on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: app/Services/VlmClientService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LedgerDiff\:\:\$count\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LedgerDiff\:\:\$user_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$approved_at\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$approver\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$approver_id\.$#'
+			identifier: property.notFound
+			count: 7
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$completed_approver_role_ids\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$completed_inspector_role_ids\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$inspected_at\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$inspector\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$inspector_id\.$#'
+			identifier: property.notFound
+			count: 8
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$requested_at\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\LedgerDiff\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>completed_approver_role_ids" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 4
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>completed_inspector_role_ids" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 4
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LedgerDefine\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 9
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Variable \$contentAttached on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 2
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Variable \$newContent on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 2
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Variable \$newContentAttached on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: app/Services/WorkflowService.php
+
+		-
+			message: '#^Offset ''name'' on array\{name\: string, records\: int, tags\: array\<int, string\>\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Support/Folder/FolderBranchIndexBuilder.php
+
+		-
+			message: '#^Offset ''records'' on array\{name\: string, records\: int, tags\: array\<int, string\>\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Support/Folder/FolderBranchIndexBuilder.php
+
+		-
+			message: '#^Offset ''tags'' on array\{name\: string, records\: int, tags\: array\<int, string\>\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Support/Folder/FolderBranchIndexBuilder.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: app/Traits/WorkflowActions.php
+
+		-
+			message: '#^Method App\\View\\Components\\Ledger\\form\\BaseInput\:\:render\(\) should return Closure\|Illuminate\\Contracts\\Support\\Htmlable\|Illuminate\\Contracts\\View\\View\|Illuminate\\View\\RawTemplate\|string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/View/Components/Ledger/form/BaseInput.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 3
+			path: database/factories/AttachedFileFactory.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\|Stancl\\Tenancy\\Contracts\\Tenant\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 4
+			path: database/factories/AttachedFileFactory.php
+
+		-
+			message: '#^PHPDoc type string of property Database\\Factories\\AutoLinkFactory\:\:\$model is not covariant with PHPDoc type class\-string\<Illuminate\\Database\\Eloquent\\Model\> of overridden property Illuminate\\Database\\Eloquent\\Factories\\Factory\<Illuminate\\Database\\Eloquent\\Model\>\:\:\$model\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: database/factories/AutoLinkFactory.php
+
+		-
+			message: '#^Parameter \#1 \$inObject of class App\\Models\\ColumnDefine constructor expects array\|object\|null, int given\.$#'
+			identifier: argument.type
+			count: 3
+			path: database/factories/AutoNumberLedgerDefineFactory.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Factories\\Factory\<Illuminate\\Database\\Eloquent\\Model\>\:\:afterCreating\(\) expects Closure\(Illuminate\\Database\\Eloquent\\Model\)\: mixed, Closure\(App\\Models\\Folder\)\: void given\.$#'
+			identifier: argument.type
+			count: 1
+			path: database/factories/FolderFactory.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 3
+			path: database/factories/LedgerDefineFactory.php
+
+		-
+			message: '#^PHPDoc tag @extends has invalid value \(Factory\)\: Unexpected token "\\n ", expected ''\<'' at offset 23 on line 2$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: database/factories/LedgerDefineFactory.php
+
+		-
+			message: '#^Parameter \#1 \$inObject of class App\\Models\\ColumnDefine constructor expects array\|object\|null, int given\.$#'
+			identifier: argument.type
+			count: 3
+			path: database/factories/LedgerDefineFactory.php
+
+		-
+			message: '#^Parameter \#1 \$inObject of class App\\Models\\ColumnDefine constructor expects array\|object\|null, int\<2, 19\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: database/factories/LedgerDefineFactory.php
+
+		-
+			message: '#^PHPDoc tag @extends has invalid value \(Factory\)\: Unexpected token "\\n ", expected ''\<'' at offset 23 on line 2$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: database/factories/LedgerDeletionFactory.php
+
+		-
+			message: '#^PHPDoc tag @extends has invalid value \(Factory\)\: Unexpected token "\\n ", expected ''\<'' at offset 23 on line 2$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: database/factories/LedgerFactory.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\|Stancl\\Tenancy\\Contracts\\Tenant\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: database/factories/LedgerImportAttachmentFactory.php
+
+		-
+			message: '#^PHPDoc type string of property Database\\Factories\\TenantFactory\:\:\$model is not covariant with PHPDoc type class\-string\<Illuminate\\Database\\Eloquent\\Model\> of overridden property Illuminate\\Database\\Eloquent\\Factories\\Factory\<Illuminate\\Database\\Eloquent\\Model\>\:\:\$model\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: database/factories/TenantFactory.php
+
+		-
+			message: '#^Parameter \#1 \$inObject of class App\\Models\\ColumnDefine constructor expects array\|object\|null, \(float\|int\) given\.$#'
+			identifier: argument.type
+			count: 3
+			path: database/seeders/AutoLinkCrossReferenceSeeder.php
+
+		-
+			message: '#^Property App\\Models\\LedgerDefine\:\:\$column_define \(Illuminate\\Support\\Collection\<int, App\\Models\\ColumnDefine\>\) does not accept non\-empty\-array\<int, App\\Models\\ColumnDefine\>\.$#'
+			identifier: assign.propertyType
+			count: 3
+			path: database/seeders/AutoLinkCrossReferenceSeeder.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$folder_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: database/seeders/DatabaseSeeder.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: database/seeders/DatabaseSeeder.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 1
+			path: database/seeders/DatabaseSeeder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:children\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: database/seeders/DemoDeepHierarchySeeder.php
+
+		-
+			message: '#^Call to an undefined static method App\\Models\\Folder\:\:fixTree\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: database/seeders/DemoDeepHierarchySeeder.php
+
+		-
+			message: '#^Parameter \#1 \$inObject of class App\\Models\\ColumnDefine constructor expects array\|object\|null, int given\.$#'
+			identifier: argument.type
+			count: 17
+			path: database/seeders/DemoDeepHierarchySeeder.php
+
+		-
+			message: '#^Property Database\\Seeders\\DemoDeepHierarchySeeder\:\:\$folders \(array\<string, App\\Models\\Folder\>\) does not accept array\<string, Illuminate\\Database\\Eloquent\\Model\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: database/seeders/DemoDeepHierarchySeeder.php
+
+		-
+			message: '#^Parameter \#1 \$inObject of class App\\Models\\ColumnDefine constructor expects array\|object\|null, int given\.$#'
+			identifier: argument.type
+			count: 8
+			path: database/seeders/DemoMinimalSeeder.php
+
+		-
+			message: '#^Property Database\\Seeders\\DemoMinimalSeeder\:\:\$tags is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: database/seeders/DemoMinimalSeeder.php
+
+		-
+			message: '#^Parameter \#1 \$inObject of class App\\Models\\ColumnDefine constructor expects array\|object\|null, int given\.$#'
+			identifier: argument.type
+			count: 15
+			path: database/seeders/DemoPhase1ExtensionSeeder.php
+
+		-
+			message: '#^Parameter \#1 \$string of function str_pad expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: database/seeders/DemoPhase1ExtensionSeeder.php
+
+		-
+			message: '#^Property App\\Models\\LedgerDefine\:\:\$column_define \(Illuminate\\Support\\Collection\<int, App\\Models\\ColumnDefine\>\) does not accept array\{App\\Models\\ColumnDefine, App\\Models\\ColumnDefine, App\\Models\\ColumnDefine, App\\Models\\ColumnDefine, App\\Models\\ColumnDefine, App\\Models\\ColumnDefine\}\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: database/seeders/DemoPhase1ExtensionSeeder.php
+
+		-
+			message: '#^Property App\\Models\\LedgerDefine\:\:\$column_define \(Illuminate\\Support\\Collection\<int, App\\Models\\ColumnDefine\>\) does not accept array\{App\\Models\\ColumnDefine, App\\Models\\ColumnDefine, App\\Models\\ColumnDefine, App\\Models\\ColumnDefine, App\\Models\\ColumnDefine\}\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: database/seeders/DemoPhase1ExtensionSeeder.php
+
+		-
+			message: '#^Property App\\Models\\LedgerDefine\:\:\$column_define \(Illuminate\\Support\\Collection\<int, App\\Models\\ColumnDefine\>\) does not accept array\{App\\Models\\ColumnDefine, App\\Models\\ColumnDefine, App\\Models\\ColumnDefine, App\\Models\\ColumnDefine\}\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: database/seeders/DemoPhase1ExtensionSeeder.php
+
+		-
+			message: '#^Call to method Illuminate\\Support\\Collection\<\(int\|string\),Illuminate\\Database\\Eloquent\\Model\>\:\:isEmpty\(\) will always evaluate to false\.$#'
+			identifier: method.impossibleType
+			count: 1
+			path: database/seeders/Phase26DemoSeeder.php

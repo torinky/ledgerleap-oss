@@ -1,0 +1,50 @@
+# 定期テスト（bin/nightly-verify.sh）専用。開発用のコンテナ、DB、ポートとは分ける。
+# mysql は名前つきボリュームを使わない。実行のたびに空の DB から始める。
+services:
+  laravel:
+    image: sail-8.4/app
+    pull_policy: never
+    environment:
+      WWWUSER: '${WWWUSER}'
+      LARAVEL_SAIL: 1
+      XDEBUG_MODE: 'off'
+      GIT_OPTIONAL_LOCKS: '0'
+    volumes:
+      - '.:/var/www/html'
+      - 'node-modules:/var/www/html/node_modules'
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  mysql:
+    image: 'groonga/mroonga:mysql-8.4-latest'
+    environment:
+      MYSQL_ROOT_PASSWORD: '${DB_PASSWORD}'
+      MYSQL_ROOT_HOST: '%'
+      MYSQL_DATABASE: '${DB_DATABASE}'
+      MYSQL_USER: '${DB_USERNAME}'
+      MYSQL_PASSWORD: '${DB_PASSWORD}'
+    volumes:
+      # フォルダーごと渡さない。空の 10-create-testing-database.sh を Mac の Docker が実行できると判定し、初期化が落ちる。
+      - './docker/mysql/init/01-init-grants.sql:/docker-entrypoint-initdb.d/01-init-grants.sql:ro'
+      - './docker/mysql/init/02-mroonga-udf.sql:/docker-entrypoint-initdb.d/02-mroonga-udf.sql:ro'
+      - './docker/mroonga/my.cnf/mroonga.cnf:/etc/mysql/conf.d/mroonga.cnf'
+    healthcheck:
+      # 初期化中の仮サーバーは TCP を受けない。127.0.0.1 で待ち、権限の設定が済むまで進めない。
+      test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1', '-p${DB_PASSWORD}']
+      interval: 5s
+      retries: 30
+      timeout: 5s
+
+  redis:
+    image: 'redis:alpine'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      retries: 10
+      timeout: 5s
+
+volumes:
+  node-modules:

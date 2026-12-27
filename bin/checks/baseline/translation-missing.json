@@ -1,0 +1,16 @@
+{
+    "ja": [
+        "ledger.notification_types.'.$state, [], $state) : '",
+        "permission.group.'.$group).",
+        "permission.name.",
+        "ledger.activity.event.{$eventKey}",
+        "ledger.activity.event.{$activity['event']}",
+        "ledger.workflow.status.'.$statusValue, [], 'ja",
+        "ledger.period.{$period}",
+        "activity.'.$item->description, [], 'ja",
+        "Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn\\'t receive the email, we will gladly send you another.",
+        "ledger.",
+        "ledger.form.display_level_options.",
+        "ledger.file_inspector.access."
+    ]
+}

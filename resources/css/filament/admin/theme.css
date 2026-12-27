@@ -1,0 +1,25 @@
+/* 自動の読み取りを止め、読む範囲を名指しする。理由は resources/sass/app.scss の注記。 */
+@import 'tailwindcss' source(none);
+@plugin 'daisyui';
+
+@source '../../../../vendor/filament/**/*.blade.php';
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+@source '../../../../resources/views/components/**/*';
+@source '../../../../resources/views/livewire/**/*';
+@source '../../../../app/Livewire/**/*';
+@source '../../../../resources/views/layouts/**/*';
+@source '../../../../app';
+@source '../../../../resources';
+@source '../../../../lang';
+@source '../../../../config';
+@source '../../../../routes';
+@source '../../../../packages';
+
+@import '../../../../vendor/filament/filament/resources/css/index.css';
+
+/* NAV-17: daisyuiNavigation を Filament 内でフル幅表示 */
+.fi-topbar {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}

@@ -1,0 +1,67 @@
+name: 'Report Mroonga Version'
+description: >-
+  実行中の groonga/mroonga:mysql-8.4-latest サービスコンテナの実際のバージョン・digest を
+  ジョブログと Job Summary に記録する。このタグは浮動タグのため、CI実行ごとに
+  実体（Groongaバージョン）が変わりうる。原因不明の断続的なMroonga関連テスト失敗が
+  発生した際、コード変更なしにイメージ側の変化が原因かどうかを切り分けられるようにする。
+
+inputs:
+  db_password:
+    description: 'MySQL root password (DB_PASSWORD secret) — service containers set MYSQL_ROOT_PASSWORD from this, so root auth requires it'
+    required: true
+  db_name:
+    description: 'Database that owns the Mroonga UDFs — mroonga_command() needs a selected database'
+    required: false
+    default: 'ledgerleap_test'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Report Mroonga/Groonga image version
+      shell: bash
+      env:
+        MYSQL_PWD: ${{ inputs.db_password }}
+        DB_NAME: ${{ inputs.db_name }}
+      run: |
+        set -e
+
+        # 診断のための記録なので、取れない項目があってもジョブを落とさない。
+        MYSQL_VERSION=$(mysql -h 127.0.0.1 -u root --force -N -e "SELECT VERSION();" 2>/dev/null || true)
+        # mroonga_command() は UDF で、イメージによっては登録されていない。DB を選ばないと
+        # ERROR 1046 になるため -D を付け、関数が無い場合も unknown として続ける。
+        GROONGA_STATUS=$(mysql -h 127.0.0.1 -u root --force -N -D "${DB_NAME}" -e "SELECT mroonga_command('status');" 2>/dev/null || true)
+        GROONGA_VERSION=$(printf '%s' "${GROONGA_STATUS}" | jq -r '.version // empty' 2>/dev/null || true)
+        if [ -z "${GROONGA_VERSION}" ]; then
+          GROONGA_VERSION='unknown (mroonga_command unavailable in this image)'
+        fi
+
+        # サービスコンテナはタグではなく digest で起動されることがあるため、公開ポートから引く。
+        CONTAINER_ID=$(docker ps --filter "publish=3306" --format '{{.ID}}' | head -n1 || true)
+        if [ -z "${CONTAINER_ID}" ]; then
+          CONTAINER_ID=$(docker ps --filter "ancestor=groonga/mroonga:mysql-8.4-latest" --format '{{.ID}}' | head -n1 || true)
+        fi
+        if [ -n "${CONTAINER_ID}" ]; then
+          IMAGE_ID=$(docker inspect "${CONTAINER_ID}" --format '{{.Image}}')
+          IMAGE_DIGEST=$(docker image inspect "${IMAGE_ID}" --format '{{index .RepoDigests 0}}' 2>/dev/null || echo 'unknown (no digest recorded)')
+          IMAGE_CREATED=$(docker image inspect "${IMAGE_ID}" --format '{{.Created}}')
+        else
+          IMAGE_DIGEST='unknown (service container not found)'
+          IMAGE_CREATED='unknown'
+        fi
+
+        echo "MySQL version: ${MYSQL_VERSION}"
+        echo "Groonga version: ${GROONGA_VERSION}"
+        echo "Mroonga image digest: ${IMAGE_DIGEST}"
+        echo "Mroonga image created: ${IMAGE_CREATED}"
+
+        {
+          echo "### 🔍 Mroonga/Groonga image actually used in this run"
+          echo ""
+          echo "| Item | Value |"
+          echo "|---|---|"
+          echo "| MySQL version | \`${MYSQL_VERSION}\` |"
+          echo "| Groonga version | \`${GROONGA_VERSION}\` |"
+          echo "| Image tag | \`groonga/mroonga:mysql-8.4-latest\` (floating) |"
+          echo "| Image digest | \`${IMAGE_DIGEST}\` |"
+          echo "| Image created | \`${IMAGE_CREATED}\` |"
+        } >> "${GITHUB_STEP_SUMMARY}"

@@ -1,0 +1,4 @@
+# make_large.py が作る大きなファイル
+04_*.csv
+05_*.csv
+06_*.csv

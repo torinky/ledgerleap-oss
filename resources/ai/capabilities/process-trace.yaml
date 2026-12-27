@@ -1,0 +1,66 @@
+id: process-trace
+version: 1
+status: active
+summary: 発注・入荷・作業指示・検査など、部門をまたぐ一連の工程を、関連レコードを複数ホップでたどって1つの流れとして確認する能力
+primary_user_goals:
+  - ある記録がどの記録から生まれ、次にどこへ繋がったかを工程順にたどりたい
+  - 部門をまたぐ問い合わせに、根拠を示しながら答えたい
+  - 継ぎ目の担当者として、進捗が止まっている工程をさかのぼって原因を探りたい
+when_to_use:
+  - ユーザーが「この記録のもとになったのは何か」「次はどこに繋がったか」を、1回の関連取得ではなく複数ホップで尋ねたいとき
+  - ユーザーが発注から検査までのような一連の工程を、部門をまたいで1つの流れとして追いたいとき
+  - ユーザーが継ぎ目の担当者（生産管理、調達、品質保証、工務）として、進捗が滞留している箇所を特定したいとき
+recommended_flow:
+  - step: identify-origin
+    description: 起点となる記録の ledger_id を、対話の文脈または SearchLedgersTool で確定する
+  - step: trace-one-hop
+    description: GetRelatedLedgersTool で起点の関連候補を取得する。matched_kinds に num か name を含む候補（番号と名前の一致）を優先し、word か sem だけの候補は次段の確認対象として扱う。weak_related_ledgers（語 1 つだけの一致）は既定では辿らない
+  - step: verify-hop-candidate
+    description: 候補が複数、または matched_kinds が word か sem だけの場合は GetLedgerDetailTool で内容を確認し、日付や識別子が工程順として妥当かを判断してから採用する
+  - step: continue-chain
+    description: 採用した記録を新たな起点にして trace-one-hop を繰り返す。1回の関連取得で終わらせず、目的の記録に到達するか、それ以上の関連候補が無くなるまで辿る
+  - step: pivot-to-workflow-history
+    description: 承認や検査の実行者を確認する必要があれば、たどり着いた記録について GetWorkflowHistoryTool で承認・差し戻しの経緯を確認する
+  - step: summarize-chain
+    description: 辿った記録を工程順に要約し、各ホップの根拠（hits の kind と value）と、語や意味的類似だけで繋いだホップがあればその旨を明示して返す
+required_mcp_tools:
+  - GetRelatedLedgersTool
+  - GetLedgerDetailTool
+optional_mcp_tools:
+  - SearchLedgersTool
+  - GetWorkflowHistoryTool
+  - GetActivityLogTool
+required_guides:
+  - ledgerleap://guides/process-trace-strategy
+  - ledgerleap://guides/common-usage-basics
+key_parameters:
+  - ledger_id
+  - include_identifier
+  - include_words
+  - include_semantic
+  - order
+  - limit
+  - clues
+  - matched_kinds
+  - hits
+  - score
+  - unreadable_counts
+success_criteria:
+  - 起点の記録から、工程順で前後する記録を複数ホップで辿り着ける
+  - 各ホップの根拠（番号、名前、語、意味のどの手がかりで当たったか）を利用者に開示できる
+  - 語や意味的類似だけで繋いだホップを、確定した事実ではなく候補として説明できる
+  - 部門をまたぐ一連の工程を、1つの流れとして要約できる
+  - 承認や検査の実行者が必要な場合、GetWorkflowHistoryTool へ正しく遷移できる
+ledgerleap_constraints:
+  - 起点の記録には、画面と同じく view_ledgers の権限とフォルダの閲覧権限の両方が要る。無ければ関連も履歴も断られる
+  - "番号（AutoNumber 等）と名前の一致による関連（hits の kind が num か name）は確からしい繋がりとして扱ってよいが、語の一致（word）と意味的類似（sem）による関連は候補に過ぎない。AI は語や意味的類似だけを根拠に工程上の繋がりを断定してはならない"
+  - 複数ホップを跨ぐほど誤った繋がりが複合しやすい。経路に word か sem だけで繋いだホップが含まれる場合は、要約全体を「一部推定を含む」と明示する
+  - 識別子横断の誤検出率は収益化ロードマップ T-15 で実測予定であり未確定である。精度について断定的な説明をしない
+  - 単一レコードから1回だけ関連を見るユースケースは ledger-search.yaml の record-related-search で扱う。本能力は起点から複数ホップを辿り、部門をまたぐ一連の工程を再構成する場合に使う
+  - GetRelatedLedgersTool はフォルダ ACL で見える範囲の候補しか返さない。部門 ACL で隠れている工程は「見えない」のであって「存在しない」のではないと利用者に伝える
+  - 読めない台帳は、disclosed_identities（印の列の識別番号と題と情報オーナー）と unreadable_counts（台帳ごとの件数と聞く先）でだけ返る。記録の ID もリンクも無いので辿れない。中身が要るときは owners の人に頼むよう利用者に伝える
+examples:
+  - user: この作業指示のもとになった注文は何で、材料はいつ入って、検査は誰が通したの？
+    intent: 作業指示を起点に、発注、入荷、検査まで複数ホップで工程を遡って辿る
+  - user: この発注が最終的にどの検査結果につながったか教えて
+    intent: 発注を起点に、加工・作業指示・作業を経て検査まで工程順に下流を辿る

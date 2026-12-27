@@ -1,0 +1,39 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - phpstan-baseline.neon
+
+parameters:
+    level: 5
+    paths:
+        - app
+        - database
+        - routes
+
+    # 解析結果のキャッシュ先を固定する。既定は OS の一時領域で、CI では
+    # 実行ごとに消えて毎回フル解析になる。リポジトリ内に置けば
+    # actions/cache で持ち越せる。.gitignore で追跡から外す。
+    tmpDir: .phpstan-cache
+
+    # 解析結果が外部コンテナの到達性で変わる箇所を固定する（#452）。
+    #
+    # AppServiceProvider は Client::make('tika', 9998) を singleton へ束ねる。
+    # make() は既定で $check = true、つまり Tika サーバへ実際に接続して確認する。
+    # Larastan はコンテナ束縛を解決するため、tika コンテナが動いている手元では
+    # WebClient（setTimeout を持つ）に解決し、コンテナの無い CI では基底の
+    # Client（setTimeout を持たない）のままになる。
+    #
+    # 同じコミットが環境によって緑にも赤にもなるため、ベースラインでは扱えない。
+    # 手元では指摘が出ないので、reportUnmatched を false にして
+    # 「出ても出なくても通る」状態にする。
+    #
+    # 呼び出し自体は誤りではない。('tika', 9998) は host と port の組であり
+    # make() は WebClient を返す。基底クラスの型宣言が実際より広いだけである。
+    ignoreErrors:
+        -
+            message: '#^Call to an undefined method Vaites\\ApacheTika\\Client\:\:setTimeout\(\)\.$#'
+            path: app/Jobs/Ledger/ProcessAttachedFile.php
+            reportUnmatched: false
+
+    # vendor の宣言が実体と食い違う箇所を補正する。理由は各 stub の冒頭に書く。
+    stubFiles:
+        - phpstan-stubs/filament-base-page.stub

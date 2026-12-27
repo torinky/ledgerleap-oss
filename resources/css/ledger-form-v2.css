@@ -1,0 +1,1180 @@
+/*
+ * 台帳フォーム再設計（#521）の新フォーム。F3（#524）の本番 Blade 試作で、実 DOM の重なりと寸法を測るための骨格。
+ * 表示 5 段と文字の大きさ、ガラス、押す対象は ledger-list-v2.css の .ll-shell の変数をそのまま使う（§5.1）。
+ * 面の重なり（フォームの中）: 確認などのダイアログ 999（DaisyUI）> ファイルインスペクタ 100 > 目次のシート 90
+ *   > 保存バー 85 > 上部バーとシートの見出し 60 > 区切りの見出し 20。
+ * 新一覧の上に開くシートは 90（モバイルの下部バー 85 より上、ファイルインスペクタ 100 より下）。全表: docs/development/ui-z-index-hierarchy.md
+ */
+
+.ll-form {
+    container-type: inline-size;
+    container-name: llform;
+    --ll-savebar-h: 4.5rem;
+    /* 区切りの見出しの高さ。新一覧の --ll-sec-head-h は ledger-list-v2.js が台帳ヘッダの高さで上書きするので使わない（F3 で測った）。 */
+    --ll-form-sec-head-h: 3rem;
+}
+
+/* シートの中では、入れ物（シートの面）の高さに合わせる。.ll-shell の 100dvh は単独画面のための値。 */
+.ll-form[data-in-sheet="1"] {
+    height: 100%;
+}
+
+/* 単独画面では、お知らせの帯（x-v2.announcements、上部バーの直下に重なる）の高さだけ面を下げる。シートでは出さない。 */
+.ll-form[data-in-sheet="0"] .ll-form-scroll {
+    top: calc(var(--ll-topbar-h) + var(--admin-announcement-banner-offset, 0px) + var(--ll-split-h, 0px));
+}
+
+/* 縦にスクロールする面。上は上部バー（単独）かシートの見出し、下は保存バーの分だけ空ける。
+   フォーカスした項目が保存バーに隠れないよう scroll-padding を取る（WCAG 2.2 SC 2.4.11、§5.9）。 */
+.ll-form-scroll {
+    position: absolute;
+    /* 狭い幅で参考画像の分割が開いている間は、上の分（--ll-split-h、親に対する割合）だけ面を下げる。入力欄が画像の下に隠れず、フォーカスもこの面の中でスクロールされる（F7 S4）。 */
+    inset: 0;
+    top: calc(var(--ll-topbar-h) + var(--ll-split-h, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-top: calc(var(--ll-form-sec-head-h) + var(--ll-sticky-top, 0px) + .5rem);
+    scroll-padding-bottom: calc(max(var(--ll-savebar-h), var(--ll-savebar-live, 0px)) + 1rem);
+    padding-bottom: calc(max(var(--ll-savebar-h), var(--ll-savebar-live, 0px)) + 2rem);
+}
+
+/* 注意の帯（復元、取り込み中、承認済み）とフォームの枠の間。帯の上は帯ごとの pt-4、最後の帯の下だけ空ける。 */
+.ll-form [data-ll-banner]:has(+ .ll-form-grid) {
+    padding-bottom: 1rem;
+}
+
+.ll-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: 1.5rem;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.ll-form-aside {
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+    max-height: calc(100cqh - var(--ll-topbar-h) - max(var(--ll-savebar-h), var(--ll-savebar-live, 0px)) - 2rem);
+    overflow-y: auto;
+}
+
+/* 区切りの見出し。スクロールの面の上端に付く（§7 決定 23: 18px、帯の地で分ける）。 */
+.ll-sec-head {
+    position: sticky;
+    top: var(--ll-sticky-top, 0px);
+    z-index: 20;
+    min-height: var(--ll-form-sec-head-h);
+    font-size: 1.125rem;
+}
+
+.ll-form-field-label {
+    font-size: 1rem;
+}
+
+.ll-form-savebar {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 85;
+    min-height: var(--ll-savebar-h);
+    padding-bottom: max(.5rem, env(safe-area-inset-bottom));
+}
+
+.ll-form-tocsheet {
+    position: absolute;
+    inset: 0;
+    z-index: 90;
+}
+
+/* 幅 900px 以下（入れ物の幅で決める。シートと単独で同じ規則）: 補助ペインを畳み、目次は下から出すシートにする（§5.2）。 */
+@container llform (max-width: 900px) {
+    .ll-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0 1rem;
+    }
+
+    .ll-form-aside {
+        display: none;
+    }
+}
+
+/* 下部バー（#531 の最終案。内部の設計メモ）。どちらも 1 行で、主ボタンは右端。
+   フォーム幅 900px 以下（補助ペインが畳まれる幅と同じ境界）は狭い幅の下部バー（目次、インジケータ、「⋯」、主ボタン）、901px 以上は広い幅の下部バー。
+   収まらないときの段（data-fit）は form.blade.php の sbFitRun が決め、ここでは段ごとに隠すものを決める。
+   キーボードが出ている間（data-kbd）は、狭い幅の下部バーを畳んで入力の面積を取る。 */
+.ll-savebar-wide,
+.ll-savebar-narrow,
+.ll-form-moresheet {
+    display: none;
+}
+
+.ll-form-savebar.ll-sb {
+    min-height: 0;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: .5rem;
+    padding: .375rem .75rem max(.375rem, env(safe-area-inset-bottom));
+}
+
+.ll-sb > * {
+    flex: none;
+}
+
+.ll-sb > .ll-sb-sp {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.ll-sb-grp,
+.ll-sb-inds {
+    display: inline-flex;
+    align-items: center;
+}
+
+.ll-sb-left { gap: 1rem; }
+.ll-sb-right { gap: .5rem; }
+/* インジケータ同士の間隔は 16px。数字を丸薬の角に重ねる表現はやめた。 */
+.ll-sb-inds { gap: 1rem; }
+.ll-sb-gapx { width: 1rem; }
+
+.ll-sb-note {
+    display: none;
+    align-items: center;
+    gap: .25rem;
+    white-space: nowrap;
+    font-size: .8125rem;
+    opacity: .8;
+}
+
+/* インジケータ（必須、エラー、変更、送信中）。アイコン + ラベル + 数字。色は一貫: 必須未は黄、そろえば緑、変更と送信中は青、エラーは赤。 */
+.ll-ind {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .25rem;
+    padding-inline: .625rem;
+    border: 0;
+    border-radius: var(--radius-box, .5rem);
+    font-size: .875rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+    background: color-mix(in oklab, currentColor 12%, transparent);
+}
+
+.ll-ind svg {
+    flex: none;
+}
+
+button.ll-ind {
+    cursor: pointer;
+}
+
+.ll-savebar-narrow .ll-ind {
+    padding-inline: .5rem;
+}
+
+.ll-ind-todo {
+    color: color-mix(in oklab, var(--color-warning) 35%, var(--color-base-content));
+    background: color-mix(in oklab, var(--color-warning) 22%, transparent);
+}
+
+.ll-ind-done {
+    /* 文字は 4.5:1 が要る。棒の青緑（3:1 の値）を、文字用の --ll-req-done-text に替えた（#532 F10）。 */
+    color: var(--ll-req-done-text, var(--color-success));
+    background: color-mix(in oklab, var(--color-success) 15%, transparent);
+}
+
+.ll-ind-info { color: light-dark(var(--color-info-content), var(--color-info)); }
+.ll-ind-err { color: light-dark(var(--color-error-content), var(--color-error)); }
+/* 取り込みのシート（#637）。黄の文字と印。暗いテーマでは warning-content が暗く読めないので、warning の色へ替える。 */
+.ll-warn-text { color: light-dark(var(--color-warning-content), var(--color-warning)); }
+
+/* ラベルはフォーム幅 600px 以上。600px 未満はアイコン + 数字で、ラベルは title と aria-label が担う。 */
+.ll-ind-lbl,
+.ll-ind-upload,
+.ll-ind-meter,
+.ll-lbl-xl {
+    display: none;
+}
+
+.ll-ind-meter {
+    width: 5rem;
+    flex: none;
+}
+
+@container llform (min-width: 600px) {
+    .ll-ind-lbl {
+        display: inline;
+    }
+
+    .ll-ind-upload {
+        display: inline-flex;
+    }
+}
+
+/* 必須の語は、600px 以上 768px 未満だけ出す。768px 以上は棒（5rem）が必須を示すので語は外す。 */
+@container llform (min-width: 768px) {
+    .ll-ind-lbl-must {
+        display: none;
+    }
+
+    .ll-ind-meter {
+        display: inline-block;
+    }
+}
+
+@container llform (min-width: 1100px) {
+    .ll-sb-note {
+        display: inline-flex;
+    }
+}
+
+@container llform (min-width: 1200px) {
+    .ll-lbl-xl {
+        display: inline;
+    }
+}
+
+/* 「⋯」のシートは、下部バーの上に出す（バーは隠さない）。バーの高さは --ll-savebar-live（ResizeObserver の実測）。 */
+.ll-form-moresheet {
+    position: absolute;
+    inset: 0 0 var(--ll-savebar-live, 4.25rem) 0;
+    z-index: 90;
+}
+
+@container llform (max-width: 900px) {
+    .ll-form-scroll,
+    .ll-form-savebar {
+        --ll-savebar-h: 4.25rem;
+    }
+
+    .ll-form-savebar.ll-savebar-narrow {
+        display: flex;
+        padding-block-start: .25rem;
+        padding-block-end: max(.25rem, env(safe-area-inset-bottom));
+    }
+
+    .ll-form-moresheet {
+        display: block;
+    }
+
+    /* 収まらないときの段（狭い幅）: 1 目次の数字、2 主ボタンのアイコン、3 変更のバッジ（600px 未満。変更は「⋯」のシートの先頭にある）。 */
+    .ll-savebar-narrow:is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) .ll-fit-toc-num,
+    .ll-savebar-narrow:is([data-fit="2"], [data-fit="3"], [data-fit="4"]) .ll-fit-prim-icon {
+        display: none;
+    }
+
+    .ll-savebar-narrow[data-fit="4"] {
+        gap: .25rem;
+    }
+
+    .ll-savebar-narrow[data-fit="4"] .ll-sb-inds {
+        gap: .5rem;
+    }
+
+    .ll-form[data-kbd] .ll-savebar-narrow {
+        display: none;
+    }
+
+    .ll-form[data-kbd] .ll-form-scroll {
+        --ll-savebar-h: 0rem;
+        --ll-savebar-live: 0px;
+    }
+}
+
+@container llform (max-width: 599px) {
+    .ll-savebar-narrow:is([data-fit="3"], [data-fit="4"]) .ll-ind-changes {
+        display: none;
+    }
+}
+
+@container llform (min-width: 901px) {
+    .ll-savebar-wide {
+        display: flex;
+    }
+
+    .ll-form-moresheet {
+        display: block;
+    }
+
+    /* 収まらないときの段（広い幅）: 1 続けて作成、2 削除、3 閉じる、4 副操作を、「⋯」のシートへ送る。 */
+    .ll-savebar-wide[data-fit="1"] [data-fit-item="cont"],
+    .ll-savebar-wide[data-fit="2"] :is([data-fit-item="cont"], [data-fit-item="del"]),
+    .ll-savebar-wide[data-fit="3"] :is([data-fit-item="cont"], [data-fit-item="del"], [data-fit-item="close"]),
+    .ll-savebar-wide[data-fit="4"] [data-fit-item] {
+        display: none;
+    }
+}
+
+/* 消去ボタンは、マウスのある環境だけに出す（手袋のタッチでの誤タップを増やさない。F5 の決定）。 */
+.ll-form-clear {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .ll-form-clear {
+        display: inline-flex;
+    }
+}
+
+/* flatpickr を daisyUI のテーマ（明、暗）に合わせる。flatpickr 本体の CSS は明るい配色の固定値なので、変数で上書きする。flatpickr 本体の CSS は JS から後で読まれるため、`html` を前置して詳細度で勝つ。 */
+html .flatpickr-calendar {
+    background: var(--color-base-100);
+    color: var(--color-base-content);
+    border: 1px solid var(--color-base-300);
+    border-radius: var(--radius-box, .5rem);
+    box-shadow: 0 10px 30px rgb(0 0 0 / .25);
+}
+
+html .flatpickr-calendar.arrowTop::before,
+html .flatpickr-calendar.arrowTop::after {
+    border-bottom-color: var(--color-base-300);
+}
+
+html .flatpickr-calendar.arrowBottom::before,
+html .flatpickr-calendar.arrowBottom::after {
+    border-top-color: var(--color-base-300);
+}
+
+html .flatpickr-months .flatpickr-month,
+html .flatpickr-current-month .flatpickr-monthDropdown-months,
+html .flatpickr-current-month input.cur-year,
+html span.flatpickr-weekday,
+html .flatpickr-time input,
+html .flatpickr-time .flatpickr-time-separator,
+html .flatpickr-time .flatpickr-am-pm {
+    background: transparent;
+    color: var(--color-base-content);
+    fill: var(--color-base-content);
+}
+
+html .flatpickr-current-month .flatpickr-monthDropdown-months option {
+    background: var(--color-base-100);
+    color: var(--color-base-content);
+}
+
+html .flatpickr-months .flatpickr-prev-month,
+html .flatpickr-months .flatpickr-next-month {
+    color: var(--color-base-content);
+    fill: var(--color-base-content);
+}
+
+html .flatpickr-months .flatpickr-prev-month:hover svg,
+html .flatpickr-months .flatpickr-next-month:hover svg {
+    fill: var(--color-primary);
+}
+
+html .flatpickr-day {
+    color: var(--color-base-content);
+}
+
+html .flatpickr-day.prevMonthDay,
+html .flatpickr-day.nextMonthDay,
+html .flatpickr-day.flatpickr-disabled {
+    color: color-mix(in oklab, var(--color-base-content) 40%, transparent);
+}
+
+html .flatpickr-day:hover,
+html .flatpickr-day:focus {
+    background: var(--color-base-200);
+    border-color: var(--color-base-300);
+}
+
+html .flatpickr-day.today {
+    border-color: var(--color-primary);
+}
+
+html .flatpickr-day.selected,
+html .flatpickr-day.selected:hover,
+html .flatpickr-day.startRange,
+html .flatpickr-day.endRange {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-primary-content);
+}
+
+html .flatpickr-time {
+    border-top-color: var(--color-base-300);
+}
+
+html .flatpickr-time input:hover,
+html .flatpickr-time input:focus,
+html .flatpickr-time .flatpickr-am-pm:hover {
+    background: var(--color-base-200);
+}
+
+html span.flatpickr-weekday {
+    opacity: .7;
+}
+
+/* 押す対象の下限。カレンダーは body の直下に置かれ、.ll-shell の変数が届かない。
+   ledgerFormDate.js が開くときに --ll-tap-secondary をカレンダーへ写す。幅は 7 等分のまま、高さだけ段に追従する。 */
+html .flatpickr-day {
+    max-width: none;
+    height: var(--ll-tap-secondary, 44px);
+    line-height: var(--ll-tap-secondary, 44px);
+}
+
+/* 3 か月表示は、月と月の間に余白を置く。隣の月の日を押し間違えないため（日のセル幅は 44px に近いまま）。 */
+html .flatpickr-calendar.multiMonth .flatpickr-days .dayContainer,
+html .flatpickr-calendar.multiMonth .flatpickr-weekdaycontainer {
+    box-sizing: border-box;
+    padding-inline: 14px;
+}
+
+html .flatpickr-calendar.multiMonth .flatpickr-days .dayContainer + .dayContainer {
+    box-shadow: -1px 0 0 var(--color-base-300);
+}
+
+html .flatpickr-calendar.multiMonth .flatpickr-days .flatpickr-day {
+    max-width: none;
+    width: calc(100% / 7);
+    flex-basis: calc(100% / 7);
+}
+
+/* 必須の印の縦棒。色（橙、青緑、朱）に、形（破線、実線）と太さを重ねる。赤と緑の組は使わない（色覚の多様性、WCAG 1.4.1）。
+   橙は WCAG 1.4.11 の 3:1 をライトテーマで満たす値を選ぶ（#e69f00 は 2.25:1 で届かない）。値は LedgerFormV2ColorContrastTest が押さえる。 */
+.ll-form {
+    --ll-req-todo: #c07d00;
+    --ll-req-done: #009e73;
+    /* 完了の青緑を文字に使うとき。棒の 3:1 の値（#009e73）は、文字の 4.5:1 に届かない（明色 2.7、暗色 3.7）。色相を保ち、明度だけ変える（#532 F10）。 */
+    --ll-req-done-text: light-dark(oklch(from var(--ll-req-done) 0.45 c h), oklch(from var(--ll-req-done) 0.8 c h));
+    --ll-req-err: #cc3311;
+    /* 項目の間、ラベルと入力の間、区切りの内側の余白。表示 5 段で変える（操作の大きさの設定が効く）。 */
+    --ll-form-gap: 1.5rem;
+    --ll-form-label-gap: .5rem;
+    --ll-sec-pad: 1.25rem;
+}
+
+.ll-req-bar {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 0;
+    border-left: 4px solid transparent;
+    transform-origin: bottom;
+}
+
+.ll-req-bar[data-state="todo"] {
+    border-left: 4px solid var(--ll-req-todo);
+}
+
+.ll-req-bar[data-state="done"] {
+    border-left: 4px solid var(--ll-req-done);
+}
+
+.ll-req-bar[data-state="error"] {
+    border-left: 6px solid var(--ll-req-err);
+}
+
+/* 入力済みになった瞬間だけ、棒が下から満ちる。動きを減らす設定では動かさない。 */
+.ll-req-bar.ll-just-done {
+    animation: ll-bar-fill 240ms ease-out;
+}
+
+@keyframes ll-bar-fill {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+}
+
+/* 必須の入力欄の枠は、わずかに太くする。テーマの既定の枠は 2px（実測）なので 3px にする。色は中立のまま、誤りのときだけ赤い枠。入力、選択、複数行、マークダウン。選択肢のボタンとカードは、並びが重くなるので太くしない。 */
+.ll-form [data-ll-required] .input,
+.ll-form [data-ll-required] .select,
+.ll-form [data-ll-required] .textarea,
+.ll-form [data-ll-required] .EasyMDEContainer .CodeMirror,
+.ll-form [data-ll-required] .EasyMDEContainer .editor-toolbar {
+    --border: 3px;
+    border-width: 3px;
+}
+
+.ll-form [data-ll-required] .join .btn {
+    border-width: 3px;
+}
+
+/* 表示 5 段で、項目の間、ラベルと入力の間、区切りの内側の余白を変える。標準でも詰まりすぎないよう広めにする。 */
+.ll-shell[data-density="tight"],
+.ll-form[data-density="tight"] { --ll-form-gap: 1rem; --ll-form-label-gap: .25rem; --ll-sec-pad: 1rem; }
+.ll-shell[data-density="comfortable"],
+.ll-form[data-density="comfortable"] { --ll-form-gap: 1.75rem; --ll-form-label-gap: .5rem; --ll-sec-pad: 1.5rem; }
+.ll-shell[data-density="glove"],
+.ll-form[data-density="glove"] { --ll-form-gap: 2rem; --ll-form-label-gap: .75rem; --ll-sec-pad: 1.5rem; }
+.ll-shell[data-density="thick"],
+.ll-form[data-density="thick"] { --ll-form-gap: 2.5rem; --ll-form-label-gap: 1rem; --ll-sec-pad: 2rem; }
+
+.ll-form .ll-sec-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ll-form-gap);
+    padding: var(--ll-sec-pad);
+}
+
+.ll-form .ll-field-label-row {
+    margin-bottom: var(--ll-form-label-gap);
+}
+
+/* 区切りの目盛り（必須の数だけ。入力済みを塗る）と、そろった瞬間の演出。 */
+.ll-tick {
+    display: inline-block;
+    width: .375rem;
+    height: .75rem;
+    border: 1px solid var(--ll-req-todo);
+}
+
+.ll-tick.is-done {
+    background: var(--ll-req-done);
+    border-color: var(--ll-req-done);
+}
+
+.ll-celebrate {
+    animation: ll-celebrate 900ms ease-out;
+}
+
+@keyframes ll-celebrate {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.06); filter: brightness(1.25); }
+    100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ll-req-bar.ll-just-done,
+    .ll-celebrate {
+        animation: none;
+    }
+}
+
+/* 選択肢の選ばれた状態。他の項目より目立ちすぎないよう、淡い塗りと主の色の枠、やや太い字にとどめる。
+   選ばれていないものは、細い中立の枠。選択の印（ラジオ、チェック）は主の色で、チェックの印が見えるよう塗りつぶしにしない。 */
+.ll-form [data-ll-choice] label {
+    border-width: 1px;
+    border-color: var(--color-base-300);
+}
+
+.ll-form [data-ll-choice] label:has(input:checked) {
+    border-color: var(--color-primary);
+    background: color-mix(in oklab, var(--color-primary) 14%, var(--color-base-100));
+    font-weight: 600;
+}
+
+/* マークダウンの編集欄（EasyMDE、CodeMirror）を daisyUI のテーマ（明暗）に合わせる。本体の CSS は白地の固定値。
+   後から読まれる本体の CSS に勝つよう、.ll-form を前置する。 */
+.ll-form .EasyMDEContainer .CodeMirror {
+    background: var(--color-base-100);
+    color: var(--color-base-content);
+    border: 2px solid var(--color-base-300);
+    border-radius: 0 0 var(--radius-field, .375rem) var(--radius-field, .375rem);
+    /* 複数行カラムの入力欄の文字を、単一行の入力欄（ledger-list-v2.css の .ll-shell .input）と同じ規則に合わせる（#552）。
+       単一行と同じく、文字は文字の大きさ（html の font-size）だけで動かし、操作の大きさでは動かさない（#558）。 */
+    font-size: var(--fontsize, .875rem);
+}
+
+/* 見出しの大きさを、入力欄の本文に対する比に置き直す（#552）。本体の CSS は calc(rem + vw) で、
+   幅 1440 では h1 が 43.6px（本文 14px の 3.1 倍）、プレビューは 36px だった。操作の大きさ
+   では動かさない（#558）。本文の 1em に対する比にそろえる。 */
+.ll-form .EasyMDEContainer :is(.CodeMirror .cm-header-1, .editor-preview h1) { font-size: 1.5em; }
+.ll-form .EasyMDEContainer :is(.CodeMirror .cm-header-2, .editor-preview h2) { font-size: 1.35em; }
+.ll-form .EasyMDEContainer :is(.CodeMirror .cm-header-3, .editor-preview h3) { font-size: 1.2em; }
+.ll-form .EasyMDEContainer :is(.CodeMirror .cm-header-4, .editor-preview h4) { font-size: 1.1em; }
+.ll-form .EasyMDEContainer :is(.CodeMirror .cm-header-5, .editor-preview h5) { font-size: 1.05em; }
+.ll-form .EasyMDEContainer :is(.CodeMirror .cm-header-6, .editor-preview h6) { font-size: 1em; }
+
+/* プレビューも、本文の大きさを編集欄と同じ規則にする（見出しの em を同じ土台に載せる）。 */
+.ll-form .EasyMDEContainer .editor-preview { font-size: var(--fontsize, .875rem); }
+
+.ll-form .EasyMDEContainer .CodeMirror-cursor {
+    border-left-color: var(--color-base-content);
+}
+
+.ll-form .EasyMDEContainer .CodeMirror-selected,
+.ll-form .EasyMDEContainer .CodeMirror-focused .CodeMirror-selected {
+    background: color-mix(in oklab, var(--color-primary) 30%, transparent);
+}
+
+.ll-form .EasyMDEContainer .CodeMirror-placeholder {
+    color: color-mix(in oklab, var(--color-base-content) 50%, transparent) !important;
+}
+
+.ll-form .EasyMDEContainer .editor-toolbar {
+    background: var(--color-base-200);
+    border: 2px solid var(--color-base-300);
+    border-bottom: 0;
+    border-radius: var(--radius-field, .375rem) var(--radius-field, .375rem) 0 0;
+}
+
+.ll-form .EasyMDEContainer .editor-toolbar button {
+    color: var(--color-base-content);
+    /* 書式のボタンを操作の大きさに追従させる。標準以下は EasyMDE の既定（30px）のまま、手袋と厚手で広がる（#552） */
+    min-width: var(--ll-hit);
+    min-height: var(--ll-hit);
+    /* 記号は押せる範囲に対して小さく見えないよう、アイコンの倍率で広げる（#558） */
+    font-size: calc(.875rem * var(--ll-icon-scale, 1));
+}
+
+/* 目次の区切りの項目。シート（sheet）は ll-tap-secondary で押す大きさを持つが、右の補助ペインのカード（card）は持たず、
+   厚手で 32px に留まっていた。--ll-hit を下限にする（#552）。 */
+.ll-form [data-ll-toc="card"] ol > li > button { min-height: var(--ll-hit); }
+
+/* 目次の開き方の 3 つのボタン（ll-seg の組）。ボタンは中身より縮まない。
+   入りきらない幅（モバイル、補助ペイン）では次の行へ折り返す。 */
+.ll-form [data-ll-toc-modes] { flex-wrap: wrap; }
+/* 組のボタン（ll-seg-btn）の左右の余白は 9px。目次の欄（約 300px）で 3 つを 1 行に収めるため 4px にする（6px では幅 300px に 0.2px 届かず折り返した） */
+.ll-form [data-ll-toc-modes] > .ll-seg-btn { flex: 1 0 auto; padding-inline: 4px; }
+
+/* タッチでは書式のボタンが 44px 以上になり、折り返すと入力欄より高くなる（厚手と文字「大」で 5 段）。
+   1 行のまま、ツールバーの中だけ横に送る。width: 0 と min-width: 100% は、並びの幅が入力欄の幅を押し広げないための指定。 */
+@media (pointer: coarse) {
+    .ll-form .EasyMDEContainer .editor-toolbar { display: flex; flex-wrap: nowrap; overflow-x: auto; width: 0; min-width: 100%; }
+    .ll-form .EasyMDEContainer .editor-toolbar > * { flex: none; }
+}
+
+.ll-form .EasyMDEContainer .editor-toolbar button:hover,
+.ll-form .EasyMDEContainer .editor-toolbar button.active {
+    background: var(--color-base-300);
+    border-color: var(--color-base-300);
+}
+
+.ll-form .EasyMDEContainer .editor-toolbar i.separator {
+    border-left-color: var(--color-base-300);
+    border-right-color: transparent;
+}
+
+.ll-form .EasyMDEContainer .editor-preview,
+.ll-form .EasyMDEContainer .editor-preview-side {
+    background: var(--color-base-100);
+    color: var(--color-base-content);
+    border-color: var(--color-base-300);
+}
+
+.ll-form .EasyMDEContainer .editor-statusbar {
+    color: color-mix(in oklab, var(--color-base-content) 80%, transparent);
+}
+
+/* 明色（pastel）の塗りのボタンは、テーマの組が 3 から 4.3:1 で 4.5:1 に届かない（目次の「すべて開く」、保存バーの「下書き保存」、確認の「この内容で保存」。#532 F10）。
+   neutral は、背景を黒へ寄せる（文字は明るい）。ほかの色は、明色だけ文字を黒へ寄せる（背景は明るい）。暗色は、テーマの組のまま。 */
+.ll-form .btn-neutral {
+    --btn-color: color-mix(in oklab, var(--color-neutral) 82%, #000);
+}
+
+.ll-form .btn-warning:not(.btn-outline):not(.btn-ghost) { --btn-fg: light-dark(color-mix(in oklab, var(--color-warning-content) 70%, #000), var(--color-warning-content)); }
+.ll-form .btn-info:not(.btn-outline):not(.btn-ghost) { --btn-fg: light-dark(color-mix(in oklab, var(--color-info-content) 70%, #000), var(--color-info-content)); }
+.ll-form .btn-success:not(.btn-outline):not(.btn-ghost) { --btn-fg: light-dark(color-mix(in oklab, var(--color-success-content) 70%, #000), var(--color-success-content)); }
+.ll-form .btn-primary:not(.btn-outline):not(.btn-ghost) { --btn-fg: light-dark(color-mix(in oklab, var(--color-primary-content) 70%, #000), var(--color-primary-content)); }
+.ll-form .btn-secondary:not(.btn-outline):not(.btn-ghost) { --btn-fg: light-dark(color-mix(in oklab, var(--color-secondary-content) 70%, #000), var(--color-secondary-content)); }
+.ll-form .btn-accent:not(.btn-outline):not(.btn-ghost) { --btn-fg: light-dark(color-mix(in oklab, var(--color-accent-content) 70%, #000), var(--color-accent-content)); }
+.ll-form .btn-error:not(.btn-outline):not(.btn-ghost) { --btn-fg: light-dark(color-mix(in oklab, var(--color-error-content) 70%, #000), var(--color-error-content)); }
+
+/* 明色（pastel）の error は、面に対して淡い桃色（80% 明度）で、文字に使うと 1.96:1 だった（エラーの文、見出し。#532 F10）。
+   文字は、明色で error-content（濃い赤）、暗色で error そのものにする。塗りのバッジは、文字の赤を少しだけ濃くする。 */
+.ll-form :is(.text-error, .link-error) {
+    color: light-dark(var(--color-error-content), var(--color-error));
+}
+
+.ll-form .badge-error:not(.badge-outline) {
+    --badge-fg: color-mix(in oklab, var(--color-error-content) 80%, #000);
+}
+
+/* 縮小画像の札など、bg-neutral に載る文字も、neutral の組が 3.83:1。背景を黒へ寄せる。 */
+.ll-form .bg-neutral {
+    background-color: color-mix(in oklab, var(--color-neutral) 82%, #000);
+}
+
+/* alert-soft は、文字がテーマの色そのもの（警告、情報）で、明色（pastel）は 1.66:1 まで下がる（取り込みと重なる注意など。#532 F10）。
+   テーマの `*-content`（濃くて彩度の高い色。明色で 5:1 以上）を、明色だけ使う。暗色は、テーマの色のまま。 */
+/* alert-soft の中の薄くした補足（opacity-80 など）は、色つきの背景の上で 3.6:1 まで下がる。ほぼ不透明にする。 */
+.ll-form .alert-soft :is(.opacity-60, .opacity-70, .opacity-80) {
+    opacity: .95;
+}
+
+.ll-form .alert-info.alert-soft { color: light-dark(var(--color-info-content), var(--color-info)); }
+.ll-form .alert-warning.alert-soft { color: light-dark(var(--color-warning-content), var(--color-warning)); }
+.ll-form .alert-success.alert-soft { color: light-dark(var(--color-success-content), var(--color-success)); }
+.ll-form .alert-error.alert-soft { color: light-dark(var(--color-error-content), var(--color-error)); }
+
+/* 色つきの文字（text-primary など、outline のバッジ、outline のボタン）は、明色（pastel）で淡い色そのものになり、1.4 から 3:1 まで下がる（#532 F10）。
+   明色は、テーマの `*-content`（濃くて彩度の高い色）にする。暗色は、テーマの色のまま（暗色の面では、すでに 4.5:1 を満たす）。 */
+.ll-form .text-primary { color: light-dark(var(--color-primary-content), var(--color-primary)); }
+.ll-form .text-secondary { color: light-dark(var(--color-secondary-content), var(--color-secondary)); }
+.ll-form .text-info { color: light-dark(var(--color-info-content), var(--color-info)); }
+.ll-form .text-success { color: light-dark(var(--color-success-content), var(--color-success)); }
+.ll-form .text-warning { color: light-dark(var(--color-warning-content), var(--color-warning)); }
+
+.ll-form .badge-primary.badge-outline { color: light-dark(var(--color-primary-content), var(--color-primary)); }
+.ll-form .badge-secondary.badge-outline { color: light-dark(var(--color-secondary-content), var(--color-secondary)); }
+.ll-form .badge-accent.badge-outline { color: light-dark(var(--color-accent-content), var(--color-accent)); }
+.ll-form .badge-info.badge-outline { color: light-dark(var(--color-info-content), var(--color-info)); }
+.ll-form .badge-success.badge-outline { color: light-dark(var(--color-success-content), var(--color-success)); }
+.ll-form .badge-warning.badge-outline { color: light-dark(var(--color-warning-content), var(--color-warning)); }
+.ll-form .badge-error.badge-outline { color: light-dark(var(--color-error-content), var(--color-error)); }
+
+.ll-form .btn-primary.btn-outline:not(:hover):not(:active):not(.btn-active) { color: light-dark(var(--color-primary-content), var(--color-primary)); }
+.ll-form .btn-secondary.btn-outline:not(:hover):not(:active):not(.btn-active) { color: light-dark(var(--color-secondary-content), var(--color-secondary)); }
+.ll-form .btn-accent.btn-outline:not(:hover):not(:active):not(.btn-active) { color: light-dark(var(--color-accent-content), var(--color-accent)); }
+.ll-form .btn-info.btn-outline:not(:hover):not(:active):not(.btn-active) { color: light-dark(var(--color-info-content), var(--color-info)); }
+.ll-form .btn-success.btn-outline:not(:hover):not(:active):not(.btn-active) { color: light-dark(var(--color-success-content), var(--color-success)); }
+.ll-form .btn-warning.btn-outline:not(:hover):not(:active):not(.btn-active) { color: light-dark(var(--color-warning-content), var(--color-warning)); }
+.ll-form .btn-error:is(.btn-outline, .btn-soft):not(:hover):not(:active):not(.btn-active) { color: light-dark(var(--color-error-content), var(--color-error)); }
+
+/* 塗りの状態バッジ（badge-warning など）の文字は、明色で 3:1 前後。文字を黒へ寄せる（暗色は、テーマの組のまま）。 */
+.ll-form .badge-warning:not(.badge-outline) { --badge-fg: light-dark(color-mix(in oklab, var(--color-warning-content) 70%, #000), var(--color-warning-content)); }
+.ll-form .badge-info:not(.badge-outline) { --badge-fg: light-dark(color-mix(in oklab, var(--color-info-content) 70%, #000), var(--color-info-content)); }
+.ll-form .badge-success:not(.badge-outline) { --badge-fg: light-dark(color-mix(in oklab, var(--color-success-content) 70%, #000), var(--color-success-content)); }
+.ll-form .badge-primary:not(.badge-outline) { --badge-fg: light-dark(color-mix(in oklab, var(--color-primary-content) 70%, #000), var(--color-primary-content)); }
+.ll-form .badge-secondary:not(.badge-outline) { --badge-fg: light-dark(color-mix(in oklab, var(--color-secondary-content) 70%, #000), var(--color-secondary-content)); }
+.ll-form .badge-accent:not(.badge-outline) { --badge-fg: light-dark(color-mix(in oklab, var(--color-accent-content) 70%, #000), var(--color-accent-content)); }
+
+/* 保存前の確認（暗色）。表の見出し（daisyUI の th は本文色の 60%）、daisyUI の fieldset-label、薄くした表のセルが 3.3 から 4.0:1 だった（#532 F10）。 */
+.ll-form [data-ll-save-confirm] :is(th, .fieldset-label) {
+    color: color-mix(in oklab, var(--color-base-content) 80%, transparent);
+}
+
+.ll-form [data-ll-save-confirm] :is(.opacity-60, .opacity-70) {
+    opacity: .85;
+}
+
+/* ラジオとチェックボックスの本体（#532 F10）。明色（pastel）は、primary が淡い藤色（明度 90%）で、枠が面に対して 1.37:1 だった（暗色は 6.5:1）。
+   非テキストの 3:1（WCAG 1.4.11）に届かせる。明色は、テーマの `primary-content`（濃い藤色。彩度が高い）にする。選んだときの塗りも同じ色になる。 */
+.ll-form :is(.radio-primary, .checkbox-primary) {
+    --input-color: light-dark(color-mix(in oklab, var(--color-primary-content) 72%, var(--color-base-100)), color-mix(in oklab, var(--color-primary) 80%, var(--color-base-100)));
+}
+
+/* 選択肢のカード（ラベルとラジオ、チェックのセット。`label.ui-choice`）。明色（pastel）は、枠が面に対して未選択 1.25:1、選択時 1.37:1 で、
+   選んだものが見分けにくかった（利用者の指摘、#532）。未選択の枠は本文色の 48%（約 3.2:1）、選択時は枠を 2px 相当の濃い色にし、背景に同じ色を 12% 載せる。
+   暗色は、未選択の枠をテーマのまま、選択時だけ枠と背景を足す。 */
+.ll-form label.ui-choice {
+    border-color: light-dark(color-mix(in oklab, var(--color-base-content) 48%, transparent), var(--color-base-300));
+}
+
+.ll-form label.ui-choice:has(input:checked) {
+    /* 保存ボタンより目立たせない（利用者の指摘）。枠は 1px のまま、色を 3:1 ちょうどに近づけ、背景は 7% にとどめる。 */
+    --ll-choice-on: light-dark(color-mix(in oklab, var(--color-primary-content) 72%, var(--color-base-100)), color-mix(in oklab, var(--color-primary) 75%, var(--color-base-100)));
+    border-color: var(--ll-choice-on);
+    background-color: color-mix(in oklab, var(--ll-choice-on) 7%, var(--color-base-100));
+}
+
+/* 選んだチェックボックスの印は、塗りが濃くなった分、明色では白にする（暗色は、テーマの組のまま）。 */
+.ll-form .checkbox-primary:checked {
+    color: light-dark(oklch(1 0 0), var(--color-primary-content));
+}
+
+
+/*
+ * 薄い文字の下限（#532 F10）。暗色（coffee）は、本文色の透明度 70% 以下で、文字の比が 4.5:1 に届かない
+ * （補足文の 60% は、基本の面で 3.3:1。測定: 内部の設計メモ）。
+ * フォームの中では、/50 から /70 を 80% に揃える（80% は、暗色の 3 つの面で 4.8:1 以上、明色でも 9:1 前後）。
+ */
+.ll-form :is(.text-base-content\/50, .text-base-content\/60, .text-base-content\/70) {
+    color: color-mix(in oklab, var(--color-base-content) 80%, transparent);
+}
+
+/* 状態バーの英語の語（lines、words など）は、本体の CSS の疑似要素で出ている。日本語に置き換える。 */
+.ll-form .EasyMDEContainer .editor-statusbar .lines::before { content: '行: '; }
+.ll-form .EasyMDEContainer .editor-statusbar .words::before { content: '語: '; }
+.ll-form .EasyMDEContainer .editor-statusbar .characters::before { content: '文字: '; }
+
+/* ---- 添付（F5、モック v1.4）。FilePond は落とす枠だけにし、一覧は FilePond の外に描く（partials/files.blade.php）。 ---- */
+.files-box {
+    display: grid;
+    gap: .5rem;
+    min-width: 0;
+}
+
+.ll-fi svg {
+    width: 1rem;
+    height: 1rem;
+    display: block;
+}
+
+/* FilePond の根を、落とす枠だけに畳む。根の高さは JS が項目から計算して style に入れるので、!important で上書きする。
+   項目の一覧、背景、ドリップは隠す（ファイルのデータは FilePond に残り、イベントで外の一覧が描く）。 */
+.ll-fp .filepond--root {
+    height: auto !important;
+    min-height: 0;
+    margin: 0;
+    font-family: inherit;
+    /* FilePond の根は contain: size で、中身の高さを見ない。畳んだ枠の高さを中身に任せるため外す。 */
+    contain: none !important;
+}
+
+.ll-fp .filepond--list-scroller,
+.ll-fp .filepond--panel,
+.ll-fp .filepond--drip,
+.ll-fp .filepond--assistant {
+    display: none !important;
+}
+
+.ll-fp .filepond--drop-label {
+    position: static !important;
+    transform: none !important;
+    opacity: 1 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    display: block;
+    padding: .75rem;
+    border: 2px dashed var(--color-base-300);
+    border-radius: .75rem;
+    background: var(--color-base-100);
+    color: inherit;
+    cursor: pointer;
+}
+
+.ll-fp .filepond--drop-label label {
+    display: block;
+    padding: 0;
+    cursor: pointer;
+}
+
+.ll-fp .filepond--root[data-hopper-state="drag-over"] .filepond--drop-label {
+    border-color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 8%, var(--color-base-100));
+}
+
+.ll-fp-idle {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.ll-fp-cloud {
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: none;
+    opacity: .7;
+}
+
+.ll-fp-text {
+    min-width: 0;
+    flex: 1 1 auto;
+    text-align: left;
+}
+
+.ll-fp-title {
+    font-weight: 500;
+}
+
+/* 幅の狭い入れ物では、雲の印と見出しを畳み、「ファイルを選ぶ」だけにする（モックと同じ。ボタンは枠の幅いっぱい）。 */
+@container llform (max-width: 599px) {
+    .ll-fp-cloud,
+    .ll-fp-text {
+        display: none;
+    }
+
+    .ll-fp-pick {
+        width: 100%;
+    }
+}
+
+.ll-fp .filepond--label-action.ll-fp-pick {
+    text-decoration: none;
+    gap: .25rem;
+    white-space: nowrap;
+}
+
+.files-sum {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.files-sum .badge b {
+    font-weight: 700;
+}
+
+.file-list {
+    display: grid;
+    gap: .75rem;
+    min-width: 0;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 24rem));
+    justify-content: start;
+}
+
+.file-row {
+    position: relative;
+    display: grid;
+    /* 広い入れ物: 状態は名前の下（サムネイルと操作のあいだ）。狭い入れ物は下の @container で、状態を全幅の段に回す。 */
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "thumb main act" "thumb stat act";
+    align-items: start;
+    column-gap: .75rem;
+    row-gap: 0;
+    padding: .5rem;
+    border: 1px solid var(--color-base-300);
+    border-radius: .75rem;
+    background: var(--color-base-100);
+    min-width: 0;
+}
+
+.file-row .file-thumb { grid-area: thumb; }
+.file-row .file-main { grid-area: main; }
+.file-row .file-act { grid-area: act; }
+.file-row .file-stat { grid-area: stat; margin-top: .25rem; }
+
+@container llform (max-width: 599px) {
+    .file-row {
+        grid-template-areas: "thumb main act" "stat stat stat";
+    }
+}
+
+.file-row.is-new {
+    border-color: color-mix(in srgb, var(--color-info) 55%, var(--color-base-300));
+    background: color-mix(in srgb, var(--color-info) 5%, var(--color-base-100));
+}
+
+.file-row.st-err {
+    border-color: color-mix(in srgb, var(--color-error) 55%, var(--color-base-300));
+}
+
+.file-thumb {
+    position: relative;
+    flex: none;
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: .5rem;
+    overflow: hidden;
+    border: 1px solid var(--color-base-300);
+    background: var(--color-base-200);
+    padding: 0;
+    display: block;
+    cursor: zoom-in;
+}
+
+.file-thumb:disabled,
+.file-card-img:disabled,
+.file-name:disabled {
+    cursor: default;
+}
+
+.file-thumb-in {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.file-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .125rem;
+    width: 100%;
+    height: 100%;
+    font-size: .65rem;
+    font-weight: 700;
+    --tile: var(--color-base-content);
+    color: var(--tile);
+    background: color-mix(in srgb, var(--tile) 9%, var(--color-base-200));
+}
+
+.file-tile svg {
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.file-tile[data-kind="pdf"] { --tile: #dc2626; }
+.file-tile[data-kind="xls"],
+.file-tile[data-kind="csv"] { --tile: #15803d; }
+.file-tile[data-kind="doc"] { --tile: #2563eb; }
+.file-tile[data-kind="zip"] { --tile: #b45309; }
+.file-tile[data-kind="image"] { --tile: #7c3aed; }
+
+.file-tile.is-skel {
+    animation: ll-skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+.file-main {
+    min-width: 0;
+    flex: 1 1 auto;
+    display: grid;
+    gap: .125rem;
+}
+
+.file-name {
+    text-align: left;
+    font-weight: 500;
+    font-size: .9rem;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-all;
+}
+
+.file-name:not(:disabled):hover {
+    text-decoration: underline;
+}
+
+.file-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .125rem .75rem;
+    font-size: .75rem;
+    opacity: .7;
+}
+
+.file-stat {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .125rem .5rem;
+    font-size: .8rem;
+    font-weight: 600;
+    max-width: 100%;
+}
+
+.file-stat-text {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: .375rem;
+    min-width: 0;
+}
+
+.file-stat-text svg {
+    margin-top: .1rem;
+}
+
+.file-stat.is-busy { color: var(--color-info); }
+.file-stat.is-wait { color: color-mix(in srgb, var(--color-base-content) 70%, transparent); }
+.file-stat.is-err { color: var(--color-error); }
+
+.file-act {
+    display: flex;
+    flex: none;
+    gap: .125rem;
+    margin-left: auto;
+}
+
+.file-grid {
+    display: grid;
+    gap: .75rem;
+    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    min-width: 0;
+}
+
+.file-card {
+    position: relative;
+    display: grid;
+    gap: .25rem;
+    min-width: 0;
+}
+
+.file-card-img {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    border-radius: .6rem;
+    overflow: hidden;
+    border: 1px solid var(--color-base-300);
+    background: var(--color-base-200);
+    padding: 0;
+    cursor: zoom-in;
+}
+
+.file-card.is-new .file-card-img {
+    border-color: var(--color-info);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-info) 25%, transparent);
+}
+
+.file-card.st-err .file-card-img {
+    border-color: var(--color-error);
+}
+
+.file-card-name {
+    font-size: .75rem;
+    line-height: 1.3;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    word-break: break-all;
+}
+
+.file-card-stat {
+    position: absolute;
+    left: .3rem;
+    bottom: .3rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    width: fit-content;
+    max-width: calc(100% - .6rem);
+    padding: .15rem .4rem;
+    border-radius: 999px;
+    font-size: .68rem;
+    font-weight: 700;
+    background: color-mix(in srgb, var(--color-base-100) 92%, transparent);
+    color: var(--color-base-content);
+    box-shadow: 0 1px 3px rgb(0 0 0 / .25);
+}
+
+.file-card-stat.is-busy { color: var(--color-info); }
+.file-card-stat.is-err { color: var(--color-error); }
+
+.file-card-stat span:last-child {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-card-x {
+    position: absolute;
+    right: .25rem;
+    top: .25rem;
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-neutral) 78%, transparent);
+    color: var(--color-neutral-content);
+}
+
+@keyframes ll-skeleton-pulse {
+    0%, 100% { opacity: .55; }
+    50% { opacity: 1; }
+}
+
+.file-removed {
+    padding: .5rem .75rem;
+    border: 1px dashed var(--color-warning);
+    border-radius: .6rem;
+    background: color-mix(in srgb, var(--color-warning) 6%, var(--color-base-100));
+}
+
+/* 日付カレンダーの「閉じる」（狭いフォームだけ JS が hidden を外す。#531 F9 S2）。
+   カレンダーの最上段に置くので、前月と翌月の矢印（絶対配置、top:0）を、その下へ下げる。 */
+html .flatpickr-calendar [data-ll-date-close][hidden] {
+    display: none;
+}
+
+html .flatpickr-calendar:has([data-ll-date-close]:not([hidden])) .flatpickr-prev-month,
+html .flatpickr-calendar:has([data-ll-date-close]:not([hidden])) .flatpickr-next-month {
+    top: 2.75rem;
+}
+
+/* 台帳定義 v2 の構造の木の幅（#569）。操作の大きさが大きいほど、押す部品が幅を取るので広げる。
+   利用者が引いた幅（#570）は --ll-tree-w-user（:root、利用者ごとに保存）で、あればこちらが勝つ。 */
+.ll-shell { --ll-tree-w: 24rem; }
+.ll-shell[data-density="glove"] { --ll-tree-w: 28rem; }
+.ll-shell[data-density="thick"] { --ll-tree-w: 32rem; }
+
+/* 木の幅のつまみ（#570）。台帳リストのドロワーのつまみ（.ll-drawer-resize）と同じ作法。
+   押せる範囲は --ll-hit（タイト、標準 24px、ゆったり 28、手袋 44、厚手 56。タッチでは二次操作の大きさ）。下限は WCAG 2.5.8 の 24px。見える線は 2px のまま。 */
+.ll-tree-resize {
+    --ll-resize-hit: max(24px, var(--ll-hit, 24px));
+    position: absolute; top: 0; right: calc(var(--ll-resize-hit) / -2); bottom: 0; width: var(--ll-resize-hit);
+    cursor: col-resize; z-index: 5; touch-action: none; outline-offset: -2px;
+}
+.ll-tree-resize::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 1px); width: 2px;
+    background: var(--color-primary); opacity: 0; transition: opacity .14s;
+}
+.ll-tree-resize:hover::after, .ll-tree-resize:focus-visible::after { opacity: .6; }
+
+/* 入力画面のプレビュー（#542 X8）の透かし。色は base-content、不透明度 0.09（Q18）。押せず、読み上げない。 */
+.ll-form .pv-watermark { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+.ll-form .pv-watermark span { position: absolute; font-size: 6rem; font-weight: 900; letter-spacing: .5rem; color: var(--color-base-content); opacity: .09; transform: rotate(-24deg); white-space: nowrap; }

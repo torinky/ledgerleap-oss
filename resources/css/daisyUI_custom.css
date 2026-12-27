@@ -1,0 +1,11 @@
+.badge {
+    word-break: keep-all;
+}
+
+/* Mary UI uses Alpine x-show for tab visibility, but daisyUI's .tab-content { display: none }
+   overrides it when Alpine removes the inline style on x-show="true".
+   This rule restores display: block so x-show controls visibility as intended. */
+div[role="tabpanel"].tab-content {
+    display: block;
+}
+

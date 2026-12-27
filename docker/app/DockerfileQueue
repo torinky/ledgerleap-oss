@@ -1,0 +1,54 @@
+# docker/app/DockerfileQueue
+#
+# laravel が建てる sail-8.4/app を additional_contexts (service:laravel) の
+# 名前付きコンテキスト "app" として受け取り、LedgerLeap 固有の差分だけを重ねる。
+# PHP / Node / Composer / Yarn はベースで導入済みのため再インストールしない
+# （#461 Phase 3）。
+FROM app
+
+ARG WWWGROUP
+ARG DOCKER_GROUP_ID=999
+
+# WWWGROUP はベースの sail-8.4/app が既に使っている。compose が渡す引数を
+# 未使用引数として落とさないために宣言だけ残す。
+
+# Docker CLI Install
+# queue ワーカーが docker ソケット越しにコンテナを操作するために必要。
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates curl gnupg lsb-release \
+    && rm -f /etc/apt/keyrings/docker.gpg \
+    && install -m0755 -d /etc/apt/keyrings \
+    && curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
+       | gpg --dearmor -o /etc/apt/keyrings/docker.gpg \
+    && echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
+       https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo $VERSION_CODENAME) stable" \
+       | tee /etc/apt/sources.list.d/docker.list \
+    && apt-get update \
+    && apt-get install -y docker-ce-cli \
+    && apt-get -y autoremove \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+
+# Build-time fallback: add sail to the group matching DOCKER_GROUP_ID.
+# At runtime, start-container auto-detects the Docker socket's GID
+# from /var/run/docker.sock (which is host-dependent) and adds sail
+# to that group. Both mechanisms work together:
+#   - The build-time step covers common GIDs (0/root, 999/docker).
+#   - The runtime auto-detection covers any host GID and makes the
+#     setup portable across Linux, Docker Desktop / Mac, and CI.
+RUN if getent group "${DOCKER_GROUP_ID}" >/dev/null 2>&1; then \
+      GROUP_NAME=$(getent group "${DOCKER_GROUP_ID}" | cut -d: -f1) && \
+      usermod -aG "${GROUP_NAME}" sail; \
+    else \
+      groupadd -g "${DOCKER_GROUP_ID}" docker && \
+      usermod -aG docker sail; \
+    fi
+
+COPY start-container /usr/local/bin/start-container
+COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+COPY php.ini /etc/php/8.4/cli/conf.d/99-sail.ini
+RUN chmod +x /usr/local/bin/start-container
+
+EXPOSE 80/tcp
+
+ENTRYPOINT ["start-container"]

@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<ruleset name="LedgerLeap">
+    <description>LedgerLeap custom coding standard. Referenced from the repo-root phpcs.xml.</description>
+</ruleset>

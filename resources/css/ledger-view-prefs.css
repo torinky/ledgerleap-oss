@@ -1,0 +1,101 @@
+/*
+ * 操作の大きさ（表示 5 段）と押す対象の下限。台帳リスト再設計（#503）の新一覧のシェル（ledger-list-v2.css）から切り出した（G1-b #629）。
+ * 効く範囲は 2 つ。v2 の画面の .ll-shell と、旧のレイアウトで橋（layouts/partials/view-prefs-bridge）が data-density を書いた body。
+ * body 側は :where() で詳細度を 0 にし、.ll-shell と同じ詳細度に揃える。旧のレイアウトは ledger_v2 が ON のときだけ、この CSS を読む（決定 5）。
+ * ledger-list-v2.css の「記録の表とカード」より後ろで読み、切り出す前と同じ勝ち負けにする。
+ */
+/* ---- 表示 5 段（密度）と文字の大きさ（争点6）。§33 の押す対象（主要/二次）とモバイル計画 §2 ---- */
+:is(.ll-shell, :where(body)[data-density]) {
+    --ll-font-scale: 1;
+    --ll-tap-primary: 48px;   /* 標準・ゆったり */
+    --ll-tap-secondary: 44px;
+    --ll-row-h: 2.375rem;
+    /* 押す対象の下限。細いポインタ（マウス）は表示 5 段で変える。粗いポインタは下で上書きする。 */
+    --ll-hit: 24px;
+}
+:is(.ll-shell, :where(body)[data-density])[data-density="tight"]       { --ll-tap-primary: 44px; --ll-tap-secondary: 44px; --ll-row-h: 1.75rem; --ll-hit: 24px; }
+:is(.ll-shell, :where(body)[data-density])[data-density="comfortable"] { --ll-tap-primary: 48px; --ll-tap-secondary: 44px; --ll-row-h: 3rem; --ll-hit: 28px; }
+:is(.ll-shell, :where(body)[data-density])[data-density="glove"]       { --ll-tap-primary: 56px; --ll-tap-secondary: 48px; --ll-row-h: 3rem; --ll-hit: 44px; }
+:is(.ll-shell, :where(body)[data-density])[data-density="thick"]       { --ll-tap-primary: 72px; --ll-tap-secondary: 64px; --ll-row-h: 3.5rem; --ll-hit: 56px; }
+/* 操作の大きさは押せる範囲（--ll-hit、--ll-tap-*、余白）だけを動かす（#558）。文字は動かさない（文字の大きさは html の font-size だけ）。
+   アイコンだけは、押せる範囲に対して小さく見えないよう --ll-icon-scale で広げる（箱に対して 1 : 2.5 以内）。
+   表は 内部の設計メモ。 */
+:is(.ll-shell, :where(body)[data-density]) { --ll-icon-scale: 1; }
+:is(.ll-shell, :where(body)[data-density])[data-density="glove"] { --ll-icon-scale: 1.2; }
+:is(.ll-shell, :where(body)[data-density])[data-density="thick"] { --ll-icon-scale: 1.5; }
+@media (pointer: coarse) {
+    /* タッチは押せる範囲の下限が 44px 以上なので、標準でも広げる。 */
+    :is(.ll-shell, :where(body)[data-density])[data-density] { --ll-icon-scale: 1.2; }
+    :is(.ll-shell, :where(body)[data-density])[data-density="glove"] { --ll-icon-scale: 1.3; }
+    :is(.ll-shell, :where(body)[data-density])[data-density="thick"] { --ll-icon-scale: 1.8; }
+}
+:is(.ll-shell, :where(body)[data-density]) :is(.btn, .ll-chip, button.badge, summary, .ll-tip-btn) :is(svg, i) { zoom: var(--ll-icon-scale); }
+/* ワークフローの段の点（今の段、まだの段）。隣のアイコンと同じ比で広げる（#636）。 */
+:is(.ll-shell, :where(body)[data-density]) .ll-tip-btn > span.rounded-full { zoom: var(--ll-icon-scale); }
+/* btn-xs の記号は小さい（14px 前後）ので、手袋、厚手、タッチでは押せる範囲に対して 1 : 2.7 に開く。倍率を足す（#558）。 */
+:is(.ll-shell, :where(body)[data-density]) { --ll-icon-xs: 1; }
+:is(.ll-shell, :where(body)[data-density]):is([data-density="glove"], [data-density="thick"]) { --ll-icon-xs: 1.2; }
+@media (pointer: coarse) { :is(.ll-shell, :where(body)[data-density])[data-density] { --ll-icon-xs: 1.2; } }
+:is(.ll-shell, :where(body)[data-density]) .btn.btn-xs :is(svg, i) { zoom: calc(var(--ll-icon-scale) * var(--ll-icon-xs)); }
+:is(.ll-shell, :where(body)[data-density]) .toggle { zoom: var(--ll-icon-scale); }
+/* チェックボックスは押す枠の下限に合わせる（標準は既定の大きさのまま）。 */
+:is(.ll-shell, :where(body)[data-density])[data-density="comfortable"] .checkbox, :is(.ll-shell, :where(body)[data-density])[data-density="comfortable"] .radio { --size: 1.5rem; }
+:is(.ll-shell, :where(body)[data-density])[data-density="glove"] .checkbox, :is(.ll-shell, :where(body)[data-density])[data-density="glove"] .radio { --size: 1.875rem; }
+:is(.ll-shell, :where(body)[data-density])[data-density="thick"] .checkbox, :is(.ll-shell, :where(body)[data-density])[data-density="thick"] .radio { --size: 2.25rem; }
+/* トグル、チェックボックス、ラジオは、見える箱を #558 の比の表のままにして、押せる範囲だけ --ll-hit まで広げる（#580 P9）。
+   daisyUI は :before だけを使うので、:after を押せる範囲に使う。トグルは zoom（--ll-icon-scale）が掛かるので、倍率で割って px を合わせる。 */
+:is(.ll-shell, :where(body)[data-density]) :is(.toggle, .checkbox, .radio) { position: relative; }
+:is(.ll-shell, :where(body)[data-density]) :is(.toggle, .checkbox, .radio)::after {
+    content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: max(100%, var(--ll-hit)); height: max(100%, var(--ll-hit));
+}
+:is(.ll-shell, :where(body)[data-density]) .toggle::after { width: max(100%, calc(var(--ll-hit) / var(--ll-icon-scale, 1))); height: max(100%, calc(var(--ll-hit) / var(--ll-icon-scale, 1))); }
+/* ボタンの形をしたバッジ（状態の絞り込み）と、選択、チップ、折りたたみの見出しも、文字と押す枠を揃える。 */
+:is(.ll-shell, :where(body)[data-density]) .select, :is(.ll-shell, :where(body)[data-density]) .ll-chip, :is(.ll-shell, :where(body)[data-density]) button.badge, :is(.ll-shell, :where(body)[data-density]) summary { min-height: var(--ll-hit); }
+:is(.ll-shell, :where(body)[data-density]) .input { min-height: var(--ll-hit); }
+/* ボタンの札は、高さが --ll-hit まである。幅だけ足りない札（「+2」など）を ::after で --ll-hit まで広げる（#558） */
+:is(.ll-shell, :where(body)[data-density]) button.badge { position: relative; }
+:is(.ll-shell, :where(body)[data-density]) button.badge::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--ll-hit)); height: max(100%, var(--ll-hit)); transform: translate(-50%, -50%); }
+/* 本文の外にある単独のリンク（台帳名など）の押せる範囲 */
+:is(.ll-shell, :where(body)[data-density]) .ll-hit-link { display: inline-block; min-height: var(--ll-hit); line-height: var(--ll-hit); } /* truncate（省略記号）と両立させるため、flex にせず 1 行の高さで広げる */
+
+/* 押す対象の下限は端末で決める（§34）。マウスは 24px、タッチは表示 5 段の二次操作（44 / 48 / 64px）。
+   旧一覧と共有の行にあるボタンは、クラスを足さずに、ここで下限を与える。 */
+@media (pointer: coarse) {
+    /* 粗いポインタ（タッチ）は表示 5 段の二次操作に追従する。詳細度を密度の規則に揃える。 */
+    :is(.ll-shell, :where(body)[data-density])[data-density] { --ll-hit: var(--ll-tap-secondary); }
+}
+/* 押す対象の下限は、ボタン全般に効かせる（表、カード、台帳ヘッダ、検索バンド、ドロワー、下部バー）。 */
+:is(.ll-shell, :where(body)[data-density]) .btn {
+    min-height: var(--ll-hit);
+}
+/* 幅の下限は、幅を中身で決めない正方形のボタンだけに置く（#552）。
+   全ボタンに置くと、flex の min-width: auto（中身より細くならない）を上書きし、flex-1 や flex-auto のボタンが
+   中身より縮んで文字が切れた。daisyUI の .btn 自体は min-width を持たない。幅を持つボタンは、中身と padding で押せる幅になる。 */
+:is(.ll-shell, :where(body)[data-density]) .btn-square, :is(.ll-shell, :where(body)[data-density]) .btn-circle, :is(.ll-shell, :where(body)[data-density]) .ll-icon-btn {
+    min-width: var(--ll-hit);
+}
+/* 主ボタン（.ll-tap-primary）は、上の規則（詳細度 0,2,0）に負けて二次操作の高さに留まっていた。
+   タッチでは表示 5 段の主要操作の高さを当てる。マウスは --ll-hit のまま（#531 S4 の実測）。 */
+@media (pointer: coarse) {
+    :is(.ll-shell, :where(body)[data-density]) .btn.ll-tap-primary {
+        min-height: var(--ll-tap-primary);
+        min-width: var(--ll-tap-primary);
+    }
+}
+/* 上部のナビバーは、メニュー、テナント、通知、ユーザーの 4 から 5 個が一列に並ぶ。
+   タッチの極太（64px に文字「大」で 74px）では 375px の幅に収まらず、ユーザーのメニューが画面の外へ出る（#552）。
+   幅 1023px 以下のタッチでは、ナビバーの中だけ押す大きさを 48px で止める（WCAG 2.5.8 の 24px、2.5.5 の 44px はどちらも満たす）。 */
+@media (pointer: coarse) and (max-width: 1023px) {
+    :is(.ll-shell, :where(body)[data-density]) .navbar {
+        --ll-hit: min(48px, var(--ll-tap-secondary));
+    }
+}
+/* 厚手（押す大きさ 56〜64px）に文字「大」（html が 115%）を重ねると、375px の幅で上部バーの右端が 4px はみ出した（G1-b #629、実測）。
+   タッチの狭い幅では、厚手のときだけバーの中のボタンの左右の余白（文字「大」で 18px）を 12px で止め、あふれを 0 にする。 */
+@media (pointer: coarse) and (max-width: 1023px) {
+    :is(.ll-shell, :where(body)[data-density])[data-density="thick"] .navbar .btn:not(.btn-square, .btn-circle) {
+        padding-inline: .75rem;
+    }
+}
+

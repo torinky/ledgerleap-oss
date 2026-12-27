@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LedgerLeap AI 業務台帳プラットフォーム 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+        :root {
+            --lp-bg-primary:   #ffffff;
+            --lp-bg-section:   #f8fafc;
+            --lp-bg-dark:      #0f172a;
+            --lp-bg-card:      #1e293b;
+            --lp-navy:         #1e3a5f;
+            --lp-blue-accent:  #2563eb;
+            --lp-border:       #e2e8f0;
+            --lp-text-main:    #0f172a;
+            --lp-text-sub:     #475569;
+            --lp-text-muted:   #64748b;
+            --lp-text-white:   #f8fafc;
+            --lp-bg-success:   #f0fdf4;
+            --lp-bg-error:     #fef2f2;
+            --lp-bg-info:      #eff6ff;
+            --lp-text-success: #16a34a;
+            --lp-text-error:   #dc2626;
+            --lp-text-info:    #1e40af;
+            --lp-radius-sm:    6px;
+            --lp-radius-md:    12px;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow: hidden;
+            background-color: var(--lp-bg-dark);
+            color: var(--lp-text-main);
+        }
+        .slide {
+            width: 100vw; height: 100vh;
+            display: none; flex-direction: column;
+            justify-content: center; align-items: center;
+            background-color: var(--lp-bg-primary);
+            position: relative;
+        }
+        .slide.active { display: flex; }
+        .container {
+            width: 90%; max-width: 1400px; height: 85%;
+            display: flex; flex-direction: column;
+            justify-content: flex-start; padding-top: 28px; padding-bottom: 44px;
+            position: relative;
+        }
+        .key-message-bar {
+            width: 100%;
+            background: var(--lp-bg-dark);
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 14px 24px;
+            margin-bottom: 20px;
+            border-radius: var(--lp-radius-sm);
+            line-height: 1.5;
+            flex-shrink: 0;
+        }
+        h1, h2, h3, h4 { letter-spacing: -0.02em; }
+        h1 { font-size: 3.2rem; font-weight: 900; margin: 0 0 14px 0; line-height: 1.15; color: var(--lp-text-main); }
+        h2 { font-size: 1.8rem; font-weight: 800; margin: 0 0 10px 0; }
+        h3 { font-size: 1.3rem; color: var(--lp-text-main); margin: 0 0 8px 0; font-weight: 700; }
+        h4 { font-size: 1.1rem; color: var(--lp-text-main); margin: 0 0 4px 0; font-weight: 700; }
+        p, li { font-size: 1.05rem; color: var(--lp-text-sub); line-height: 1.75; margin-bottom: 0.75rem; }
+        li { display: block; position: relative; padding-left: 1.6em; }
+        .flex-row { display: flex; gap: 24px; width: 100%; align-items: stretch; }
+        .flex-col { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 100%; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; width: 100%; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; width: 100%; }
+        .badge {
+            display: inline-block; padding: 4px 14px; border-radius: 999px;
+            font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 16px;
+        }
+        .card {
+            background: var(--lp-bg-primary); padding: 20px;
+            border-radius: var(--lp-radius-md);
+            border: 1px solid var(--lp-border);
+        }
+        .card-problem {
+            background: var(--lp-bg-error); border: 1px solid #fecaca;
+            border-left: 5px solid #ef4444; padding: 18px; border-radius: var(--lp-radius-sm);
+        }
+        .card-problem h3 { color: var(--lp-text-error); }
+        .card-solution {
+            background: var(--lp-bg-success); border: 1px solid #bbf7d0;
+            border-left: 5px solid #16a34a; padding: 18px; border-radius: var(--lp-radius-sm);
+        }
+        .card-solution h3 { color: #16a34a; }
+        .card-info {
+            background: var(--lp-bg-info); border-left: 5px solid var(--lp-blue-accent);
+            padding: 18px; border-radius: var(--lp-radius-sm);
+        }
+        .card-info h3 { color: var(--lp-blue-accent); }
+        .card-dark {
+            background: var(--lp-bg-section); border: 1px solid var(--lp-border);
+            border-radius: var(--lp-radius-md); padding: 20px; text-align: center;
+        }
+        .controls { position: fixed; bottom: 28px; right: 28px; z-index: 9999; display: flex; align-items: center; gap: 14px; opacity: 0.5; transition: opacity 0.3s; }
+        .controls:hover { opacity: 1; }
+        .btn-nav {
+            background: #e2e8f0; border: none; width: 52px; height: 52px;
+            border-radius: 50%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+        .btn-nav .icon { width: 24px; height: 24px; color: var(--lp-text-main); }
+        .btn-lp {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 0 18px; height: 40px;
+            font-size: 0.82rem; font-weight: 700; color: var(--lp-text-muted);
+            text-decoration: none; border-radius: 999px;
+            border: 1px solid var(--lp-border);
+            background: var(--lp-bg-primary);
+            transition: all 0.2s;
+        }
+        .btn-lp:hover { color: var(--lp-blue-accent); border-color: var(--lp-blue-accent); }
+        .controls-divider { width: 1px; height: 28px; background: var(--lp-border); flex-shrink: 0; }
+        .progress-bar {
+            position: fixed; bottom: 0; left: 0; height: 5px;
+            background: var(--lp-blue-accent); width: 0; transition: width 0.3s; z-index: 10000;
+        }
+        .slide-counter {
+            position: fixed; bottom: 36px; left: 50%;
+            transform: translateX(-50%); z-index: 9999;
+            font-size: 0.9rem; color: #94a3b8; font-weight: 600;
+        }
+        .nav-dots {
+            position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 10px; z-index: 9999; padding: 8px 14px;
+            background: rgba(15,23,42,0.7); border-radius: 999px;
+            backdrop-filter: blur(4px);
+        }
+        .nav-dot {
+            width: 10px; height: 10px; border-radius: 50%; border: none;
+            background: rgba(255,255,255,0.3); cursor: pointer; transition: all 0.2s; padding: 0;
+        }
+        .nav-dot.active { background: white; transform: scale(1.3); }
+        .footnote {
+            position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+            width: 90%; font-size: 0.78rem; color: #94a3b8;
+            border-top: 1px solid var(--lp-border); padding-top: 8px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .footnote-dark { border-top-color: #334155; }
+        .slide-tag {
+            font-weight: 700; color: #cbd5e1;
+            text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem;
+        }
+        .list-icon { display: inline-block; vertical-align: middle; margin-right: 4px; flex-shrink: 0; }
+        .list-icon.icon { width: 16px; height: 16px; }
+        .card li { display: flex; align-items: flex-start; gap: 6px; padding-left: 0; font-size: 0.95rem; margin-bottom: 6px; }
+        .card li::before { display: none; }
+        .card li .list-icon { margin-top: 3px; }
+        .stat-row { display: flex; gap: 16px; width: 100%; }
+        .stat-card {
+            background: var(--lp-bg-section); border: 1px solid var(--lp-border);
+            border-radius: var(--lp-radius-md); padding: 20px; text-align: center; flex: 1;
+        }
+        .stat-card .stat-number { font-size: 2.8rem; font-weight: 900; color: var(--lp-blue-accent); line-height: 1.1; }
+        .stat-card .stat-unit { font-size: 1.0rem; color: #94a3b8; }
+        .stat-card .stat-desc { font-size: 0.85rem; color: var(--lp-text-sub); line-height: 1.5; margin: 6px 0 0; }
+        .stat-dark .stat-number { color: #ffffff; }
+        .stat-dark .stat-unit { color: #94a3b8; }
+        .stat-dark .stat-desc { color: #64748b; }
+        .comparison-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
+        .comparison-table th {
+            background: var(--lp-bg-dark); color: #ffffff;
+            padding: 10px 14px; text-align: left; font-weight: 700;
+        }
+        .comparison-table th:first-child { border-radius: var(--lp-radius-sm) 0 0 0; }
+        .comparison-table th:last-child { border-radius: 0 var(--lp-radius-sm) 0 0; }
+        .comparison-table td { padding: 9px 14px; border-bottom: 1px solid var(--lp-border); }
+        .comparison-table tr:nth-child(even) td { background: #f8fafc; }
+        .comparison-table td.before { color: #991b1b; }
+        .comparison-table td.after { color: #16a34a; }
+        .feature-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 100%; }
+        .feature-card {
+            background: var(--lp-bg-section); padding: 22px;
+            border-radius: var(--lp-radius-md); border: 1px solid var(--lp-border);
+            display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+        }
+        .feature-card .fc-icon { width: 40px; height: 40px; color: var(--lp-blue-accent); }
+        .feature-card h3 { margin: 0; font-size: 1.1rem; }
+        .feature-card .fc-sub { font-size: 0.85rem; color: var(--lp-blue-accent); font-weight: 600; }
+        .feature-card p { margin: 0; font-size: 0.9rem; color: var(--lp-text-sub); line-height: 1.6; }
+        .persona-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; margin-top: 12px; }
+        .persona-card {
+            background: var(--lp-bg-section); border: 1px solid var(--lp-border);
+            border-radius: var(--lp-radius-md); padding: 16px; text-align: center;
+        }
+        .persona-card h4 { color: var(--lp-text-main); margin-bottom: 6px; }
+        .persona-card p { font-size: 0.85rem; color: var(--lp-text-sub); margin: 0; line-height: 1.6; }
+        .roi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%; }
+        .roi-card {
+            background: var(--lp-bg-section); border: 1px solid var(--lp-border); border-radius: var(--lp-radius-md);
+            padding: 20px; text-align: center;
+        }
+        .roi-card .roi-number { font-size: 2.8rem; font-weight: 800; color: var(--lp-blue-accent); line-height: 1.1; }
+        .roi-card .roi-unit { font-size: 1.0rem; color: #94a3b8; }
+        .roi-card .roi-desc { font-size: 0.85rem; color: var(--lp-text-sub); line-height: 1.5; margin: 4px 0 0; }
+        .roi-card .roi-beneficiary { font-size: 0.78rem; color: var(--lp-blue-accent); margin-top: 4px; }
+        .track-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%; }
+        .track-card {
+            background: #ffffff; border: 1px solid var(--lp-border);
+            border-radius: var(--lp-radius-md); padding: 16px;
+        }
+        .track-card h4 { font-size: 1.0rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+        .track-card p { font-size: 0.85rem; color: var(--lp-text-sub); margin: 0; line-height: 1.6; }
+        .timeline-row { display: flex; align-items: stretch; width: 100%; margin-top: 10px; }
+        .timeline-step { flex: 1; text-align: center; background: var(--lp-bg-section); border: 1px solid var(--lp-border); border-radius: var(--lp-radius-sm); padding: 14px 10px; }
+        .timeline-step .step-num { display: inline-block; background: var(--lp-blue-accent); color: white; width: 26px; height: 26px; border-radius: 50%; font-weight: 800; font-size: 0.8rem; line-height: 26px; margin-bottom: 6px; }
+        .timeline-step .step-title { font-weight: 700; font-size: 0.9rem; color: var(--lp-text-main); }
+        .timeline-step .step-desc { font-size: 0.73rem; color: var(--lp-text-sub); margin: 4px 0 0; line-height: 1.5; }
+        .timeline-arrow { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 28px; }
+        .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; }
+        .feature-category { background: var(--lp-bg-section); border: 1px solid var(--lp-border); border-radius: var(--lp-radius-md); padding: 14px 16px; }
+        .feature-category h4 { font-size: 0.95rem; margin-bottom: 8px; color: var(--lp-text-main); display: flex; align-items: center; gap: 6px; }
+        .feature-category ul { margin: 0; padding: 0; list-style: none; }
+        .feature-category ul li { font-size: 0.82rem; color: var(--lp-text-sub); margin-bottom: 3px; display: flex; align-items: flex-start; gap: 5px; padding-left: 0; }
+        .feature-category ul li::before { display: none; }
+        .arch-stack { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+        .arch-layer {
+            background: var(--lp-bg-section); border: 1px solid var(--lp-border);
+            border-radius: var(--lp-radius-sm); padding: 16px 20px;
+            display: flex; align-items: center; gap: 14px;
+        }
+        .arch-layer .arch-icon { width: 24px; height: 24px; color: var(--lp-blue-accent); flex-shrink: 0; }
+        .arch-layer .arch-label { font-weight: 700; font-size: 0.95rem; color: var(--lp-text-main); min-width: 130px; }
+        .arch-layer .arch-desc { font-size: 0.82rem; color: var(--lp-text-sub); line-height: 1.5; }
+        .flow-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
+        .flow-step {
+            background: var(--lp-bg-section); border: 1px solid var(--lp-border);
+            border-radius: var(--lp-radius-sm); padding: 10px 16px;
+            display: flex; align-items: center; gap: 8px;
+            font-size: 0.85rem; font-weight: 600; color: var(--lp-text-main);
+        }
+        .flow-arrow { color: var(--lp-blue-accent); width: 20px; height: 20px; flex-shrink: 0; }
+        .point-box {
+            background: var(--lp-bg-success); border-left: 4px solid #10b981;
+            padding: 10px 16px; border-radius: var(--lp-radius-sm); margin-top: 14px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .point-box p { margin: 0; font-size: 0.95rem; color: var(--lp-text-success); font-weight: 600; }
+        .point-box .icon { width: 22px; height: 22px; color: #10b981; flex-shrink: 0; }
+        .hero-subtitle { font-size: 1.2rem; color: #cbd5e1; margin-bottom: 24px; text-align: center; font-weight: 500; }
+        .support-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%; margin-top: 12px; }
+        .support-card {
+            background: var(--lp-bg-section); border: 1px solid var(--lp-border);
+            border-radius: var(--lp-radius-md); padding: 16px;
+        }
+        .support-card h4 { font-size: 1.0rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+        .support-card ul { margin: 6px 0 0; padding: 0 0 0 16px; list-style: disc; }
+        .support-card ul li { font-size: 0.82rem; color: var(--lp-text-sub); padding-left: 0; margin-bottom: 2px; }
+        .closing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; width: 100%; max-width: 800px; margin: 0 auto; }
+        .closing-card {
+            background: #1e293b; border: 1px solid #334155;
+            border-radius: var(--lp-radius-md); padding: 18px; text-align: center;
+        }
+        .closing-card .cc-icon { width: 28px; height: 28px; color: var(--lp-blue-accent); margin-bottom: 8px; }
+        .closing-card p { font-size: 0.85rem; color: #cbd5e1; margin: 0; }
+        .alpha-box {
+            background: #eff6ff; border: 1px solid #bfdbfe;
+            border-radius: var(--lp-radius-md); padding: 14px 18px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; }
+        .hero-flex { display: flex; align-items: center; gap: 40px; flex: 1; }
+        .hero-flex h1 { text-align: left; }
+        .search-images-row { display: flex; gap: 24px; align-items: center; justify-content: center; position: relative; }
+        .search-image-col { flex: 1; max-width: 50%; text-align: center; z-index: 1; }
+        .search-image-col img { max-width: 100%; max-height: 55vh; width: auto; height: auto; object-fit: contain; border-radius: 8px; border: 1px solid var(--lp-border); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+        .before-after-arrow { width: 28px; height: 28px; color: var(--lp-blue-accent); flex-shrink: 0; }
+        @media (max-width: 1023px) {
+            body { overflow: auto; }
+            .slide { width: 100%; height: auto; min-height: 100vh; padding: 70px 20px 80px; justify-content: flex-start; }
+            .container { width: 100%; height: auto; max-width: 100%; padding-top: 16px; padding-bottom: 80px; }
+            .key-message-bar { font-size: 1.0rem; padding: 12px 16px; }
+            h1 { font-size: 2.4rem; }
+            h2 { font-size: 1.5rem; }
+            .flex-row { flex-direction: column; gap: 18px; }
+            .grid-3, .grid-4, .feature-cards, .persona-grid, .feature-grid, .track-grid, .roi-grid, .closing-grid, .support-grid { grid-template-columns: 1fr; gap: 12px; }
+            .stat-row { flex-direction: column; gap: 12px; }
+            .stat-card .stat-number { font-size: 2.0rem; }
+            .comparison-table { font-size: 0.72rem; }
+            .comparison-table th, .comparison-table td { padding: 6px 8px; }
+            .timeline-row { flex-direction: column; gap: 4px; }
+            .timeline-arrow { transform: rotate(90deg); width: auto; }
+            .footnote { position: static; margin-top: 16px; width: 100%; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 0.7rem; transform: none; left: auto; }
+            .controls { bottom: 16px; right: 8px; gap: 6px; }
+            .btn-nav { width: 40px; height: 40px; }
+            .slide-counter { bottom: 20px; font-size: 0.78rem; left: 10px; transform: none; }
+            .flow-row { flex-wrap: wrap; }
+            .arch-layer { flex-wrap: wrap; }
+            .arch-layer .arch-label { min-width: auto; }
+            .nav-dots { display: flex !important; }
+            .hero-flex { flex-direction: column; gap: 20px; text-align: center; }
+            .hero-flex > div:first-child { width: 100%; }
+            .hero-flex > div:first-child img:first-child { display: none; }
+            .hero-flex h1 { text-align: center; }
+            .hero-flex > div:last-child img:first-child { width: 100px; height: 100px; }
+            .hero-flex > div:last-child img:last-child { display: none; }
+            .search-image-col img { max-height: 40vh !important; }
+            .before-after-arrow { transform: rotate(90deg); width: 28px; height: 28px; }
+        }
+        @media (max-width: 767px) {
+            .slide { padding: 56px 14px 90px; }
+            .container { padding-top: 12px; padding-bottom: 70px; }
+            .key-message-bar { font-size: 0.9rem; padding: 10px 14px; }
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.3rem; }
+            h3 { font-size: 1.1rem; }
+            h4 { font-size: 0.95rem; }
+            p, li { font-size: 0.9rem; }
+            .stat-card { padding: 14px; }
+            .stat-card .stat-number { font-size: 1.8rem; }
+            .feature-card { padding: 16px; }
+            .persona-card { padding: 12px; }
+            .persona-card p { font-size: 0.8rem; }
+            .roi-card { padding: 14px; }
+            .roi-card .roi-number { font-size: 2.2rem; }
+            .track-card { padding: 12px; }
+            .track-card p { font-size: 0.8rem; }
+            .support-card { padding: 12px; }
+            .closing-card { padding: 14px; }
+            .controls { bottom: 42px; right: 6px; opacity: 0.6; }
+            .btn-nav { width: 36px; height: 36px; }
+            .btn-nav .icon { width: 18px; height: 18px; }
+            .slide-counter { bottom: 48px; font-size: 0.65rem; left: 6px; }
+            .nav-dots { bottom: 8px; padding: 4px 8px; gap: 6px; }
+            .nav-dot { width: 8px; height: 8px; }
+            .controls-divider { display: none; }
+            .btn-lp { display: none; }
+            .arch-layer { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px; }
+            .comparison-table { font-size: 0.65rem; }
+            .comparison-table th, .comparison-table td { padding: 4px 5px; white-space: nowrap; }
+            .feature-category { padding: 10px 12px; }
+            .feature-category ul li { font-size: 0.75rem; }
+            .flow-step { padding: 8px 10px; font-size: 0.75rem; }
+            .point-box { padding: 8px 12px; }
+            .point-box p { font-size: 0.85rem; }
+            .card-problem { padding: 12px !important; }
+            .card-solution { padding: 12px !important; }
+            .card-info { padding: 12px; }
+            .alpha-box { flex-direction: column; text-align: center; padding: 10px 14px; }
+            .timeline-step { padding: 10px 6px; }
+            .timeline-step .step-title { font-size: 0.8rem; }
+            .timeline-step .step-desc { font-size: 0.68rem; }
+            .search-images-row { flex-direction: column; gap: 16px; }
+            .search-image-col { max-width: 100%; width: 100%; }
+            .search-image-col img { max-height: 50vh !important; }
+            .hero-flex > div:last-child img:first-child { width: 72px; height: 72px; }
+        }
+        @media (max-width: 639px) {
+            .slide { padding: 50px 10px 100px; }
+            h1 { font-size: 1.4rem !important; }
+            .hero-subtitle { font-size: 0.85rem; }
+            .card { padding: 10px; }
+            .stat-card .stat-number { font-size: 1.4rem; }
+            .controls { bottom: 38px; right: 4px; }
+            .btn-nav { width: 32px; height: 32px; }
+            .btn-nav .icon { width: 16px; height: 16px; }
+            .slide-counter { bottom: 44px; font-size: 0.6rem; left: 4px; }
+            .nav-dots { padding: 4px 6px; gap: 4px; }
+            .nav-dot { width: 6px; height: 6px; }
+            .roi-card .roi-number { font-size: 1.8rem; }
+            .roi-card .roi-unit { font-size: 0.8rem; }
+            .roi-card .roi-desc { font-size: 0.75rem; }
+            .stat-card .stat-desc { font-size: 0.75rem; }
+            .key-message-bar { font-size: 0.82rem; padding: 8px 10px; }
+        }
+        @media (max-width: 479px) {
+            .slide { padding: 44px 8px 110px; }
+            h1 { font-size: 1.2rem !important; }
+            .key-message-bar { font-size: 0.75rem; padding: 6px 8px; }
+            .comparison-table { font-size: 0.55rem; }
+            .stat-card { padding: 10px; }
+            .stat-card .stat-number { font-size: 1.2rem; }
+            .hero-flex > div:last-child img:first-child { width: 56px; height: 56px; }
+        }
+    </style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></symbol>
+<symbol id="icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></symbol>
+<symbol id="icon-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+<symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+<symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="icon-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+<symbol id="icon-x-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></symbol>
+<symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+<symbol id="icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="icon-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+<symbol id="icon-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
+<symbol id="icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="icon-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="icon-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="icon-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+<symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
+<symbol id="icon-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+<symbol id="icon-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></symbol>
+<symbol id="icon-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+<symbol id="icon-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M18.5 14.5L20 17l-2.5 1.5L18.5 21l-1.5-2.5L14.5 17l2.5-1.5L18.5 14.5z"/><path d="M5.5 14.5L7 17l-2.5 1.5L5.5 21 4 18.5 1.5 17l2.5-1.5L5.5 14.5z"/></symbol>
+<symbol id="icon-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+<symbol id="icon-paperclip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+<symbol id="icon-file-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="10 12.5 8 15 10 17.5"/><polyline points="14 12.5 16 15 14 17.5"/></symbol>
+<symbol id="icon-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 21V3h12v18"/><path d="M10 7h4"/><path d="M10 11h4"/><path d="M10 15h4"/></symbol>
+<symbol id="icon-qr-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><line x1="3" y1="14" x2="3" y2="14.01"/><line x1="10" y1="14" x2="14" y2="14"/><line x1="14" y1="10" x2="14" y2="10"/></symbol>
+<symbol id="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="icon-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></symbol>
+<symbol id="icon-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a6 6 0 0 1-6 6"/><path d="M6 8v5c0 1.5.5 3 1.5 4"/></symbol>
+<symbol id="icon-check-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L7 17l-4-4"/><path d="M22 10l-7.5 7.5"/></symbol>
+<symbol id="icon-scroll-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></symbol>
+<symbol id="icon-braces" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></symbol>
+<symbol id="icon-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
+<symbol id="icon-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+<symbol id="icon-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></symbol>
+<symbol id="icon-headset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><path d="M18 19c0 1.1-.9 2-2 2h-1v-3h3v1z"/><path d="M4 15a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h1z"/><path d="M18 15a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-1z"/></symbol>
+<symbol id="icon-git-compare" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></symbol>
+</defs>
+</svg>
+
+<!-- Slide 1: 表紙 -->
+<div class="slide active" style="background:#0f172a">
+  <div class="container" style="justify-content:center;padding-top:0">
+    <div class="hero-flex">
+      <div style="flex:1.2">
+        <img src="../../assets/presentation/icon.svg" alt="LedgerLeap" style="width:80px;height:80px;margin-bottom:8px">
+        <p style="color:#94a3b8;font-size:0.85rem;font-weight:500;margin:0 0 6px 0;letter-spacing:0.04em">現場の情報課題を、テクノロジーで解決する</p>
+        <h1 style="color:#ffffff;font-size:3.2rem">LedgerLeap</h1>
+        <h2 style="color:#2563eb;font-size:1.8rem;font-weight:800;margin:0 0 16px 0">AI 業務台帳プラットフォーム</h2>
+        <p style="color:#cbd5e1;font-size:1.2rem;margin:0">現場の非効率をなくし、確かなデータで組織を動かす</p>
+        <p style="color:#64748b;font-size:0.85rem;margin-top:40px">2026.06 | LedgerLeap</p>
+      </div>
+      <div style="flex:0.8;display:flex;flex-direction:column;align-items:center;gap:20px">
+        <img src="../../assets/presentation/icon.svg" alt="" style="width:160px;height:160px;opacity:0.9">
+        <img src="../../assets/presentation/ui_mockup.png" alt="UI Mockup" style="max-width:100%;max-height:40vh;object-fit:contain;border-radius:8px;border:1px solid #334155">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Slide 2: 稟議サマリー -->
+<div class="slide">
+  <div class="container">
+    <div class="key-message-bar">LedgerLeap 導入効果: 検索時間 80% 削減、月40時間の転記工数を削減、約6か月で投資回収</div>
+    <div class="flex-row" style="flex:1">
+      <div style="flex:1.5">
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-number">80%</div><div class="stat-desc">情報検索時間の削減</div></div>
+          <div class="stat-card"><div class="stat-number">40h/月</div><div class="stat-desc">転記・入力工数の削減</div></div>
+          <div class="stat-card"><div class="stat-number">約6か月</div><div class="stat-desc">導入コストの回収目安</div></div>
+        </div>
+        <div class="card-info" style="margin-top:14px;border-left-color:#10b981;background:var(--lp-bg-success)">
+          <h4 style="color:#16a34a">導入で解決できること</h4>
+          <ul style="margin:0;padding:0">
+            <li style="display:flex;gap:6px;padding-left:0;margin-bottom:4px"><svg class="list-icon icon" width="16" height="16" style="color:#16a34a;margin-top:3px" aria-hidden="true"><use href="#icon-check"/></svg> あいまいな表現でも、目的の情報を即座に発見</li>
+            <li style="display:flex;gap:6px;padding-left:0;margin-bottom:4px"><svg class="list-icon icon" width="16" height="16" style="color:#16a34a;margin-top:3px" aria-hidden="true"><use href="#icon-check"/></svg> AI が帳票を自動解析し、手入力を最小化</li>
+            <li style="display:flex;gap:6px;padding-left:0;margin-bottom:4px"><svg class="list-icon icon" width="16" height="16" style="color:#16a34a;margin-top:3px" aria-hidden="true"><use href="#icon-check"/></svg> 全操作の監査ログを自動保存。監査対応を即時化</li>
+            <li style="display:flex;gap:6px;padding-left:0;margin-bottom:4px"><svg class="list-icon icon" width="16" height="16" style="color:#16a34a;margin-top:3px" aria-hidden="true"><use href="#icon-check"/></svg> 5段階の厳格なアクセス権限で情報漏洩を防止</li>
+            <li style="display:flex;gap:6px;padding-left:0"><svg class="list-icon icon" width="16" height="16" style="color:#16a34a;margin-top:3px" aria-hidden="true"><use href="#icon-check"/></svg> 現場で未承認 AI（シャドーAI）が拡大するリスクを、記録統制で先回り対応</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span class="footnote-text">* 導入状況やデータ量により効果は異なります。想定値であり、動作を保証するものではありません。</span><span class="slide-tag">EXECUTIVE SUMMARY</span></div>
+  </div>
+</div>
+
+<!-- Slide 3: 現場の課題（Before → After）-->
+<div class="slide">
+  <div class="container">
+    <div class="key-message-bar">現場が抱える「情報の非効率」を、統制と業務標準化で解決します</div>
+    <div class="flex-row" style="align-items:center;gap:20px;flex:1">
+      <div class="flex-col" style="flex:1">
+        <div class="card-problem" style="padding:18px">
+          <h3>Before ― 現場の負担とリスク</h3>
+          <ul style="margin:0;padding:0">
+            <li style="display:flex;gap:6px;padding-left:0;margin-bottom:5px"><svg class="list-icon icon" width="14" height="14" style="color:#ef4444;margin-top:4px;flex-shrink:0" aria-hidden="true"><use href="#icon-x-circle"/></svg> ファイル名が不明確で、必要な情報を探すのに時間がかかる</li>
+            <li style="display:flex;gap:6px;padding-left:0;margin-bottom:5px"><svg class="list-icon icon" width="14" height="14" style="color:#ef4444;margin-top:4px;flex-shrink:0" aria-hidden="true"><use href="#icon-x-circle"/></svg> 検査表などの転記作業が手打ち中心で、入力ミスが防げない</li>
+            <li style="display:flex;gap:6px;padding-left:0;margin-bottom:5px"><svg class="list-icon icon" width="14" height="14" style="color:#ef4444;margin-top:4px;flex-shrink:0" aria-hidden="true"><use href="#icon-x-circle"/></svg> 現場での入力負担が大きく、報告が後回しになりがち</li>
+            <li style="display:flex;gap:6px;padding-left:0;margin-bottom:5px"><svg class="list-icon icon" width="14" height="14" style="color:#ef4444;margin-top:4px;flex-shrink:0" aria-hidden="true"><use href="#icon-x-circle"/></svg> 管理が属人化し、監査時に必要な証跡を即座に提示できない</li>
+            <li style="display:flex;gap:6px;padding-left:0"><svg class="list-icon icon" width="14" height="14" style="color:#ef4444;margin-top:4px;flex-shrink:0" aria-hidden="true"><use href="#icon-x-circle"/></svg> データの信頼性が低く、上書きや改ざんのリスクを排除できない</li>
+          </ul>
+        </div>
+      </div>
+      <svg class="before-after-arrow" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+      <div class="flex-col" style="flex:1">
+        <div class="card-solution" style="padding:18px">
+          <h3>After ― 統制と効率化の実現</h3>
+          <ul style="margin:0;padding:0">
+            <li style="display:flex;gap:6px;padding-left:0;margin-bottom:5px"><svg class="list-icon icon" width="14" height="14" style="color:#16a34a;margin-top:4px;flex-shrink:0" aria-hidden="true"><use href="#icon-check-circle"/></svg> 曖昧な表現でも意味から検索、添付ファイルの中身まで即座に発見</li>
+            <li style="display:flex;gap:6px;padding-left:0;margin-bottom:5px"><svg class="list-icon icon" width="14" height="14" style="color:#16a34a;margin-top:4px;flex-shrink:0" aria-hidden="true"><use href="#icon-check-circle"/></svg> AI が帳票構造を解析してデータ抽出、入力の補助基盤を構築</li>
+            <li style="display:flex;gap:6px;padding-left:0;margin-bottom:5px"><svg class="list-icon icon" width="14" height="14" style="color:#16a34a;margin-top:4px;flex-shrink:0" aria-hidden="true"><use href="#icon-check-circle"/></svg> QR スキャンから履歴確認・点検報告までを現場で完結</li>
+            <li style="display:flex;gap:6px;padding-left:0;margin-bottom:5px"><svg class="list-icon icon" width="14" height="14" style="color:#16a34a;margin-top:4px;flex-shrink:0" aria-hidden="true"><use href="#icon-check-circle"/></svg> フォルダ単位の厳格な権限管理により、確実な証跡管理を実現</li>
+            <li style="display:flex;gap:6px;padding-left:0"><svg class="list-icon icon" width="14" height="14" style="color:#16a34a;margin-top:4px;flex-shrink:0" aria-hidden="true"><use href="#icon-check-circle"/></svg> 全操作を履歴として保存し、不適切な更新もワンクリックで復元</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="table-wrapper">
+      <table class="comparison-table">
+        <tr><th>業務プロセス</th><th>従来（Before）</th><th>LedgerLeap（After）</th></tr>
+        <tr><td><strong>情報検索</strong></td><td class="before"><svg class="list-icon icon" width="14" height="14" style="color:#ef4444;vertical-align:middle" aria-hidden="true"><use href="#icon-x-circle"/></svg> フォルダやファイル名を頼りに手探り</td><td class="after"><svg class="list-icon icon" width="14" height="14" style="color:#16a34a;vertical-align:middle" aria-hidden="true"><use href="#icon-check-circle"/></svg> 曖昧な表現でも意味から検索</td></tr>
+        <tr><td><strong>転記・入力</strong></td><td class="before"><svg class="list-icon icon" width="14" height="14" style="color:#ef4444;vertical-align:middle" aria-hidden="true"><use href="#icon-x-circle"/></svg> 手打ち転記、二重入力の負荷</td><td class="after"><svg class="list-icon icon" width="14" height="14" style="color:#16a34a;vertical-align:middle" aria-hidden="true"><use href="#icon-check-circle"/></svg> AI が帳票構造を解析、転記ミスを削減</td></tr>
+        <tr><td><strong>現場記録</strong></td><td class="before"><svg class="list-icon icon" width="14" height="14" style="color:#ef4444;vertical-align:middle" aria-hidden="true"><use href="#icon-x-circle"/></svg> PC に戻っての報告、後回し</td><td class="after"><svg class="list-icon icon" width="14" height="14" style="color:#16a34a;vertical-align:middle" aria-hidden="true"><use href="#icon-check-circle"/></svg> QR スキャンで現場から報告完了</td></tr>
+        <tr><td><strong>証跡管理</strong></td><td class="before"><svg class="list-icon icon" width="14" height="14" style="color:#ef4444;vertical-align:middle" aria-hidden="true"><use href="#icon-x-circle"/></svg> 散在する資料、監査時に収集に工数</td><td class="after"><svg class="list-icon icon" width="14" height="14" style="color:#16a34a;vertical-align:middle" aria-hidden="true"><use href="#icon-check-circle"/></svg> 全操作の履歴を保存、1クリックで復元</td></tr>
+        <tr><td><strong>アクセス制御</strong></td><td class="before"><svg class="list-icon icon" width="14" height="14" style="color:#ef4444;vertical-align:middle" aria-hidden="true"><use href="#icon-x-circle"/></svg> 共有フォルダやメール添付で管理</td><td class="after"><svg class="list-icon icon" width="14" height="14" style="color:#16a34a;vertical-align:middle" aria-hidden="true"><use href="#icon-check-circle"/></svg> フォルダ単位の5段階権限、厳格な統制</td></tr>
+        <tr><td><strong>ノウハウ継承</strong></td><td class="before"><svg class="list-icon icon" width="14" height="14" style="color:#ef4444;vertical-align:middle" aria-hidden="true"><use href="#icon-x-circle"/></svg> 担当者の記憶や個別引継ぎに依存</td><td class="after"><svg class="list-icon icon" width="14" height="14" style="color:#16a34a;vertical-align:middle" aria-hidden="true"><use href="#icon-check-circle"/></svg> 台帳に蓄積、いつでも参照可能</td></tr>
+        <tr><td><strong>変更追跡</strong></td><td class="before"><svg class="list-icon icon" width="14" height="14" style="color:#ef4444;vertical-align:middle" aria-hidden="true"><use href="#icon-x-circle"/></svg> 誰がいつ変えたか不明</td><td class="after"><svg class="list-icon icon" width="14" height="14" style="color:#16a34a;vertical-align:middle" aria-hidden="true"><use href="#icon-check-circle"/></svg> 変更差を色分け表示、監査ログで追跡</td></tr>
+      </table>
+    </div>
+    <div class="footnote"><span class="footnote-text">従来の手作業主体の業務では、属人化と非効率が常態化しています。</span><span class="slide-tag">BEFORE → AFTER</span></div>
+  </div>
+</div>
+
+<!-- Slide 4: 3つの機能 -->
+<div class="slide">
+  <div class="container">
+    <div class="key-message-bar">探す・記録する・統制する── 3つの機能で現場の情報課題を解決します</div>
+    <div class="feature-cards" style="flex:0 0 auto">
+      <div class="feature-card">
+        <svg class="fc-icon" width="40" height="40" aria-hidden="true"><use href="#icon-search"/></svg>
+        <h3>ハイブリッド検索</h3>
+        <p class="fc-sub">「どこだっけ？」を「これです」に</p>
+        <p>キーワード検索と意味検索を統合。あいまいな表現や同義語でも、目的の情報に即座に到達。添付ファイルの内容まで横断的に検索します。</p>
+      </div>
+      <div class="feature-card">
+        <svg class="fc-icon" width="40" height="40" aria-hidden="true"><use href="#icon-sparkles"/></svg>
+        <h3>AI による書類自動解析</h3>
+        <p class="fc-sub">現場の手間を、ゼロに近づける</p>
+        <p>帳票や画像を AI が自動解析し、データを構造化。手打ち転記や目視確認から解放されます。QR コードで現場から直接記録を残せます。</p>
+      </div>
+      <div class="feature-card">
+        <svg class="fc-icon" width="40" height="40" aria-hidden="true"><use href="#icon-shield"/></svg>
+        <h3>監査に耐えるガバナンス</h3>
+        <p class="fc-sub">証跡を残し、統制を効かせる</p>
+        <p>フォルダ単位の5段階アクセス権限。全操作の監査ログと変更履歴を自動保存。改ざん検知とワンクリック復元でデータの信頼性を担保します。</p>
+      </div>
+    </div>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <svg class="icon" width="24" height="24" style="color:var(--lp-blue-accent);margin-bottom:6px" aria-hidden="true"><use href="#icon-user"/></svg>
+        <h4>実務担当者</h4>
+        <p>ハイブリッド検索で探す時間を短縮。帳票解析＋QR連携で手入力を削減。1日の業務時間のうち、情報探索と転記に割いていた時間を他の業務に振り分けられます。</p>
+      </div>
+      <div class="persona-card">
+        <svg class="icon" width="24" height="24" style="color:var(--lp-blue-accent);margin-bottom:6px" aria-hidden="true"><use href="#icon-cog"/></svg>
+        <h4>管理者</h4>
+        <p>ガバナンス機能で全操作の監査ログを自動保存。フォルダ別の権限設定で情報漏洩リスクを統制。監査対応の証跡提示がシステム上で完結します。</p>
+      </div>
+      <div class="persona-card">
+        <svg class="icon" width="24" height="24" style="color:var(--lp-blue-accent);margin-bottom:6px" aria-hidden="true"><use href="#icon-users"/></svg>
+        <h4>現場リーダー</h4>
+        <p>承認フローとダッシュボードでチームの進捗を一目で把握。現場の未承認AI利用（シャドーAI）を、記録統制で先回りして対応できます。</p>
+      </div>
+    </div>
+    <div class="footnote"><span class="footnote-text">3つの機能は相互に連携し、入力・検索・統制のサイクルを形成します。</span><span class="slide-tag">FEATURES</span></div>
+  </div>
+</div>
+
+<!-- Slide 5: ハイブリッド検索（詳細）-->
+<div class="slide">
+  <div class="container">
+    <div class="key-message-bar">「どこだっけ？」を「これです」に変える、ハイブリッド検索</div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:16px">
+      <div class="search-images-row">
+        <div style="position:absolute;inset:0;opacity:0.06;pointer-events:none;overflow:hidden;border-radius:12px">
+          <img src="../../assets/presentation/search.png" alt="" style="width:100%;height:100%;object-fit:cover">
+        </div>
+        <div class="search-image-col">
+          <img src="../../assets/presentation/list_search_sugest.png" alt="Search Suggestions">
+          <div style="font-size:0.72rem;color:var(--lp-text-muted);margin-top:4px">※画面は開発中のものです</div>
+        </div>
+        <div class="search-image-col">
+          <img src="../../assets/presentation/list_search_synonym.png" alt="Synonym Search">
+          <div style="font-size:0.72rem;color:var(--lp-text-muted);margin-top:4px">※画面は開発中のものです</div>
+        </div>
+      </div>
+      <div class="grid-3" style="flex-shrink:0">
+        <div class="card-info">
+          <h4 style="display:flex;align-items:center;gap:8px;font-size:1rem"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#icon-search"/></svg> キーワード検索</h4>
+          <p style="margin:0;font-size:0.85rem">型番・IDなどを正確にヒット。日本語の言い回しや同義語にも対応。</p>
+        </div>
+        <div class="card-info">
+          <h4 style="display:flex;align-items:center;gap:8px;font-size:1rem"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#icon-globe"/></svg> 意味検索（ベクトル検索）</h4>
+          <p style="margin:0;font-size:0.85rem">「不具合」で「故障」もヒット。添付ファイルの中身まで検索対象。</p>
+        </div>
+        <div class="card-info">
+          <h4 style="display:flex;align-items:center;gap:8px;font-size:1rem"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#icon-star"/></svg> 重要度による優先表示</h4>
+          <p style="margin:0;font-size:0.85rem">頻繁に参照されるデータや、承認待ちの緊急案件を自動的に上位へ表示。</p>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span class="footnote-text">キーワードと意味の両軸から、探したい情報に最短で到達します。</span><span class="slide-tag">HYBRID SEARCH</span></div>
+  </div>
+</div>
+
+<!-- Slide 6: AI による書類自動解析（詳細）-->
+<div class="slide">
+  <div class="container">
+    <div class="key-message-bar">帳票・画像を AI が自動解析し、現場の入力負担を最小化する</div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:center">
+      <svg viewBox="0 0 1060 520" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:70vh;font-family:Inter,'Noto Sans JP',sans-serif">
+        <defs>
+          <marker id="ar6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"></path></marker>
+          <marker id="ar6h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"></path></marker>
+        </defs>
+        <text x="30" y="36" fill="#2563eb" font-size="12" font-weight="700" letter-spacing="1">AI（自動）</text>
+        <text x="1030" y="36" fill="#94a3b8" font-size="10" text-anchor="end">最適化 · Tika · OCR · VLM · ファイナライズ · 検索</text>
+        <path d="M30 48 H1030" stroke="#e2e8f0" stroke-width="1" fill="none"></path>
+
+        <rect x="30" y="80" width="156" height="110" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"></rect>
+        <text x="46" y="112" fill="#2563eb" font-size="26" opacity="0.5" font-weight="700">0</text>
+        <text x="46" y="138" fill="#0f172a" font-size="12" font-weight="700">ファイル</text>
+        <text x="46" y="156" fill="#0f172a" font-size="12" font-weight="700">アップロード</text>
+        <text x="46" y="174" fill="#64748b" font-size="9.5">画像/帳票/PDF</text>
+
+        <rect x="220" y="80" width="156" height="110" rx="3" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"></rect>
+        <text x="236" y="112" fill="#cbd5e1" font-size="26" font-weight="700">1</text>
+        <text x="236" y="138" fill="#0f172a" font-size="12" font-weight="700">前処理</text>
+        <text x="236" y="156" fill="#475569" font-size="10">最適化 + Tika</text>
+        <text x="236" y="174" fill="#64748b" font-size="9.5">画像圧縮 / メタデータ抽出</text>
+
+        <rect x="410" y="80" width="156" height="110" rx="3" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"></rect>
+        <text x="426" y="112" fill="#cbd5e1" font-size="26" font-weight="700">2</text>
+        <text x="426" y="138" fill="#0f172a" font-size="12" font-weight="700">OCR + VLM</text>
+        <text x="426" y="156" fill="#475569" font-size="10">並列解析</text>
+        <text x="426" y="174" fill="#64748b" font-size="9.5">文字認識 / 構造理解</text>
+
+        <rect x="600" y="80" width="156" height="110" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"></rect>
+        <text x="616" y="112" fill="#2563eb" font-size="26" opacity="0.5" font-weight="700">3</text>
+        <text x="616" y="138" fill="#0f172a" font-size="12" font-weight="700">確定</text>
+        <text x="616" y="156" fill="#475569" font-size="10">ファイナライズ</text>
+        <text x="616" y="174" fill="#64748b" font-size="9.5">抽出結果の確定処理</text>
+
+        <rect x="790" y="80" width="156" height="110" rx="3" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"></rect>
+        <text x="806" y="112" fill="#cbd5e1" font-size="26" font-weight="700">4</text>
+        <text x="806" y="138" fill="#0f172a" font-size="12" font-weight="700">台帳格納</text>
+        <text x="806" y="156" fill="#475569" font-size="10">+ 全文検索</text>
+        <text x="806" y="174" fill="#64748b" font-size="9.5">Mroonga 検索対応</text>
+
+        <g stroke="#94a3b8" stroke-width="1.2">
+          <line x1="186" y1="135" x2="216" y2="135" marker-end="url(#ar6)"></line>
+          <line x1="376" y1="135" x2="406" y2="135" marker-end="url(#ar6)"></line>
+          <line x1="566" y1="135" x2="596" y2="135" marker-end="url(#ar6)"></line>
+          <line x1="756" y1="135" x2="786" y2="135" marker-end="url(#ar6)"></line>
+        </g>
+
+        <path d="M488 190 V220 H250 V220" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#ar6h)"></path>
+        <text x="369" y="233" fill="#2563eb" font-size="9" text-anchor="middle">失敗時は再リクエストで</text>
+        <text x="369" y="245" fill="#2563eb" font-size="9" text-anchor="middle">VLM バックエンド切替</text>
+
+        <path d="M30 280 H1030" stroke="#e2e8f0" stroke-width="1" fill="none"></path>
+        <text x="30" y="274" fill="#64748b" font-size="12" font-weight="700" letter-spacing="1">人間（操作者）</text>
+        <text x="1030" y="274" fill="#94a3b8" font-size="10" text-anchor="end">保存先設定 · QR発行 · 結果確認</text>
+
+        <line x1="108" y1="190" x2="108" y2="280" stroke="#2563eb" stroke-width="1" stroke-dasharray="4 4"></line>
+        <line x1="678" y1="190" x2="678" y2="280" stroke="#2563eb" stroke-width="1" stroke-dasharray="4 4"></line>
+
+        <rect x="30" y="308" width="480" height="96" rx="3" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"></rect>
+        <text x="48" y="334" fill="#2563eb" font-size="11" font-weight="700">▶ Phase 0：保存先の指定と QR 発行</text>
+        <text x="48" y="354" fill="#475569" font-size="10.5">利用する ledger_define を選択し、</text>
+        <text x="48" y="370" fill="#475569" font-size="10.5">対象 Ledger のプリフィル QR コードを発行。</text>
+        <text x="48" y="390" fill="#94a3b8" font-size="9.5">→ 現場作業者は QR スキャンで該当 Ledger にアクセス</text>
+
+        <rect x="550" y="308" width="480" height="96" rx="3" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"></rect>
+        <text x="568" y="334" fill="#2563eb" font-size="11" font-weight="700">▶ Phase 3：抽出結果の確認と再リクエスト</text>
+        <text x="568" y="354" fill="#475569" font-size="10.5">AI の抽出誤りや低信頼スコアを確認。</text>
+        <text x="568" y="370" fill="#475569" font-size="10.5">必要に応じて VLM 再解析をリクエスト。</text>
+        <text x="568" y="390" fill="#94a3b8" font-size="9.5">→ 高品質なデータだけが台帳に確定</text>
+
+        <rect x="30" y="428" width="14" height="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1"></rect>
+        <text x="50" y="440" fill="#475569" font-size="10.5">人間と協働</text>
+        <rect x="168" y="428" width="14" height="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"></rect>
+        <text x="188" y="440" fill="#475569" font-size="10.5">AI 自動</text>
+      </svg>
+    </div>
+    <div class="footnote"><span class="footnote-text">アップロードから検索まで、AI が帳票解析を自動化。人間は保存先の設定と結果確認に集中できます。</span><span class="slide-tag">AI DOCUMENT ANALYSIS</span></div>
+  </div>
+</div>
+
+<!-- Slide 7: ガバナンス（詳細）-->
+<div class="slide">
+  <div class="container">
+    <div class="key-message-bar">正確なデータが、AI の精度を守る</div>
+    <div class="grid-3" style="flex:1;align-content:center">
+      <div class="card" style="text-align:center;padding:24px">
+        <svg class="icon" width="28" height="28" style="color:var(--lp-blue-accent);margin-bottom:10px" aria-hidden="true"><use href="#icon-lock"/></svg>
+        <h3>5段階のアクセス権限</h3>
+        <p style="font-size:0.9rem">フォルダ単位で閲覧・編集・承認を制御。組織構造に合わせた柔軟な権限設計が可能です。</p>
+      </div>
+      <div class="card" style="text-align:center;padding:24px">
+        <svg class="icon" width="28" height="28" style="color:var(--lp-blue-accent);margin-bottom:10px" aria-hidden="true"><use href="#icon-scroll-text"/></svg>
+        <h3>全操作の自動記録</h3>
+        <p style="font-size:0.9rem">誰が・いつ・何をしたかを自動保存。変更箇所を色分け表示し、監査時に即時提示できます。</p>
+      </div>
+      <div class="card" style="text-align:center;padding:24px">
+        <svg class="icon" width="28" height="28" style="color:var(--lp-blue-accent);margin-bottom:10px" aria-hidden="true"><use href="#icon-undo"/></svg>
+        <h3>ワンクリック復元</h3>
+        <p style="font-size:0.9rem">過去の任意のバージョンに即座に戻せます。誤操作や不正更新のリスクを最小化します。</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:10px">
+        <div style="display:flex;gap:16px;width:100%;justify-content:center">
+          <img src="../../assets/presentation/governance_dashboard.png" alt="Governance Dashboard" style="max-width:48%;max-height:30vh;object-fit:contain;border-radius:8px;border:1px solid var(--lp-border)">
+          <img src="../../assets/presentation/access_control.png" alt="Access Control" style="max-width:48%;max-height:30vh;object-fit:contain;border-radius:8px;border:1px solid var(--lp-border)">
+        </div>
+    </div>
+    <div class="footnote"><span class="footnote-text">厳格なアクセス制御と完全な変更履歴で、データの信頼性を担保します。</span><span class="slide-tag">GOVERNANCE</span></div>
+  </div>
+</div>
+
+<!-- Slide 8: 定量的 ROI -->
+<div class="slide">
+  <div class="container">
+    <div class="key-message-bar">LedgerLeap 導入による定量的な効果（想定）</div>
+    <div class="roi-grid">
+      <div class="roi-card"><div class="roi-number">80%</div><div class="roi-unit">─────────</div><div class="roi-desc">情報検索時間の削減<br>キーワード＋意味検索により、「探す時間」を40h/月 → 8h/月に短縮</div><div class="roi-beneficiary">［主な受益者: 実務担当者］</div></div>
+      <div class="roi-card"><div class="roi-number">40h/月</div><div class="roi-unit">─────────</div><div class="roi-desc">転記・入力工数の削減<br>AI による帳票自動解析で、手打ち転記から40h/月を解放</div><div class="roi-beneficiary">［主な受益者: 実務担当者］</div></div>
+      <div class="roi-card"><div class="roi-number">従来3日→0日</div><div class="roi-unit">─────────</div><div class="roi-desc">監査証跡の提示時間短縮<br>システム上でリアルタイム出力、監査時に待ち時間ゼロ</div><div class="roi-beneficiary">［主な受益者: 管理者］</div></div>
+      <div class="roi-card"><div class="roi-number">約70%</div><div class="roi-unit">─────────</div><div class="roi-desc">手入力ミスの削減<br>自動抽出＋バリデーションにより、人的転記ミスを約70%低減</div><div class="roi-beneficiary">［主な受益者: 実務担当者・管理者］</div></div>
+    </div>
+    <div class="card-dark" style="margin-top:16px;padding:16px">
+      <div class="roi-number" style="font-size:1.6rem;color:var(--lp-blue-accent)">約3か月〜</div>
+      <div class="roi-unit" style="font-size:0.85rem;color:#94a3b8;margin:4px 0">─────────</div>
+      <div class="roi-desc" style="font-size:0.82rem;color:var(--lp-text-sub)">導入から定着までの期間（目安）<br>セットアップガイド＋操作マニュアル＋スポットコンサルにより、環境構築から全社展開までを段階的に支援します</div>
+    </div>
+    <p style="text-align:right;font-size:0.75rem;color:#64748b;margin:10px 0 0">※上記は一般的な業務改善の試算に基づく参考値です。業種・規模・運用体制により変動します。</p>
+    <div class="footnote"><span class="footnote-text">定量的な効果指標に基づいた投資判断を支援します。</span><span class="slide-tag">ROI</span></div>
+  </div>
+</div>
+
+<!-- Slide 9: 導入ステップとサポート体制 -->
+<div class="slide">
+  <div class="container">
+    <div class="key-message-bar">セットアップガイド・操作マニュアル完備。スポットコンサルによる立上げ支援も提供</div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:12px;justify-content:center">
+      <div class="track-grid">
+        <div class="track-card">
+          <h4><svg class="icon" width="20" height="20" style="color:var(--lp-blue-accent)" aria-hidden="true"><use href="#icon-chat"/></svg> コミュニティ参加（無料）</h4>
+          <p>GitHub Discussions で情報収集・質問・フィードバック。公開ドキュメント範囲での製品試用が可能。専任の導入支援やカスタマイズは含まれません。</p>
+        </div>
+        <div class="track-card">
+          <h4><svg class="icon" width="20" height="20" style="color:var(--lp-blue-accent)" aria-hidden="true"><use href="#icon-headset"/></svg> 専任導入（有償）</h4>
+          <p>開発者が直接、環境構築からパイロット運用までを支援。専用チャネルで課題対応。フィードバックは優先的にロードマップに反映。GA 移行時は通常ライセンスへ。</p>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:0.85rem;color:#64748b;margin:0">先行トライアル版の詳細条件や参加フローは、製品サイトまたは GitHub Discussions をご確認ください。</p>
+      <hr style="border:none;border-top:1px solid var(--lp-border);margin:4px 0">
+      <h3 style="text-align:center;font-size:1.0rem">GA 導入タイムライン</h3>
+      <div class="timeline-row">
+        <div class="timeline-step"><div class="step-num">1</div><div class="step-title">環境構築</div><div class="step-desc">1週間<br>セットアップガイドに沿ったシステム構築、SSO 連携、基本マスタ登録</div></div>
+        <div class="timeline-arrow"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#icon-arrow-right"/></svg></div>
+        <div class="timeline-step"><div class="step-num">2</div><div class="step-title">現場テスト</div><div class="step-desc">2週間<br>一部の部署で試験運用。操作マニュアルに沿った検証</div></div>
+        <div class="timeline-arrow"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#icon-arrow-right"/></svg></div>
+        <div class="timeline-step"><div class="step-num">3</div><div class="step-title">全社展開</div><div class="step-desc">1か月<br>運用ルールの策定と全社展開。管理者向けガイドの提供</div></div>
+        <div class="timeline-arrow"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#icon-arrow-right"/></svg></div>
+        <div class="timeline-step"><div class="step-num">4</div><div class="step-title">定着・改善</div><div class="step-desc">継続<br>GitHub Discussions での質問対応。新バージョンへの追従</div></div>
+      </div>
+      <div class="support-grid">
+        <div class="support-card">
+          <h4><svg class="icon" width="18" height="18" style="color:var(--lp-blue-accent)" aria-hidden="true"><use href="#icon-file-text"/></svg> ドキュメント（無料）</h4>
+          <ul><li>セットアップガイド（Docker / 手動構築）</li><li>操作マニュアル（機能別・ロール別）</li><li>運用ガイド（バックアップ、アップデート手順）</li></ul>
+        </div>
+        <div class="support-card">
+          <h4><svg class="icon" width="18" height="18" style="color:var(--lp-blue-accent)" aria-hidden="true"><use href="#icon-headset"/></svg> スポットコンサル（有償）</h4>
+          <ul><li>初期環境構築の代行・立上げ支援</li><li>オンライン操作説明（現場向け / 管理者向け）</li><li>活用状況レビューと改善提案（単発）</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span class="footnote-text">導入フェーズごとに必要なサポートを選択できます。</span><span class="slide-tag">IMPLEMENTATION</span></div>
+  </div>
+</div>
+
+<!-- Slide 10: 機能一覧 -->
+<div class="slide">
+  <div class="container">
+    <div class="key-message-bar">LedgerLeap の主な搭載機能</div>
+    <div style="display:flex;gap:24px;width:100%;justify-content:center;margin-bottom:10px">
+      <img src="../../assets/presentation/my_portal.png" alt="My Portal" style="max-height:28vh;object-fit:contain;border-radius:8px;border:1px solid var(--lp-border);max-width:48%">
+      <img src="../../assets/presentation/ledger_list.png" alt="Ledger List" style="max-height:28vh;object-fit:contain;border-radius:8px;border:1px solid var(--lp-border);max-width:48%">
+    </div>
+    <div class="feature-grid" style="flex:1;align-content:center">
+      <div class="feature-category">
+        <h4><svg class="icon" width="16" height="16" style="color:var(--lp-blue-accent)" aria-hidden="true"><use href="#icon-search"/></svg> 検索・発見</h4>
+        <ul>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-search"/></svg> 高速キーワード検索（日本語・同義語対応）</li>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-globe"/></svg> 意味検索（文脈から情報を発見）</li>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-paperclip"/></svg> 添付ファイルの中身まで全文検索</li>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-star"/></svg> 重要度に応じた自動並び替え</li>
+        </ul>
+      </div>
+      <div class="feature-category">
+        <h4><svg class="icon" width="16" height="16" style="color:var(--lp-blue-accent)" aria-hidden="true"><use href="#icon-sparkles"/></svg> 帳票・画像の解析</h4>
+        <ul>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-sparkles"/></svg> AI による画像・手書き文字の認識（OCR）</li>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-braces"/></svg> 構造化データ（JSON）の自動抽出</li>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-file-text"/></svg> PDF・Office 文書の自動テキスト化</li>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-sliders"/></svg> 処理方法の自動切り替え（3段階）</li>
+        </ul>
+      </div>
+      <div class="feature-category">
+        <h4><svg class="icon" width="16" height="16" style="color:var(--lp-blue-accent)" aria-hidden="true"><use href="#icon-check-check"/></svg> 承認・作業フロー</h4>
+        <ul>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-check-check"/></svg> 多段階の承認フロー（点検→承認）</li>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-user"/></svg> 過去実績による推奨担当者の提案</li>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-users"/></svg> 複数担当者による合議承認</li>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-grid"/></svg> 自分のタスク一覧マイポータル</li>
+        </ul>
+      </div>
+      <div class="feature-category">
+        <h4><svg class="icon" width="16" height="16" style="color:var(--lp-blue-accent)" aria-hidden="true"><use href="#icon-clock"/></svg> 証跡管理・統制</h4>
+        <ul>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-clock"/></svg> 更新履歴の保存と即時復元</li>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-git-compare"/></svg> 変更箇所の色分け表示（Diff 機能）</li>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-scroll-text"/></svg> 詳細な操作ログ・監査履歴の出力</li>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-shield"/></svg> フォルダ別の5段階アクセス権限</li>
+        </ul>
+      </div>
+      <div class="feature-category">
+        <h4><svg class="icon" width="16" height="16" style="color:var(--lp-blue-accent)" aria-hidden="true"><use href="#icon-qr-code"/></svg> 現場・モバイル</h4>
+        <ul>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-qr-code"/></svg> QR コードによる報告フロー起動</li>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-copy"/></svg> 前回レコードの複製による再利用</li>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-filter"/></svg> 項目のグループ化・表示の絞り込み</li>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-phone"/></svg> マルチデバイス対応（スマートフォン・PC）</li>
+        </ul>
+      </div>
+      <div class="feature-category">
+        <h4><svg class="icon" width="16" height="16" style="color:var(--lp-blue-accent)" aria-hidden="true"><use href="#icon-plug"/></svg> 外部連携・拡張性</h4>
+        <ul>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-plug"/></svg> 外部 AI ツール（Dify 等）との標準連携</li>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-building"/></svg> 組織間を跨ぐセキュアなデータ管理</li>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-link"/></svg> 型番・管理番号の自動リンク化</li>
+          <li><svg class="icon" width="14" height="14" style="color:var(--lp-blue-accent);flex-shrink:0;margin-top:3px" aria-hidden="true"><use href="#icon-globe"/></svg> 複数組織・プロジェクトの分離・統合</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footnote"><span class="footnote-text">全機能は OSS 版およびエンタープライズ版で提供されます。</span><span class="slide-tag">FEATURE LIST</span></div>
+  </div>
+</div>
+
+<!-- Slide 11: システム構成 -->
+<div class="slide">
+  <div class="container">
+    <div class="key-message-bar">セキュアで拡張性のあるシステム構成</div>
+    <div class="flex-col" style="flex:1;gap:12px;min-height:0">
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0">
+        <img src="../../assets/presentation/architecture_diagram_v6.png" alt="Architecture Diagram" style="max-width:100%;max-height:50vh;object-fit:contain;border-radius:8px;border:1px solid var(--lp-border)">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;flex-shrink:0">
+        <div class="arch-layer" style="margin:0;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 20px">
+          <svg class="arch-icon" width="26" height="26" aria-hidden="true"><use href="#icon-grid"/></svg>
+          <span class="arch-label" style="min-width:auto">アプリケーション層</span>
+          <span class="arch-desc">5段階のアクセス権限と承認ワークフロー。非同期ワーカーで重い処理もブロックしません。</span>
+        </div>
+        <div class="arch-layer" style="margin:0;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 20px">
+          <svg class="arch-icon" width="26" height="26" aria-hidden="true"><use href="#icon-database"/></svg>
+          <span class="arch-label" style="min-width:auto">データ・検索基盤</span>
+          <span class="arch-desc">マルチテナント DB と高速日本語全文検索（同義語展開・意味検索）を統合。</span>
+        </div>
+        <div class="arch-layer" style="margin:0;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 20px">
+          <svg class="arch-icon" width="26" height="26" aria-hidden="true"><use href="#icon-file-code"/></svg>
+          <span class="arch-label" style="min-width:auto">書類 AI 解析エンジン</span>
+          <span class="arch-desc">アップロード文書の自動テキスト化や AI-OCR を非同期で実行・構造化。</span>
+        </div>
+        <div class="arch-layer" style="margin:0;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 20px">
+          <svg class="arch-icon" width="26" height="26" aria-hidden="true"><use href="#icon-plug"/></svg>
+          <span class="arch-label" style="min-width:auto">外部連携</span>
+          <span class="arch-desc">標準 API / MCP を通じ生成 AI や他システムと連携。AI の自律操作を支援。</span>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span class="footnote-text">各層は疎結合で設計され、独立したスケーリングが可能です。</span><span class="slide-tag">ARCHITECTURE</span></div>
+  </div>
+</div>
+
+<!-- Slide 12: オンプレミス動作要件と推奨構成 ★NEW -->
+<div class="slide">
+  <div class="container">
+    <div class="key-message-bar">既存の環境に合わせて段階的に導入できます</div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:14px;justify-content:center">
+      <div class="table-wrapper">
+        <table class="comparison-table" style="font-size:0.78rem">
+          <tr><th>規模</th><th>同時利用者</th><th>推奨GPU</th><th>VRAM</th><th>システムRAM</th><th>想定費用（目安）</th></tr>
+          <tr><td>検証/PoC</td><td>〜10名</td><td>RTX 4090 / L40S 1枚</td><td>24GB+</td><td>64GB</td><td>50〜150万円</td></tr>
+          <tr><td>小規模本番</td><td>〜50名</td><td>A100 40GB × 1〜2</td><td>80GB+</td><td>128GB</td><td>300〜500万円</td></tr>
+          <tr><td>中規模本番</td><td>〜200名</td><td>A100 80GB × 2〜4 / H100 1〜2</td><td>160GB+</td><td>256GB</td><td>800〜2,000万円</td></tr>
+          <tr><td>大規模本番</td><td>500名+</td><td>H100 80GB × 4〜8 / DGX基盤</td><td>320GB+</td><td>512GB+</td><td>3,000万円〜</td></tr>
+        </table>
+      </div>
+      <p style="font-size:0.78rem;color:#64748b;margin:0;text-align:center">Llama 3.1 70B推論には約140GB VRAM（A100 80GB×2）。小規模チームはRTX 4090 1枚＋vLLMで運用可能。</p>
+      <div style="display:flex;gap:8px;width:100%">
+        <div style="flex:1;background:var(--lp-bg-section);border:1px solid var(--lp-border);border-radius:8px;padding:10px;text-align:center">
+          <p style="font-weight:700;font-size:0.85rem;color:var(--lp-text-main);margin:0 0 4px">最小構成（兼任）</p>
+          <p style="font-size:0.72rem;color:var(--lp-text-sub);margin:0">プロジェクトオーナー、インフラ、AI、業務担当者、セキュリティ各兼任</p>
+        </div>
+        <div style="flex:1;background:var(--lp-bg-section);border:1px solid var(--lp-border);border-radius:8px;padding:10px;text-align:center">
+          <p style="font-weight:700;font-size:0.85rem;color:var(--lp-text-main);margin:0 0 4px">理想構成（専任）</p>
+          <p style="font-size:0.72rem;color:var(--lp-text-sub);margin:0">プロジェクトオーナー、インフラ、AI、業務担当者、セキュリティ各専任</p>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span class="footnote-text">GPU調達リードタイムは4〜12週間。中古GPUは30〜50%で入手可能。</span><span class="slide-tag">ON-PREMISE REQUIREMENTS</span></div>
+  </div>
+</div>
+
+<!-- Slide 13: オンプレミスTCO比較 ★NEW -->
+<div class="slide">
+  <div class="container">
+    <div class="key-message-bar">中長期的にはオンプレミスの方が経済的です</div>
+    <div class="table-wrapper" style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <table class="comparison-table" style="font-size:0.8rem">
+        <tr><th>項目</th><th>オンプレミス</th><th>クラウドAPI（GPT-4o想定）</th></tr>
+        <tr><td style="font-weight:700">初期投資</td><td>300〜2,000万円</td><td style="color:var(--lp-text-muted)">0円（従量課金のみ）</td></tr>
+        <tr><td style="font-weight:700">月額ランニング</td><td>10〜50万円</td><td style="color:var(--lp-text-muted)">50〜500万円</td></tr>
+        <tr><td style="font-weight:700">3年TCO</td><td style="font-weight:800">660〜3,800万円</td><td style="color:var(--lp-text-muted)">1,800〜18,000万円</td></tr>
+        <tr><td style="font-weight:700">データ主権</td><td>完全（自社NW内完結）</td><td style="color:var(--lp-text-muted)">一部（プロバイダー依存）</td></tr>
+        <tr><td style="font-weight:700">レイテンシ</td><td>安定（&lt;50ms）</td><td style="color:var(--lp-text-muted)">変動（50〜500ms）</td></tr>
+        <tr><td style="font-weight:700">カスタマイズ性</td><td>完全（モデル選定・FT自由）</td><td style="color:var(--lp-text-muted)">限定（API範囲内のみ）</td></tr>
+      </table>
+      <p style="font-size:0.75rem;color:var(--lp-text-muted);text-align:center;margin:8px 0 0">同時利用50名、1日約1,000万トークン処理、GPT-4o $15/百万トークン換算</p>
+      <div style="background:var(--lp-bg-section);border:1px solid var(--lp-border);border-radius:8px;padding:12px;text-align:center;margin-top:10px">
+        <p style="font-weight:700;margin:0;font-size:0.9rem">損益分岐点: 月間処理量が約2,500万トークンを超える場合、オンプレミスのTCOがクラウドAPIを下回ります</p>
+      </div>
+    </div>
+    <div class="footnote"><span class="footnote-text">ハードウェア代・運用費・クラウドAPI費用は変動するため、最新見積もりをご確認ください。</span><span class="slide-tag">TCO COMPARISON</span></div>
+  </div>
+</div>
+
+<!-- Slide 14: クロージング -->
+<div class="slide" style="background:#0f172a">
+  <div class="container" style="padding-bottom:44px">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+      <img src="../../assets/presentation/icon.svg" alt="LedgerLeap" style="width:80px;height:80px;margin-bottom:16px">
+      <h1 style="color:#ffffff;font-size:3.0rem;font-weight:800;margin-bottom:8px">Let's Leap with AI.</h1>
+      <p style="color:#94a3b8;font-size:1.1rem;margin-bottom:28px">現場のデータを、経営の資産に。</p>
+      <p style="color:#64748b;font-size:0.85rem;margin-bottom:20px">資料ダウンロード・お問い合わせはこちら</p>
+      <div class="closing-grid">
+        <div class="closing-card"><svg class="cc-icon" width="28" height="28" aria-hidden="true"><use href="#icon-search"/></svg><p>意味まで理解する検索で「探す時間」をゼロへ</p></div>
+        <div class="closing-card"><svg class="cc-icon" width="28" height="28" aria-hidden="true"><use href="#icon-phone"/></svg><p>現場業務の入力コストを最小限にする自動化</p></div>
+        <div class="closing-card"><svg class="cc-icon" width="28" height="28" aria-hidden="true"><use href="#icon-shield"/></svg><p>承認フロー＋履歴管理で AI が学ぶデータを守る</p></div>
+        <div class="closing-card"><svg class="cc-icon" width="28" height="28" aria-hidden="true"><use href="#icon-sparkles"/></svg><p>外部 AI ツールから台帳データを直接活用</p></div>
+      </div>
+      <p style="color:#64748b;font-size:0.78rem;margin-top:28px">(C) 2026 LedgerLeap</p>
+    </div>
+    <div class="footnote footnote-dark"><span style="color:#64748b">ご清聴ありがとうございました。</span><span class="slide-tag">CLOSING</span></div>
+  </div>
+</div>
+
+<div class="controls">
+  <a href="../../index.html" class="btn-lp" aria-label="製品サイトへ">
+    <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#icon-arrow-left"/></svg>
+    製品サイトへ
+  </a>
+  <span class="controls-divider"></span>
+  <button class="btn-nav" onclick="prevSlide()" aria-label="Previous slide">
+    <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#icon-chevron-left"/></svg>
+  </button>
+  <button class="btn-nav" onclick="nextSlide()" aria-label="Next slide">
+    <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+  </button>
+</div>
+<div class="progress-bar" id="progressBar"></div>
+<div class="slide-counter" id="slideCounter"></div>
+<div class="nav-dots show" id="navDots"></div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length; // 12 → 14
+
+function updateSlide() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+    document.getElementById('progressBar').style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+    document.getElementById('slideCounter').textContent = (currentSlide + 1) + ' / ' + totalSlides;
+    document.querySelectorAll('.nav-dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    localStorage.setItem('presoSlide', currentSlide);
+}
+
+function nextSlide() { if (currentSlide < totalSlides - 1) { currentSlide++; updateSlide(); } }
+function prevSlide() { if (currentSlide > 0) { currentSlide--; updateSlide(); } }
+function gotoSlide(n) { currentSlide = Math.max(0, Math.min(n, totalSlides - 1)); updateSlide(); }
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); prevSlide(); }
+});
+
+// Create nav dots
+const dotsContainer = document.getElementById('navDots');
+for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+    dot.onclick = () => gotoSlide(i);
+    dotsContainer.appendChild(dot);
+}
+
+// Touch/swipe support
+let touchStartX = 0;
+document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; });
+document.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].screenX;
+    if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); }
+});
+
+const savedSlide = parseInt(localStorage.getItem('presoSlide'), 10);
+if (!isNaN(savedSlide) && savedSlide >= 0 && savedSlide < totalSlides) currentSlide = savedSlide;
+updateSlide();
+</script>
+</body>
+</html>

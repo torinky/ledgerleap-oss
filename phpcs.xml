@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<ruleset name="LedgerLeap">
+    <description>LedgerLeap coding standard: PSR-12 base + LedgerLeap custom sniffs.</description>
+
+    <!-- PHP source only; Blade/JS/CSS are handled by other tooling -->
+    <arg name="extensions" value="php"/>
+    <arg name="colors"/>
+
+    <file>app</file>
+    <file>config</file>
+    <file>database</file>
+    <file>routes</file>
+
+    <!-- Test fixtures are deliberately non-conforming (they reproduce the
+         exact violation the check must catch). Exclude them so phpcbf never
+         "fixes" them into passing shapes. -->
+    <exclude-pattern>*/bin/checks/tests/fixtures/*</exclude-pattern>
+
+    <!-- PSR-12 base ruleset -->
+    <rule ref="PSR12"/>
+
+    <!-- LedgerLeap custom sniffs (src/Standards/LedgerLeap) -->
+    <!-- installed_paths is unset, so `ref="LedgerLeap"` cannot resolve as a
+         standard name. PHP_CodeSniffer 4.0.4 does not error on that; it pulls
+         in bundled Generic / Squiz / PEAR sniffs instead, which produced
+         136,117 findings over app/, config/, database/ and routes/ (top: Generic.WhiteSpace.DisallowSpaceIndent
+         at 55k, a tab-indent rule that contradicts both PSR-12 and the Laravel
+         preset Pint enforces). A relative path resolves without touching the
+         global phpcs config (#451). -->
+    <rule ref="./src/Standards/LedgerLeap/ruleset.xml"/>
+
+    <!-- Long lines in existing PHP are a readability preference, not a
+         blocking defect. PSR12 pulls Generic.Files.LineLength back in, so
+         exclude it here (after the PSR12 ref) to keep the run warning-free. -->
+    <rule ref="Generic.Files.LineLength">
+        <severity>0</severity>
+    </rule>
+
+    <!-- Existing code violates PSR12 naming in ways that are intentional or
+         predate this ruleset (Issue #417 §5.7). These are reported as
+         warnings, never as blocking errors, so the CI gate stays green while
+         the LedgerLeap custom sniffs (trap mechanisation) stay authoritative.
+         Revisit when a codebase-wide rename is scheduled. -->
+    <rule ref="Squiz.NamingConventions.ValidFunctionName">
+        <type>warning</type>
+    </rule>
+    <rule ref="Squiz.NamingConventions.ValidVariableName">
+        <type>warning</type>
+    </rule>
+    <rule ref="Squiz.Classes.ValidClassName">
+        <type>warning</type>
+    </rule>
+    <rule ref="PSR1.Classes.ClassDeclaration">
+        <type>warning</type>
+    </rule>
+    <rule ref="PSR1.Methods.CamelCapsMethodName">
+        <type>warning</type>
+    </rule>
+    <rule ref="PSR12.Properties.ConstantVisibility">
+        <type>warning</type>
+    </rule>
+    <rule ref="Squiz.Scope.MethodScope">
+        <type>warning</type>
+    </rule>
+    <rule ref="Squiz.Functions.GlobalFunction">
+        <type>warning</type>
+    </rule>
+    <rule ref="Generic.NamingConventions.UpperCaseConstantName">
+        <type>warning</type>
+    </rule>
+    <rule ref="Generic.Files.OneClassPerFile">
+        <type>warning</type>
+    </rule>
+    <rule ref="Squiz.Classes.ClassFileName">
+        <type>warning</type>
+    </rule>
+    <rule ref="PSR1.Files.SideEffects">
+        <type>warning</type>
+    </rule>
+    <rule ref="Generic.Commenting.Todo">
+        <type>warning</type>
+    </rule>
+    <rule ref="Squiz.Strings.DoubleQuoteUsage">
+        <type>warning</type>
+    </rule>
+    <rule ref="Generic.Files.LineEndings">
+        <type>warning</type>
+    </rule>
+
+    <!-- Doc-comment style sniffs fire thousands of warnings on the existing
+         codebase (missing @return, parameter comment punctuation). They are
+         style debt, not traps: suppress them so the LedgerLeap custom sniffs
+         (the actual trap mechanisation) stand out in the report. -->
+    <rule ref="Squiz.Commenting.FunctionComment">
+        <severity>0</severity>
+    </rule>
+    <rule ref="Squiz.Commenting.ClassComment">
+        <severity>0</severity>
+    </rule>
+    <rule ref="Squiz.Commenting.VariableComment">
+        <severity>0</severity>
+    </rule>
+    <rule ref="Generic.Commenting.DocComment">
+        <severity>0</severity>
+    </rule>
+</ruleset>

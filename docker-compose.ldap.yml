@@ -1,0 +1,22 @@
+services:
+  openldap:
+    image: rroemhild/test-openldap
+    networks:
+      - sail
+    ports:
+      - '${FORWARD_LDAP_PORT:-389}:10389'
+    environment:
+      LDAP_ROOTPASS: secret
+      LDAP_ORGANISATION: LedgerLeap
+      LDAP_DOMAIN: local.com
+      LDAP_BASEDN: dc=local,dc=com
+    healthcheck:
+      test: ["CMD", "ldapsearch", "-x", "-H", "ldap://localhost:10389", "-b", "", "-s", "base", "(objectclass=*)", "namingContexts"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+networks:
+  sail:
+    driver: bridge

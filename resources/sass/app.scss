@@ -1,0 +1,179 @@
+@use "../css/loading-unification.css";
+
+@use "../css/daisyUI_custom.css" as *;
+
+// Tailwind CSS v4。Sass はこの素の CSS の @import を出力の先頭へ移す。
+// source(none) で自動の読み取りを止め、画面の部品があるフォルダーだけを名指しする。
+// 自動のままだと作業メモや試験まで 5,000 件を超えるファイルを読み、1 つずつ Vite の監視へ
+// 登録する段で Sail のビルドが 7 分を超えた（2026-11-21）。名指しすると約 1,000 件になる。
+@import "tailwindcss" source(none);
+@source "../../app";
+@source "../../resources";
+@source "../../lang";
+@source "../../config";
+@source "../../routes";
+@source "../../packages";
+
+// daisyUI v5用のプラグイン読み込み
+@plugin "daisyui" {
+    themes: #{$daisyui-light} --default, #{$daisyui-dark} --prefersdark;
+}
+
+// tree.css は daisyUI の後に配置してオーバーライドが確実に適用されるようにする
+// @use は先頭にしか書けないため @import を使用（純粋CSS読み込みとして扱う）
+@import "../css/tree.css";
+
+// @tailwindcss/typography プラグインの有効化
+@plugin "@tailwindcss/typography";
+
+@source "../../vendor/robsontenorio/mary/src/View/Components/**/*.php";
+
+// FilePondのインポートが必要な場合はコメント解除
+// @import 'filepond/dist/filepond.min.css';
+
+// 日本語の書体（#534、案 A: システムフォントの順序つき指定）。
+// 西欧文字と数字は OS の UI 書体（Segoe UI、San Francisco）、日本語は OS ごとの日本語書体で描く。
+// 日本語書体を並べないと、Linux などで中国語用の書体（WenQuanYi など）が選ばれやすい。
+// 並びの理由: Hiragino Sans は macOS と iOS、Yu Gothic UI と Meiryo UI は Windows、
+// Noto Sans JP と Noto Sans CJK JP は Linux と Android と ChromeOS。
+// Web フォントは配信しない（オフラインの環境でも同じ指定で動く）。tailwind.config.js の fontFamily は @config が無く効かない。
+@theme {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo UI",
+        "Noto Sans JP", "Noto Sans CJK JP", sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas,
+        "BIZ UDGothic", "MS Gothic", "Noto Sans Mono CJK JP", monospace;
+}
+
+.icon-input {
+    // アイコンの書体を先頭に置き、残りは本文と同じ指定にする（総称名 sans-serif は引用符で囲まない）。
+    font-family: "Font Awesome 7 Free", var(--font-sans);
+    font-weight: 400;
+}
+
+// プレースホルダーのスタイル修正: input.icon-input に対して適用
+input.icon-input::placeholder {
+    font-family: "Font Awesome 7 Free", var(--font-sans);
+    font-weight: 900 !important;
+}
+
+textarea {
+    field-sizing: content;
+}
+
+// トースト通知を最前面に表示
+.toast {
+    z-index: 10000 !important;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@keyframes admin-announcement-banner-gradient-pan {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.admin-announcement-banner-gradient {
+    background-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        color-mix(in srgb, var(--admin-announcement-banner-glow) 8%, transparent) 18%,
+        color-mix(in srgb, var(--admin-announcement-banner-glow) 34%, transparent) 36%,
+        color-mix(in srgb, var(--admin-announcement-banner-glow) 14%, transparent) 52%,
+        transparent 72%
+    );
+    background-repeat: no-repeat;
+    background-size: 260% 100%;
+    animation: admin-announcement-banner-gradient-pan 8s linear infinite;
+    will-change: background-position;
+    filter: saturate(1.05);
+}
+
+// タイトルスタイルの修正
+.ttl_3d5 {
+    border: 3px solid var(--color-info);
+    //background-color: var(--color-base-100);
+    padding: 0.5em 1em;
+    position: relative;
+}
+
+.ttl_3d5::before {
+    content: "";
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(var(--color-info) 8%, transparent 16%),
+        radial-gradient(var(--color-info), 8%, transparent 16%);
+    background-position:
+        0 0,
+        7px 7px;
+    background-size: 12px 12px;
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    z-index: -1;
+}
+
+.ttl_3d5.warn {
+    border-color: var(--color-warning);
+    //background-color: var(--color-base-100);
+}
+
+.ttl_3d5.warn::before {
+    background-image:
+        radial-gradient(var(--color-warning) 8%, transparent 16%),
+        radial-gradient(var(--color-warning), 8%, transparent 16%);
+}
+
+.ttl_3d5.error {
+    //border-color: var(--color-error);
+    //background-color: var(--color-base-300);
+}
+
+.ttl_3d5.error::before {
+    background-image:
+        radial-gradient(var(--color-error) 8%, transparent 16%),
+        radial-gradient(var(--color-error) 8%, transparent 16%);
+}
+
+// EasyMDEスタイル
+.EasyMDEContainer {
+    h1 {
+        @apply text-4xl font-bold mb-5;
+    }
+
+    h2 {
+        @apply text-2xl font-bold mb-3;
+    }
+
+    h3 {
+        @apply text-lg font-bold mb-3;
+    }
+}
+
+.mary-table-pagination span[aria-current="page"] > span {
+    @apply bg-primary text-base-100;
+}
+
+.mary-table-pagination button {
+    @apply cursor-pointer;
+}
+
+/* Markdown の塊（expandable-textarea-content）の上下の余白を落とす。
+   詳細画面とセルでは .prose の既定の段落余白が塊の最初と最後に残り、余計な空きに見える（追加指示）。 */
+.prose .expandable-textarea-content > :first-child {
+    margin-top: 0;
+}
+
+.prose .expandable-textarea-content > :last-child {
+    margin-bottom: 0;
+}

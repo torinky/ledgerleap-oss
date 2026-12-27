@@ -1,0 +1,84 @@
+services:
+  embedding:
+    build:
+      args:
+        TORCH_INDEX_URL: ""
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  vlm-marker:
+    build:
+      args:
+        TORCH_INDEX_URL: ""
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  vlm-mineru:
+    build:
+      args:
+        TORCH_INDEX_URL: ""
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  # GPU専用の新規サービス（docker-compose.yml側に土台が無いため完全新規定義）。
+  # このファイルは PADDLEOCR_DEVICE=gpu の時だけ COMPOSE_FILE に含まれる
+  # (bin/setup.sh) ため、非GPUホストではこのサービス自体が存在せずビルドも
+  # 起動もされない。Issue #431。
+  vlm-paddleocr-vl:
+    build:
+      context: ./docker/paddleocr-vl
+      dockerfile: Dockerfile
+      args:
+        # GPU世代別ビルド分岐 (Issue #432)。bin/setup.sh が compute capability
+        # を検出して .env に書き込む。Blackwell (sm_120) 検出時のみ非空になり、
+        # ベースイメージ同梱の GPU 版 PaddlePaddle を Blackwell 対応版へ
+        # 上書きインストールする。空のままなら従来どおり(挙動変化なし)。
+        PADDLE_GPU_PIP_INDEX: ${VLM_PADDLEOCR_VL_GPU_PIP_INDEX:-}
+        PADDLE_GPU_PIP_PACKAGE: ${VLM_PADDLEOCR_VL_GPU_PIP_PACKAGE:-}
+    ports:
+      - "${VLM_PADDLEOCR_VL_PORT:-8003}:8000"
+    volumes:
+      - ./storage/vlm-cache/paddleocr:/root/.paddleocr
+      - ./storage/vlm-cache/paddlex:/root/.paddlex
+      - ./storage/vlm-cache/huggingface:/root/.cache/huggingface
+      - .:/var/www/html
+    environment:
+      - PYTHONUNBUFFERED=1
+      - VLM_MODEL=paddleocr-vl
+      - PADDLEOCR_DEVICE=gpu
+      - NVIDIA_VISIBLE_DEVICES=${NVIDIA_VISIBLE_DEVICES:-all}
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 12G
+        reservations:
+          cpus: '2'
+          memory: 8G
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    networks:
+      - sail

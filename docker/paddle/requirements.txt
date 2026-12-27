@@ -1,0 +1,15 @@
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.31
+
+# PaddleOCR (PP-OCR + PaddleOCRVL doc-parser pipeline)
+# paddlepaddle CPU版は Dockerfile で別途インストール済み
+# [doc-parser] extras: PaddleOCRVL に必要な追加依存（layout detection, table 等）
+paddleocr[doc-parser]>=3.6.0
+
+# Image/PDF processing
+# 1.19.0 は Python 3.11 用の wheel が無い
+PyMuPDF==1.21.1
+opencv-python-headless
+# 13 系は Python 3.11 以上が要る（Dockerfile の土台と組で変える）
+Pillow==13.0.0

@@ -1,0 +1,37 @@
+# Docker Compose configuration for ARM64 architecture
+# This file is automatically loaded by setup.sh on ARM64 systems
+
+services:
+  mysql:
+    platform: linux/amd64
+  
+  meilisearch:
+    platform: linux/arm64
+
+  redis:
+    platform: linux/arm64
+
+  tika:
+    platform: linux/arm64
+
+  embedding:
+    platform: linux/arm64
+
+  # vlm-paddleocr: PaddlePaddle CPU 版は ARM64 Linux に対応していないため起動しない
+  #   代替: Apple Silicon では MLX-VLM (Metal GPU) を Mac ホスト上で直接実行
+  #   設定: .env の VLM_URL=http://host.docker.internal:8000
+  #   起動: ./scripts/start-vlm-mlx.sh
+  #   参照: Issue #272 Sprint 1
+  vlm-paddleocr:
+    profiles: ["never"]
+
+  # vlm ホスト名を Mac ホストに解決させ、MLX-VLM サーバーへ到達できるようにする
+  laravel:
+    extra_hosts:
+      - 'vlm:host-gateway'
+
+  vlm-marker:
+    platform: linux/arm64
+
+  vlm-mineru:
+    platform: linux/arm64

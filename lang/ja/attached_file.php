@@ -1,0 +1,51 @@
+<?php
+
+return [
+    'hang_monitor' => [
+        'title' => '処理が止まっている添付ファイル',
+        'category' => [
+            'all' => 'すべて',
+            'stuck_processing' => '処理中停滞',
+            'failed_unrecovered' => '失敗放置',
+            'status_inconsistency' => '表記不整合',
+        ],
+        'column' => [
+            'id' => 'ID',
+            'tenant' => 'スペース',
+            'ledger' => '台帳',
+            'filename' => 'ファイル名',
+            'status' => 'ステータス',
+            'category' => 'カテゴリー',
+            'stalled_for' => '停滞時間',
+            'retry_count' => '再試行',
+            'last_retried_at' => '最終再試行',
+        ],
+        'filter' => [
+            'tenant' => 'スペース',
+            'at_limit' => '上限到達のみ',
+            'at_limit_true' => '上限到達',
+            'at_limit_false' => '上限未満',
+        ],
+        'action' => [
+            'open_ledger' => '台帳を開く',
+            'retry' => '再処理',
+            'retry_confirm' => '抽出処理を最初からやり直します。既存の抽出結果は上書きされます。',
+            'retry_confirm_title' => '再処理しますか',
+            'bulk_retry' => 'まとめて再処理',
+            'bulk_retry_confirm' => '選択したファイルの抽出処理を最初からやり直します。',
+            'submit' => '実行する',
+            'cancel' => 'キャンセル',
+        ],
+        'retried_title' => '再処理を開始しました',
+        'retried_body' => '処理の完了を待ってください。',
+        'retried_failed_title' => '再処理を開始できませんでした',
+        'retried_failed_body' => '対象のファイルが見つからないため、再処理は行われませんでした。',
+        'retried_skipped_body' => ':skipped件は対象のファイルが見つからなかったためスキップしました。',
+        'bulk_retry_limit_title' => '選択件数が上限を超えています',
+        'bulk_retry_limit_body' => ':selected件を選択しました。1 回に再処理できるのは :max件までです。',
+        'empty_title' => 'ハング中の添付ファイルはありません',
+        'empty_description' => '最終進捗から :minutes 分を超えて停滞しているファイルが対象です。',
+        'empty_status_inconsistency' => '表記不整合もこの画面から再処理できます。CLI の --fix も利用できます。',
+        'threshold_notice' => '最終進捗から :minutes 分を超えたファイルを表示しています。',
+    ],
+];

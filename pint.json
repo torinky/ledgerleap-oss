@@ -1,0 +1,6 @@
+{
+    "preset": "laravel",
+    "exclude": [
+        "bin/checks/tests/fixtures"
+    ]
+}

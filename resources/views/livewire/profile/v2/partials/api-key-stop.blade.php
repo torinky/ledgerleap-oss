@@ -1,0 +1,2 @@
+{{-- 一覧の「止める」（#672）。表とカードが使う。使えないキーには出さない。 --}}
+@unless ($key->isInactive())<button type="button" class="btn btn-soft btn-error btn-sm ll-tap-secondary whitespace-nowrap" @click="stopping = @js($row($key))" aria-label="{{ __('api_key.stop_label', ['name' => $key->name, 'date' => $key->created_at?->format('Y-m-d')]) }}" data-m="API キー: 止める"><x-mary-icon name="o-no-symbol" class="h-4 w-4 shrink-0" />{{ __('api_key.stop') }}</button>@endunless

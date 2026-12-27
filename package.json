@@ -1,0 +1,51 @@
+{
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24",
+    "npm": ">=11"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/forms": "^0",
+    "@tailwindcss/postcss": "^4",
+    "@tailwindcss/typography": "^0",
+    "@tailwindcss/vite": "^4",
+    "autoprefixer": "^10",
+    "eslint": "^10.10.0",
+    "globals": "^17.12.0",
+    "laravel-vite-plugin": "^3",
+    "playwright": "^1.65.0",
+    "postcss": "^8",
+    "postcss-nesting": "^14",
+    "sass": "^1",
+    "tailwindcss": "^4",
+    "textlint": "^15.8.0",
+    "textlint-rule-preset-ja-technical-writing": "^12.0.2",
+    "textlint-rule-prh": "^6.1.0",
+    "vite": "^8",
+    "vitest": "^4.1.10"
+  },
+  "dependencies": {
+    "@alpinejs/intersect": "^3",
+    "@egjs/grid": "^1.18.0",
+    "@fortawesome/fontawesome-free": "^7",
+    "@wotz/livewire-sortablejs": "^1",
+    "alpinejs": "^3",
+    "axios": "^1",
+    "daisyui": "^5",
+    "easymde": "^2",
+    "filepond": "^4",
+    "filepond-plugin-file-poster": "^2",
+    "filepond-plugin-file-validate-size": "^2",
+    "filepond-plugin-file-validate-type": "^1",
+    "filepond-plugin-image-preview": "^4",
+    "flatpickr": "^4"
+  }
+}

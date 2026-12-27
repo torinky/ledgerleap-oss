@@ -1,0 +1,373 @@
+services:
+  laravel:
+    build:
+      context: ./vendor/laravel/sail/runtimes/8.4
+      dockerfile: Dockerfile
+      args:
+        WWWGROUP: '${WWWGROUP}'
+    image: sail-8.4/app
+    ports:
+      - '${APP_PORT:-80}:80'
+      - '${VITE_PORT:-5173}:${VITE_PORT:-5173}'
+    environment:
+      WWWUSER: '${WWWUSER}'
+      LARAVEL_SAIL: 1
+      XDEBUG_MODE: '${SAIL_XDEBUG_MODE:-off}'
+      XDEBUG_CONFIG: '${SAIL_XDEBUG_CONFIG:-client_host=host.docker.internal}'
+      IGNITION_LOCAL_SITES_PATH: '${PWD}'
+      # コンテナ内の git に索引更新の錠を取らせない。コンテナ停止や再作成で
+      # git が殺されると 0 バイトの .git/index.lock が残り、ホストの git が止まる。
+      GIT_OPTIONAL_LOCKS: '0'
+    volumes:
+      - '.:/var/www/html'
+      # node_modules はホストと共用しない。native binding (rolldown / tailwind-oxide /
+      # lightningcss) が platform ごとに違うため、共用すると最後に install した側が勝つ。
+      # 各環境が自分の npm ci を持つ。エアギャップ時は搬入 tar から seed する。
+      - 'sail-node-modules:/var/www/html/node_modules'
+    networks:
+      - sail
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      tika:
+        condition: service_started
+  queue:
+    build:
+      context: ./docker/app
+      dockerfile: DockerfileQueue
+      # queue は laravel が建てる sail-8.4/app を名前付きコンテキストとして受け取る。
+      # additional_contexts の service: 参照は depends_on 無しで解決されるため、
+      # 起動順序を変える depends_on は足さない（#461 計画書 §2.4, §3.7）。
+      additional_contexts:
+        app: service:laravel
+      args:
+        WWWGROUP: '${WWWGROUP}'
+        DOCKER_GROUP_ID: '${DOCKER_GROUP_ID:-0}'
+    image: sail-8.4/app-queue
+    # Phase5: Use supervisor to manage multiple queue workers
+    command: ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
+    environment:
+      WWWUSER: '${WWWUSER}'
+      WWWGROUP: '${WWWGROUP}'
+      DOCKER_GROUP_ID: "${DOCKER_GROUP_ID:-0}"
+      # コンテナ名はプロジェクト名（既定ではフォルダー名）で変わる
+      OCRMYPDF_CONTAINER: '${COMPOSE_PROJECT_NAME:-ledgerleap}-ocrmypdf-1'
+      LARAVEL_SAIL: 1
+      XDEBUG_MODE: '${SAIL_XDEBUG_MODE:-off}'
+      XDEBUG_CONFIG: '${SAIL_XDEBUG_CONFIG:-client_host=host.docker.internal}'
+      IGNITION_LOCAL_SITES_PATH: '${PWD}'
+      LOG_CHANNEL: 'queue'
+      GIT_OPTIONAL_LOCKS: '0'
+    group_add:
+      - '${DOCKER_GROUP_ID:-0}'
+    volumes:
+      - '.:/var/www/html'
+      - '/var/run/docker.sock:/var/run/docker.sock'
+    networks:
+      - sail
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      tika:
+        condition: service_started
+      embedding:
+        condition: service_healthy
+    healthcheck:
+      # つながらないときと、動いていないワーカーがあるときに、0 以外で終わる。
+      test: ["CMD", "supervisorctl", "-c", "/etc/supervisor/conf.d/supervisord.conf", "status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: on-failure
+
+  # --- scheduler サービス ---
+  scheduler:
+    build:
+      context: ./vendor/laravel/sail/runtimes/8.4
+      dockerfile: Dockerfile
+      args:
+        WWWGROUP: '${WWWGROUP}'
+    image: sail-8.4/app
+    volumes:
+      - .:/var/www/html
+    command: /bin/sh -c "php /var/www/html/artisan schedule:work --no-interaction >> /var/www/html/storage/logs/scheduler.log 2>&1"
+    environment:
+      WWWUSER: '${WWWUSER}'
+      LARAVEL_SAIL: 1
+      XDEBUG_MODE: '${SAIL_XDEBUG_MODE:-off}'
+      XDEBUG_CONFIG: '${SAIL_XDEBUG_CONFIG:-client_host=host.docker.internal}'
+      IGNITION_LOCAL_SITES_PATH: '${PWD}'
+      LOG_CHANNEL: 'scheduler'
+      GIT_OPTIONAL_LOCKS: '0'
+    networks:
+      - sail
+    depends_on:
+      mysql:
+#        condition: service_started
+        condition: service_healthy
+      redis:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "schedule:work"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: always
+
+    # --- 追加: 定期的な再起動のためのヘルスチェックと連動 (例: 12時間ごと) ---
+    # ヘルスチェックは単純なプロセス存在確認などでも良いが、ここでは restart をシンプルに使う
+    # deploy: # deploy キーは swarm mode 用なので、ここでは使えない
+    #   restart_policy:
+    #     condition: on-failure # or any
+    #     delay: 5s
+    #     max_attempts: 3
+    #     window: 120s
+    # 上記の代わりに docker-compose の機能ではないが、ホストの cron などで
+    # ./vendor/bin/sail restart scheduler を定期実行する方法がある。
+    # または、簡易的にコンテナ自身のヘルスチェックで再起動を促す (ややハック的)
+    # healthcheck:
+    #   test: ["CMD", "pgrep", "-f", "schedule:work"] # プロセスが存在するかチェック
+    #   interval: 12h # 12時間ごとにチェック
+    #   timeout: 10s
+    #   retries: 3
+    #   start_period: 1m # 起動後1分待つ
+    # restart: unless-stopped # ヘルスチェック失敗時などに再起動 (always でも良い)
+    # --- ここまで追加 ---
+
+
+  mysql:
+    image: 'groonga/mroonga:mysql-8.4-latest'
+    ports:
+      - '${FORWARD_DB_PORT:-3306}:3306'
+    environment:
+      MYSQL_ROOT_PASSWORD: '${DB_PASSWORD}'
+      MYSQL_ROOT_HOST: '%'
+      MYSQL_DATABASE: '${DB_DATABASE}'
+      MYSQL_USER: '${DB_USERNAME}'
+      MYSQL_PASSWORD: '${DB_PASSWORD}'
+      MYSQL_ALLOW_EMPTY_PASSWORD: 1
+    volumes:
+      - 'sail-mysql:/var/lib/mysql'
+      - './vendor/laravel/sail/database/mysql/create-testing-database.sh:/docker-entrypoint-initdb.d/10-create-testing-database.sh'
+      - './docker/mysql/init:/docker-entrypoint-initdb.d'
+      - './docker/mroonga/my.cnf/mroonga.cnf:/etc/mysql/conf.d/mroonga.cnf'
+    networks:
+      - sail
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-p${DB_PASSWORD}" ]
+      retries: 3
+      timeout: 5s
+
+  redis:
+    image: 'redis:alpine'
+    ports:
+      - '${FORWARD_REDIS_PORT:-6379}:6379'
+    volumes:
+      - 'sail-redis:/data'
+    networks:
+      - sail
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      retries: 3
+      timeout: 5s
+
+  tika:
+    image: apache/tika:latest
+    ports:
+      - '${FORWARD_TIKA_PORT:-9998}:9998'
+    #        command: -c /tika-config.xml
+    #        command: [ '-Xmx4g', '-c', '/tika-config.xml' ]  # メモリ割当最適化
+    restart: on-failure
+    networks:
+      - sail
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/9998'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 45s
+
+  ocrmypdf:
+    build:
+      context: ./docker/ocrmypdf
+      dockerfile: Dockerfile
+    volumes:
+      - .:/var/www/html
+    working_dir: /var/www/html
+    entrypoint: []
+    command: tail -f /dev/null
+    networks:
+      - sail
+    healthcheck:
+      test: ["CMD", "ocrmypdf", "--version"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  embedding:
+    build:
+      context: ./docker/embedding
+      dockerfile: Dockerfile
+    volumes:
+      - ./storage/app/embedding:/app/models
+    environment:
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-cl-nagoya/ruri-v3-310m}
+      - USE_ONNX=${EMBEDDING_USE_ONNX:-false}
+      - CPU_THREADS=${EMBEDDING_CPU_THREADS:-4}
+      - EMBEDDING_BATCH_SIZE=${RAG_BATCH_SIZE:-1}
+      - RAG_NUM_THREADS=${RAG_NUM_THREADS:-0}
+      - RAG_NUM_INTEROP_THREADS=${RAG_NUM_INTEROP_THREADS:-0}
+      - RAG_CONVERT_TO_NUMPY=${RAG_CONVERT_TO_NUMPY:-true}
+      - RAG_DEVICE=${RAG_DEVICE:-cpu}
+      # EMBEDDING_OFFLINE の制御:
+      #   未設定(デフォルト) → 自動検出: キャッシュあり=オフライン / なし=HFからダウンロード
+      #   EMBEDDING_OFFLINE=0 → 強制オンライン（モデル更新時など）
+      #   EMBEDDING_OFFLINE=1 → 強制オフライン（キャッシュ必須）
+      # 初回構築時はキャッシュが存在しないため自動的にHF Hubへ接続してダウンロードします。
+      # 以降の起動ではキャッシュを検出して外部接続なしで起動します。
+      # - EMBEDDING_OFFLINE=${EMBEDDING_OFFLINE}
+    networks:
+      - sail
+    command: ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000", "--timeout-keep-alive", "300"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 300s
+    deploy:
+      resources:
+        limits:
+          cpus: '4.0'
+          memory: 8G
+        reservations:
+          cpus: '2.0'
+          memory: 2G
+
+  vlm-paddleocr:
+    build:
+      context: ./docker/paddle
+      dockerfile: Dockerfile
+    # docker/paddle は CPU 版 PaddlePaddle のみをビルドする (CUDA 非同梱)。
+    # GPU 側は docker-compose.gpu.yml の vlm-paddleocr-vl が専任するため、
+    # ここは共有の PADDLEOCR_DEVICE/VLM_RUNTIME を継承せず常に CPU 固定にする
+    # — さもないと GPU 検出時に .env の PADDLEOCR_DEVICE=gpu がそのままここに
+    # 漏れ込み、CPU専用ビルドが device=gpu を拒否して unhealthy になる
+    # (Issue #431 の直接原因)。同じ理由で内部エンジン選択も VLM_MODEL ではなく
+    # 専用の VLM_PADDLEOCR_MODEL を読む — VLM_MODEL はアプリのルーティング先
+    # (paddleocr-vl = GPUサービス宛) を表す共有変数であり、GPU選択時にそのまま
+    # このCPU専用コンテナへ渡ると "paddleocr-vl requires CUDA" で起動拒否される。
+    ports:
+      - "${VLM_PADDLEOCR_PORT:-8002}:8000"
+    volumes:
+      - ./storage/vlm-cache/paddleocr:/root/.paddleocr
+      - ./storage/vlm-cache/paddlex:/root/.paddlex
+      - .:/var/www/html
+    environment:
+      - PYTHONUNBUFFERED=1
+      - VLM_MODEL=${VLM_PADDLEOCR_MODEL:-paddleocr}
+      - VL_MODEL_ID=${VL_MODEL_ID:-PaddlePaddle/PaddleOCR-VL-1.6}
+      - PADDLEOCR_DEVICE=cpu
+      - VLM_OFFLINE=${VLM_OFFLINE:-auto}
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 12G
+        reservations:
+          cpus: '2'
+          memory: 8G
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    networks:
+      sail:
+        aliases:
+          - vlm
+
+  vlm-marker:
+    build:
+      context: ./docker/marker
+      dockerfile: Dockerfile
+    volumes:
+      - .:/var/www/html
+    environment:
+      - PYTHONUNBUFFERED=1
+      - VLM_MODEL=marker
+      - MARKER_BATCH_SIZE=${MARKER_BATCH_SIZE:-4}
+      - VLM_OFFLINE=${VLM_OFFLINE:-auto}
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 12G
+        reservations:
+          cpus: '2'
+          memory: 6G
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; r = urllib.request.urlopen('http://localhost:8000/health'); assert r.status == 200; assert b'healthy' in r.read()\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    networks:
+      - sail
+
+  vlm-mineru:
+    build:
+      context: ./docker/mineru
+      dockerfile: Dockerfile
+    volumes:
+      - .:/var/www/html
+    environment:
+      - PYTHONUNBUFFERED=1
+      - VLM_MODEL=mineru
+      - VLM_OFFLINE=${VLM_OFFLINE:-auto}
+      - OMP_NUM_THREADS=${OMP_NUM_THREADS:-4}
+      - MKL_NUM_THREADS=${MKL_NUM_THREADS:-4}
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 16G
+        reservations:
+          cpus: '2'
+          memory: 8G
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 180s
+    networks:
+      - sail
+
+networks:
+  sail:
+    driver: bridge
+volumes:
+  sail-mysql:
+    driver: local
+  sail-redis:
+    driver: local
+  sail-node-modules:
+    driver: local

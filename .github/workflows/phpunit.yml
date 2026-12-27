@@ -1,0 +1,459 @@
+name: Laravel CI (PHPUnit / Pest / Vitest)
+
+on:
+  push:
+    branches:
+      - 'main'
+      - 'develop'
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+  pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GITHUB_ACTIONS: true
+  DB_USERNAME: sail
+  DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+  DB_HOST: 127.0.0.1
+  DB_PORT: 3306
+  # LedgerImport が Redis に行番号と集計を置く。runner 上では service は localhost で届く
+  REDIS_HOST: 127.0.0.1
+  DB_DATABASE: ledgerleap_test
+  MAIL_FROM_ADDRESS: info@example.com
+
+# ───────────────────────────────────────────────
+# 共通セットアップは .github/actions/laravel-test-setup/action.yml に集約
+# 各ジョブは uses: ./.github/actions/laravel-test-setup で呼び出す（Sprint 3）
+# ───────────────────────────────────────────────
+jobs:
+
+  # ── ⓪ JS 単体テスト（vitest・DB も外部サービスも不要・数十秒） ──────────────
+  # PHP のジョブと並列で走る。laravel-test-setup は PHP/Composer/DB/マイグレーションまで
+  # 用意するため、JS だけを見るこのジョブには重すぎる。setup-node の組み込みキャッシュを使う。
+  js-unit:
+    name: JS Lint & Unit Tests (eslint + vitest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          # .github/actions/laravel-test-setup/action.yml と同じ版に揃える。
+          # 片方だけ上げると CI とローカルで実行系が分かれる。
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Frontend Dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        # 規則は eslint.config.js（flat config）。PhpStorm も同じファイルを読むため
+        # IDE と CI で判定が分かれない。対象は ignores を除いた全 JS。
+        run: npm run lint
+
+      - name: Run JS Unit Tests
+        # 設定は vite.config.js の test キー（vitest 公式の推奨形）。
+        # 対象は tests/js/**/*.test.js のみ。
+        run: npm run test
+
+  # ── ⓪' 翻訳キーの静的検査（DB も外部サービスも不要・1 分未満） ───────────────
+  # app/ と resources/ が参照する翻訳キーが lang/ に実在するかを見る。
+  # laravel-test-setup は DB・マイグレーション・テナント作成まで用意するため
+  # ここには重すぎる。artisan の boot だけあれば足りるので独立させる。
+  translation-lint:
+    name: Translation Lint (missing keys)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          # .github/actions/laravel-test-setup/action.yml と同じ版に揃える。
+          php-version: '8.4'
+          extensions: dom, curl, libxml, mbstring, zip, pcntl, bcmath, intl
+          tools: composer:v2
+
+      - name: Cache Vendor
+        id: cache-vendor
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: Install Composer dependencies
+        if: steps.cache-vendor.outputs.cache-hit != 'true'
+        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+
+      - name: Prepare .env
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Run translation:missing
+        # 既知の未定義キーは bin/checks/baseline/translation-missing.json に
+        # 記録されており落ちない。返済先は同ディレクトリの README.md。
+        # 新しく増えたものだけが失敗する。
+        run: php artisan translation:missing
+
+  # コード整形が Pint の Laravel プリセットに揃っているかを見る。
+  #
+  # これまで Pint は「変更したファイルだけ」に当てる運用で、全体を検査する
+  # 経路がどこにも無かった。触られなかったファイルはプリセットから離れたまま
+  # 残り続け、2026-08-21 時点で 284 ファイルがずれていた。誰かが一度だけ全体へ
+  # 当てると、その積年のずれが一括で差分に出る（#419 セッションで実際に発生）。
+  #
+  # `--test` は書き換えず、ずれているファイルを報告して終了コードで落とす。
+  # 直すのは `./vendor/bin/sail pint`（引数なしで全体、ファイル名を渡せばその分だけ）。
+  #
+  # DB もマイグレーションも要らないので laravel-test-setup は使わず、
+  # translation-lint と同じ軽量構成にしている。
+  pint:
+    name: Pint (format check)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          # .github/actions/laravel-test-setup/action.yml と同じ版に揃える。
+          php-version: '8.4'
+          extensions: dom, curl, libxml, mbstring, zip, pcntl, bcmath, intl
+          tools: composer:v2
+
+      - name: Cache Vendor
+        id: cache-vendor
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: Install Composer dependencies
+        if: steps.cache-vendor.outputs.cache-hit != 'true'
+        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+
+      - name: Run Pint
+        # 除外は pint.json が持つ。`bin/checks/tests/fixtures` は check スクリプトの
+        # 判定対象そのものであり、整形すると検出パターンが変わって
+        # no-missing-filament-label のテストが落ちる（2026-08-21 に実際に発生）。
+        run: ./vendor/bin/pint --test
+
+      # phpcs LedgerLeap.Meaning sniffs — 意味の罠（Cache::has(UniqueLock)、
+      # 直接 dispatch('mary-toast')）に対する唯一の自動的な関門。#417 §5.7 で
+      # bin/checks スクリプトから sniff へ移した際、移行先がどのワークフローにも
+      # 繋がらないまま残っていた。
+      #
+      # カスタム標準のみに絞る。phpcs.xml 全体（PSR12 込み 208 sniff）は app/ で
+      # 68 秒かかるうえ、整形は Pint が持つ責務であって二重に持たせない。
+      # LedgerLeap 標準だけなら同じ範囲で 4.2 秒（2026-09-03 実測）。
+      #
+      # 標準は ruleset ディレクトリを直接指す。installed_paths は未設定で
+      # --standard=LedgerLeap は解決できない（内部の検査 と同じ理由）。
+      #
+      # このジョブに相乗りするのは composer install 済みだからで、専用ジョブを
+      # 足すと 4 秒の検査のために依存解決を丸ごともう一度払うことになる。
+      - name: Run phpcs (LedgerLeap semantic sniffs)
+        run: |
+          php -d memory_limit=512M ./vendor/bin/phpcs -d memory_limit=512M \
+            --standard=src/Standards/LedgerLeap app
+
+      # MCP と REST の口ごとに、権限判定の印があるかを見る（#481）。
+      # 口を足す変更は app/ と routes/ だけに触れ、doc-health-check.yml を起動しない。
+      # そのため、アプリの変更で必ず走るこのジョブに置く。bash だけで 1 秒かからない。
+      - name: Run entry-point permission guard
+        run: bash bin/checks/entry-point-permission-guard.sh
+
+  # ── ⓪'' 静的解析（PHPStan / Larastan・DB も外部サービスも不要・20 秒）────────
+  #
+  # ベースライン phpstan-baseline.neon に載っていない指摘だけで落ちる。
+  # 既存の指摘は債務として記録済みで、その増減は doc-health-check.yml の
+  # baseline-growth.sh が別途見張る（#452）。
+  #
+  # このジョブで --generate-baseline を実行してはならない。実行すると新しい
+  # 指摘がその場でベースラインへ吸収され、本ジョブが何も落とさなくなる。
+  # 再生成は手元での意図的な操作に限る。
+  #
+  # 専用ジョブにしているのは、解析結果キャッシュを composer の vendor とは
+  # 別の鍵で持ち越すためである。tmpDir は phpstan.neon で .phpstan-cache に
+  # 固定してあり、キャッシュが効くと 20 秒が数秒になる。
+  static-analysis:
+    name: Static Analysis (PHPStan / Larastan)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          # .github/actions/laravel-test-setup/action.yml と同じ版に揃える。
+          php-version: '8.4'
+          extensions: dom, curl, libxml, mbstring, zip, pcntl, bcmath, intl
+          tools: composer:v2
+
+      - name: Cache Vendor
+        id: cache-vendor
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: Install Composer dependencies
+        if: steps.cache-vendor.outputs.cache-hit != 'true'
+        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+
+      - name: Prepare .env
+        # Larastan は解析中に Laravel のコンテナを起動する。他の PHP 単独ジョブ
+        # （translation-lint / pint）と同じ最小構成で足りる。
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Cache PHPStan result cache
+        uses: actions/cache@v4
+        with:
+          path: .phpstan-cache
+          # key に run_id を含めるのは、actions/cache が「鍵が完全一致したら
+          # 保存しない」仕様のためである。設定のハッシュだけを鍵にすると、
+          # 最初の 1 回で保存されたキャッシュがその鍵の間ずっと更新されず、
+          # 以後に変わったファイルは毎回フル解析に戻る。
+          # 毎回新しい鍵で保存し、restore-keys で直近のものを引き継ぐ。
+          # 設定・ベースライン・依存が動いたら接頭辞ごと変わって作り直る。
+          key: ${{ runner.os }}-phpstan-${{ hashFiles('phpstan.neon', 'phpstan-baseline.neon', 'composer.lock') }}-${{ github.run_id }}
+          restore-keys: |
+            ${{ runner.os }}-phpstan-${{ hashFiles('phpstan.neon', 'phpstan-baseline.neon', 'composer.lock') }}-
+            ${{ runner.os }}-phpstan-
+
+      - name: Run PHPStan
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+  # ── ① Unit テスト（parallel 標準・外部サービス不要・高速） ──────────────────
+  unit:
+    name: Unit Tests (parallel)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      mysql:
+        image: groonga/mroonga:mysql-8.4-latest
+        ports:
+          - 3306:3306
+        env:
+          MYSQL_DATABASE: ledgerleap_test
+          MYSQL_USER: sail
+          MYSQL_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          MYSQL_ROOT_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          MYSQL_ALLOW_EMPTY_PASSWORD: 1
+        options: >-
+          --health-cmd "mysqladmin ping"
+          --health-interval 15s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Report Mroonga/Groonga version
+        uses: ./.github/actions/report-mroonga-version
+        with:
+          db_password: ${{ secrets.DB_PASSWORD }}
+
+      - name: Laravel Test Setup
+        uses: ./.github/actions/laravel-test-setup
+        with:
+          db_password: ${{ secrets.DB_PASSWORD }}
+
+      - name: Run Unit Tests (parallel)
+        # external グループ（外部コンテナ依存）は除外する
+        # database-migrations グループ（DatabaseMigrations使用・他テストのDB状態を破壊）は除外する
+        # --display-errors でスタックトレースを出力（デバッグ用）
+        run: ./vendor/bin/pest --parallel --configuration=phpunit.parallel.xml --testsuite=Unit --exclude-group=external --exclude-group=database-migrations --display-errors
+
+  # ── ② Feature 追加並列テスト（parallel-safe subset） ────────────────
+  feature-parallel:
+    name: Feature Tests (parallel subset)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      mysql:
+        image: groonga/mroonga:mysql-8.4-latest
+        ports:
+          - 3306:3306
+        env:
+          MYSQL_DATABASE: ledgerleap_test
+          MYSQL_USER: sail
+          MYSQL_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          MYSQL_ROOT_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          MYSQL_ALLOW_EMPTY_PASSWORD: 1
+        options: >-
+          --health-cmd "mysqladmin ping"
+          --health-interval 15s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Report Mroonga/Groonga version
+        uses: ./.github/actions/report-mroonga-version
+        with:
+          db_password: ${{ secrets.DB_PASSWORD }}
+
+      - name: Laravel Test Setup
+        uses: ./.github/actions/laravel-test-setup
+        with:
+          db_password: ${{ secrets.DB_PASSWORD }}
+
+      - name: Run Feature Tests (parallel subset)
+        # Livewire / Services の parallel-safe なサブセットのみを並列実行する
+        # --display-errors でスタックトレースを出力（デバッグ用）
+        run: ./vendor/bin/pest --parallel --configuration=phpunit.parallel.xml --testsuite=FeatureParallelSubset --exclude-group=external --exclude-group=database-migrations --display-errors
+
+  # ── ③ Feature 直列残余テスト（parallel に出していないもの） ────────────────
+  feature:
+    name: Feature Tests (serial remainder)
+    runs-on: ubuntu-latest
+    # 台帳一覧の再設計 (#503 以降) のテストで増えた。9/20 は 28 分、10/11 は 40 分で打ち切られた。
+    timeout-minutes: 60
+    services:
+      mysql:
+        image: groonga/mroonga:mysql-8.4-latest
+        ports:
+          - 3306:3306
+        env:
+          MYSQL_DATABASE: ledgerleap_test
+          MYSQL_USER: sail
+          MYSQL_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          MYSQL_ROOT_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          MYSQL_ALLOW_EMPTY_PASSWORD: 1
+        options: >-
+          --health-cmd "mysqladmin ping"
+          --health-interval 15s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Report Mroonga/Groonga version
+        uses: ./.github/actions/report-mroonga-version
+        with:
+          db_password: ${{ secrets.DB_PASSWORD }}
+
+      - name: Laravel Test Setup
+        uses: ./.github/actions/laravel-test-setup
+        with:
+          db_password: ${{ secrets.DB_PASSWORD }}
+
+      - name: Run Feature Tests (serial remainder)
+        # database-migrations / external は別ジョブへ分離済み
+        # FeatureSerial は parallel-safe subset を除外した残余だけを実行する
+        run: ./vendor/bin/pest --testsuite=FeatureSerial --exclude-group=external --exclude-group=database-migrations --display-errors
+
+  # ── ④ DatabaseMigrations テスト（migrate:fresh が必要なテスト群） ──────
+  #
+  # 実行対象（`#[Group('database-migrations')]` を付与したテストのみ）:
+  #   - FolderTest                    (マルチテナント境界の検証)
+  #   - SearchApiTest                 (Mroonga 検索API統合)
+  #   - LedgerFullTextSearchTest      (Mroonga 全文検索 - トランザクションロールバック不可)
+  #   - SearchControllerAdditionalTest (全文検索コントローラ)
+  #
+  # なぜ分離するか:
+  #   DatabaseMigrations は tearDown() で migrate:rollback を実行し全テーブルをdropする。
+  #   これが同一プロセス内の RefreshDatabaseWithTenant 使用テストの DB 状態を破壊するため、
+  #   独立したジョブ（独立したプロセス・コンテナ）で実行する必要がある。
+  #
+  db-migrations:
+    name: DB Migrations Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      mysql:
+        image: groonga/mroonga:mysql-8.4-latest
+        ports:
+          - 3306:3306
+        env:
+          MYSQL_DATABASE: ledgerleap_test
+          MYSQL_USER: sail
+          MYSQL_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          MYSQL_ROOT_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          MYSQL_ALLOW_EMPTY_PASSWORD: 1
+        options: >-
+          --health-cmd "mysqladmin ping"
+          --health-interval 15s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Report Mroonga/Groonga version
+        uses: ./.github/actions/report-mroonga-version
+        with:
+          db_password: ${{ secrets.DB_PASSWORD }}
+
+      - name: Laravel Test Setup
+        uses: ./.github/actions/laravel-test-setup
+        with:
+          db_password: ${{ secrets.DB_PASSWORD }}
+
+      - name: Run DB Migrations Tests
+        # DatabaseMigrations を使うテストのみ実行する
+        # このジョブは独立したコンテナで実行されるため migrate:rollback による他テストへの影響なし
+        # --display-errors でスタックトレースを出力（デバッグ用）
+        run: ./vendor/bin/pest --group=database-migrations --display-errors

@@ -1,0 +1,48 @@
+#!/bin/bash
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+VENDOR_SAIL="$PROJECT_DIR/vendor/laravel/sail/bin/sail"
+
+needs_ldap() {
+    case "${1:-}" in test|pest|phpunit) return 0 ;; *) return 1 ;; esac
+}
+
+needs_mlx() {
+    case "${1:-}" in up) return 0 ;; *) return 1 ;; esac
+}
+
+if needs_ldap "${1:-}" && [ -z "$GITHUB_ACTIONS" ]; then
+    start_ldap() {
+        docker compose -f "$PROJECT_DIR/docker-compose.yml" \
+                      -f "$PROJECT_DIR/docker-compose.ldap.yml" \
+                      up -d --wait openldap 2>&1
+    }
+    stop_ldap() {
+        docker compose -f "$PROJECT_DIR/docker-compose.yml" \
+                      -f "$PROJECT_DIR/docker-compose.ldap.yml" \
+                      stop openldap 2>/dev/null || true
+        docker compose -f "$PROJECT_DIR/docker-compose.yml" \
+                      -f "$PROJECT_DIR/docker-compose.ldap.yml" \
+                      rm -f openldap 2>/dev/null || true
+    }
+    trap stop_ldap EXIT
+    start_ldap
+fi
+
+# Mac Apple Silicon: `sail up` also needs the host-native MLX-VLM daemon
+# running (it is not a Docker service — see docs/runbooks/mac-mlx-vlm-setup.md).
+# vlm-mlx-ensure.sh no-ops on any non-Darwin/non-arm64 host, so this is safe
+# to call unconditionally; failures are non-fatal so `sail up -d` still brings
+# the rest of the stack up.
+if needs_mlx "${1:-}" && [ -z "$GITHUB_ACTIONS" ]; then
+    "$PROJECT_DIR/bin/vlm-mlx-ensure.sh" || echo "WARN: MLX-VLM daemon did not start — run ./scripts/start-vlm-mlx.sh manually."
+fi
+
+set +e
+bash "$VENDOR_SAIL" "$@"
+EXIT_CODE=$?
+set -e
+
+exit $EXIT_CODE
